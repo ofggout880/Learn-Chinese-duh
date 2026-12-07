@@ -2,6 +2,8 @@ import { Check, Copy, Download, Upload, X } from 'lucide-react';
 import { useState, type ChangeEvent } from 'react';
 import schemaSql from '../../supabase/schema.sql?raw';
 import {
+  HARDCODED_SUPABASE_ANON_KEY,
+  HARDCODED_SUPABASE_URL,
   clearSupabaseCredentials,
   getStoredSupabaseCredentials,
   hasPreconfiguredSupabaseEndpoint,
@@ -40,7 +42,7 @@ export function SupabaseSyncModal({
   const [anonKey, setAnonKey] = useState(initial.anonKey);
   const [secret, setSecret] = useState(initial.secret);
   const [copied, setCopied] = useState(false);
-  const [localInfo, setLocalInfo] = useState<string | null>(null);
+  const [localInfo, setLocalInfo] = useState<{ text: string; kind: 'error' | 'info' | 'success' } | null>(null);
   const [busy, setBusy] = useState(false);
 
   if (!open) return null;
@@ -53,18 +55,33 @@ export function SupabaseSyncModal({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setLocalInfo('Copie manuelle requise dans le bloc SQL ci-dessous.');
+      setLocalInfo({ text: 'Copie manuelle requise dans le bloc SQL ci-dessous.', kind: 'info' });
     }
   };
 
   const handleSave = async () => {
-    if (!url.trim() || !anonKey.trim() || secret.trim().length < 8) {
-      setLocalInfo('Renseigne l’URL Supabase, la clé publique et votre mot de passe commun (8 caractères minimum).');
+    const effectiveUrl = (HARDCODED_SUPABASE_URL || url).trim();
+    const effectiveKey = (HARDCODED_SUPABASE_ANON_KEY || anonKey).trim();
+    const trimmedSecret = secret.trim();
+
+    if (!effectiveUrl || !effectiveKey) {
+      setLocalInfo({
+        text: 'Renseigne l’URL Supabase et la clé publique dans les paramètres avancés.',
+        kind: 'error',
+      });
       return;
     }
+    if (trimmedSecret.length < 4) {
+      setLocalInfo({
+        text: 'Saisis votre mot de passe commun (4 caractères minimum).',
+        kind: 'error',
+      });
+      return;
+    }
+
     setBusy(true);
     setLocalInfo(null);
-    saveSupabaseCredentials({ url, anonKey, secret });
+    saveSupabaseCredentials({ url: effectiveUrl, anonKey: effectiveKey, secret: trimmedSecret });
     await onConnectAndSync();
     setBusy(false);
   };
@@ -75,7 +92,10 @@ export function SupabaseSyncModal({
     const refreshed = getStoredSupabaseCredentials();
     setUrl(refreshed.url);
     setAnonKey(refreshed.anonKey);
-    setLocalInfo('Synchronisation Cloud déconnectée sur cet appareil (vos progrès locaux restent conservés).');
+    setLocalInfo({
+      text: 'Synchronisation Cloud déconnectée sur cet appareil (vos progrès locaux restent conservés).',
+      kind: 'info',
+    });
   };
 
   const handleDownloadBackup = () => {
@@ -95,11 +115,17 @@ export function SupabaseSyncModal({
       const txt = await file.text();
       const imported = parseProfileBackup(txt);
       onImportStore(imported);
-      setLocalInfo('Sauvegarde importée avec succès pour Matthieu et Agathe.');
+      setLocalInfo({ text: 'Sauvegarde importée avec succès pour Matthieu et Agathe.', kind: 'success' });
     } catch {
-      setLocalInfo('Impossible de lire ce fichier JSON de sauvegarde.');
+      setLocalInfo({ text: 'Impossible de lire ce fichier JSON de sauvegarde.', kind: 'error' });
     }
   };
+
+  const bannerText =
+    localInfo?.text ||
+    syncMessage ||
+    (syncStatus === 'synced' ? 'Appareil connecté et synchronisé avec Supabase.' : null);
+  const bannerKind = localInfo?.kind || (syncStatus === 'error' ? 'error' : syncStatus === 'synced' ? 'success' : 'info');
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Synchronisation Cloud Supabase" onClick={onClose}>
@@ -116,9 +142,9 @@ export function SupabaseSyncModal({
           </button>
         </div>
 
-        {(syncMessage || localInfo) && (
-          <div className={`alert-banner ${syncStatus === 'error' ? 'is-error' : syncStatus === 'synced' ? 'is-success' : ''}`}>
-            {localInfo || syncMessage}
+        {bannerText && (
+          <div className={`alert-banner ${bannerKind === 'error' ? 'is-error' : bannerKind === 'success' ? 'is-success' : ''}`}>
+            {bannerText}
           </div>
         )}
 
@@ -130,7 +156,7 @@ export function SupabaseSyncModal({
                 Le serveur Supabase est préconfiguré. Saisissez simplement votre mot de passe commun (mémorisé sur cet appareil).
               </p>
               <label className="field-label">
-                <span>Mot de passe commun (8 caractères minimum)</span>
+                <span>Mot de passe commun</span>
                 <input
                   type="password"
                   className="input-control"
