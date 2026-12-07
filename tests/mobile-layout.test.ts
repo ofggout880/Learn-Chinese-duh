@@ -4,8 +4,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { AppHeader } from '../src/components/AppHeader';
-import { HSK_UNITS } from '../src/services/hskCatalog';
-import { createEmptyProfileState } from '../src/services/progressionEngine';
+import { HSK_UNITS, getWordsForUnit } from '../src/services/hskCatalog';
+import { createEmptyProfileState, setWordStatusManual } from '../src/services/progressionEngine';
 import { ExercisesView } from '../src/views/ExercisesView';
 import { ParcoursView, getUnitPalierCode } from '../src/views/ParcoursView';
 
@@ -104,5 +104,37 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
     expect(mobileBlock).toContain('env(safe-area-inset-bottom');
     expect(mobileBlock).toContain('.notes-pull-tab');
     expect(mobileBlock).toContain('.units-tiles-mobile');
+
+    // Vérifie que .meter-track et .meter-fill sont en display: block (span visible sur mobile)
+    expect(css).toMatch(/\.meter-track\s*\{[^}]*display:\s*block;/);
+    expect(css).toMatch(/\.meter-fill\s*\{[^}]*display:\s*block;/);
+    // Vérifie que .level-actions-row existe aussi hors media query pour l'espacement desktop
+    expect(css.slice(0, mobileSectionIdx)).toMatch(/\.level-actions-row\s*\{[^}]*margin-top:\s*var\(--space-4\);/);
+  });
+
+  it('applique la classe is-progress et un scaleX > 0 sur les tuiles partiellement connues', () => {
+    const firstUnitWords = getWordsForUnit(HSK_UNITS[0].id);
+    let progress = createEmptyProfileState('matthieu');
+    progress = setWordStatusManual(progress, firstUnitWords[0].id, 3);
+    progress = setWordStatusManual(progress, firstUnitWords[1].id, 3);
+
+    const { container } = render(
+      createElement(ParcoursView, {
+        progress,
+        onDiscoverWord: vi.fn(),
+        onSetWordStatus: vi.fn(),
+        onLaunchQuiz: vi.fn(),
+        onOpenDetail: vi.fn(),
+        onOpenNotes: vi.fn(),
+        onSaveNote: vi.fn(),
+      })
+    );
+
+    const firstTile = container.querySelector('.units-tiles-mobile .unit-tile-btn');
+    expect(firstTile?.classList.contains('is-progress')).toBe(true);
+    const fill = firstTile?.querySelector('.meter-fill') as HTMLElement | null;
+    expect(fill).not.toBeNull();
+    expect(fill!.style.transform).toContain('scaleX(');
+    expect(fill!.style.transform).not.toBe('scaleX(0)');
   });
 });

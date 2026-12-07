@@ -348,13 +348,14 @@ export function ParcoursView({
           const cat = categoriesById.get(unit.categoryId);
           const palierCode = getUnitPalierCode(unit);
           const isMastered = words.length > 0 && counts[3] === words.length;
-          const isStarted = counts[1] + counts[2] + counts[3] > 0;
+          const hasKnown = counts[3] > 0;
+          const isStarted = counts[1] + counts[2] > 0;
 
           return (
             <button
               key={unit.id}
               type="button"
-              className={`unit-tile-btn ${isMastered ? 'is-mastered' : isStarted ? 'is-started' : ''}`}
+              className={`unit-tile-btn ${isMastered ? 'is-mastered' : hasKnown ? 'is-progress' : isStarted ? 'is-started' : ''}`}
               aria-label={`HSK ${unit.level} ${cat ? cat.short : unit.title} ${palierCode} (${counts[3]} sur ${words.length} connus)`}
               onClick={() => {
                 setActiveUnit(unit);

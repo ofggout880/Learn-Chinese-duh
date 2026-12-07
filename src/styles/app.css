@@ -450,6 +450,7 @@ button {
 
 /* Progress meter using scaleX (no width animation) */
 .meter-track {
+  display: block;
   width: 100%;
   height: 10px;
   border-radius: var(--radius-pill);
@@ -459,6 +460,7 @@ button {
 }
 
 .meter-fill {
+  display: block;
   width: 100%;
   height: 100%;
   background-color: var(--color-accent);
@@ -537,6 +539,11 @@ button {
   .hsk-levels-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.level-actions-row {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
 }
 
 .level-row-head {
@@ -1501,8 +1508,8 @@ button {
   }
 
   .level-actions-row {
-    margin-top: var(--space-2);
-    margin-bottom: var(--space-1);
+    margin-top: var(--space-3);
+    margin-bottom: 0;
   }
 
   .mobile-cat-list {
@@ -1606,9 +1613,19 @@ button {
     border-color: var(--color-status-orange-border);
   }
 
+  .unit-tile-btn.is-progress {
+    border-color: var(--color-status-green-border);
+  }
+
   .unit-tile-btn.is-mastered {
     background-color: var(--color-status-green-bg);
     border-color: var(--color-status-green-border);
+  }
+
+  .unit-tile-btn.is-progress .unit-tile-ratio,
+  .unit-tile-btn.is-mastered .unit-tile-ratio {
+    color: var(--color-status-green-ink);
+    font-weight: 700;
   }
 
   .unit-tile-top {
@@ -1652,7 +1669,7 @@ button {
   }
 
   .unit-tile-meter {
-    height: 6px;
+    height: 8px;
   }
 
   /* Fiche mot & Quiz mobile */
