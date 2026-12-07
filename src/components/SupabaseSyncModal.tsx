@@ -124,6 +124,9 @@ export function SupabaseSyncModal({
   const handleDisconnect = () => {
     clearSupabaseCredentials();
     setSecret('');
+    const refreshed = getStoredSupabaseCredentials();
+    setUrl(refreshed.url);
+    setAnonKey(refreshed.anonKey);
     setLocalInfo('Synchronisation Cloud déconnectée sur cet appareil (vos progrès locaux restent conservés).');
   };
 
@@ -171,63 +174,123 @@ export function SupabaseSyncModal({
           </div>
         )}
 
-        <div className="divider-band form-stack">
-          <div className="level-row-head">
-            <span className="section-heading">1. Script SQL (à exécuter une fois dans Supabase SQL Editor)</span>
-            <button type="button" className="btn btn-sm" onClick={handleCopySql}>
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copié' : 'Copier le SQL'}</span>
-            </button>
-          </div>
-          <pre className="code-block">{SQL_SNIPPET}</pre>
-        </div>
+        {preconfigured ? (
+          <>
+            <div className="divider-band form-stack">
+              <span className="section-heading">Connexion Cloud (Matthieu & Agathe)</span>
+              <p className="page-desc">
+                Le serveur Supabase est préconfiguré. Saisissez simplement votre mot de passe commun (mémorisé sur cet appareil).
+              </p>
+              <label className="field-label">
+                <span>Mot de passe commun (4 caractères minimum)</span>
+                <input
+                  type="password"
+                  className="input-control"
+                  placeholder="Mémorisé sur cet appareil"
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                />
+              </label>
+              <div className="toolbar-row">
+                <button type="button" className="btn btn-primary" disabled={busy} onClick={handleSave}>
+                  {busy ? 'Synchronisation…' : 'Connecter et synchroniser'}
+                </button>
+                <button type="button" className="btn" onClick={handleDisconnect}>
+                  Déconnecter
+                </button>
+              </div>
+            </div>
 
-        <div className="divider-band form-stack">
-          <span className="section-heading">2. Connexion de cet appareil</span>
-          {preconfigured && (
-            <p className="page-desc">
-              L’URL et la clé Anon sont déjà intégrées dans le build. Saisissez simplement votre mot de passe commun.
-            </p>
-          )}
-          <label className="field-label">
-            <span>URL du projet Supabase</span>
-            <input
-              type="url"
-              className="input-control"
-              placeholder="https://xxxxx.supabase.co"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-            />
-          </label>
-          <label className="field-label">
-            <span>Clé publique Anon (anon key)</span>
-            <input
-              type="text"
-              className="input-control"
-              placeholder="eyJhbGciOi..."
-              value={anonKey}
-              onChange={(e) => setAnonKey(e.target.value)}
-            />
-          </label>
-          <label className="field-label">
-            <span>Mot de passe commun (Matthieu & Agathe)</span>
-            <input
-              type="password"
-              className="input-control"
-              placeholder="Mémorisé sur cet appareil"
-              value={secret}
-              onChange={(e) => setSecret(e.target.value)}
-            />
-          </label>
-          <div className="toolbar-row">
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={handleSave}>
-              {busy ? 'Synchronisation...' : 'Connecter et synchroniser'}
-            </button>
-            <button type="button" className="btn" onClick={handleDisconnect}>
-              Déconnecter
-            </button>
-          </div>
-        </div>
+            <details className="divider-band form-stack">
+              <summary className="section-heading" style={{ cursor: 'pointer' }}>
+                Paramètres avancés Supabase (URL, clé publique et script SQL)
+              </summary>
+              <label className="field-label">
+                <span>URL du projet Supabase</span>
+                <input
+                  type="url"
+                  className="input-control"
+                  placeholder="https://xxxxx.supabase.co"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                />
+              </label>
+              <label className="field-label">
+                <span>Clé publique (anon / publishable key)</span>
+                <input
+                  type="text"
+                  className="input-control"
+                  placeholder="sb_publishable_..."
+                  value={anonKey}
+                  onChange={(e) => setAnonKey(e.target.value)}
+                />
+              </label>
+              <div className="level-row-head">
+                <span className="page-desc">Script SQL (déjà exécuté dans Supabase SQL Editor)</span>
+                <button type="button" className="btn btn-sm" onClick={handleCopySql}>
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copied ? 'Copié' : 'Copier le SQL'}</span>
+                </button>
+              </div>
+              <pre className="code-block">{SQL_SNIPPET}</pre>
+            </details>
+          </>
+        ) : (
+          <>
+            <div className="divider-band form-stack">
+              <div className="level-row-head">
+                <span className="section-heading">1. Script SQL (à exécuter une fois dans Supabase SQL Editor)</span>
+                <button type="button" className="btn btn-sm" onClick={handleCopySql}>
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copied ? 'Copié' : 'Copier le SQL'}</span>
+                </button>
+              </div>
+              <pre className="code-block">{SQL_SNIPPET}</pre>
+            </div>
+
+            <div className="divider-band form-stack">
+              <span className="section-heading">2. Connexion de cet appareil</span>
+              <label className="field-label">
+                <span>URL du projet Supabase</span>
+                <input
+                  type="url"
+                  className="input-control"
+                  placeholder="https://xxxxx.supabase.co"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                />
+              </label>
+              <label className="field-label">
+                <span>Clé publique Anon (anon key)</span>
+                <input
+                  type="text"
+                  className="input-control"
+                  placeholder="eyJhbGciOi..."
+                  value={anonKey}
+                  onChange={(e) => setAnonKey(e.target.value)}
+                />
+              </label>
+              <label className="field-label">
+                <span>Mot de passe commun (Matthieu & Agathe)</span>
+                <input
+                  type="password"
+                  className="input-control"
+                  placeholder="Mémorisé sur cet appareil"
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                />
+              </label>
+              <div className="toolbar-row">
+                <button type="button" className="btn btn-primary" disabled={busy} onClick={handleSave}>
+                  {busy ? 'Synchronisation…' : 'Connecter et synchroniser'}
+                </button>
+                <button type="button" className="btn" onClick={handleDisconnect}>
+                  Déconnecter
+                </button>
+              </div>
+            </div>
+          </>
+        )}
 
         <div className="divider-band">
           <p className="section-heading">Sauvegarde manuelle JSON (secours)</p>

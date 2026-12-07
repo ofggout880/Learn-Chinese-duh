@@ -9,8 +9,8 @@
  * C'est sans danger sur un dépôt GitHub public car vos tables Supabase sont verrouillées par RLS
  * et seules les fonctions RPC vérifiant votre mot de passe commun peuvent lire/écrire vos progrès.
  */
-export const HARDCODED_SUPABASE_URL = '';
-export const HARDCODED_SUPABASE_ANON_KEY = '';
+export const HARDCODED_SUPABASE_URL = 'https://jbcjomhajlafhmgkykyh.supabase.co';
+export const HARDCODED_SUPABASE_ANON_KEY = 'sb_publishable_suU2UmrvJPWKy4_xPAT8Ww_vkP3R0m1';
 
 export interface SupabaseCredentials {
   url: string;
