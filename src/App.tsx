@@ -8,6 +8,7 @@ import {
   getWordStatus,
   incrementCompletedSessions,
   markWordDiscovered,
+  mergeProfileStates,
   recordExerciseAnswer,
   setCharStatusManual,
   setWordStatusManual,
@@ -55,6 +56,12 @@ export function App() {
   const [pendingQuiz, setPendingQuiz] = useState<{ source: QuizSource; format: QuizFormatFilter } | null>(null);
 
   const syncTimerRef = useRef<number | null>(null);
+  const storeRef = useRef<ProfilesStore>(store);
+  storeRef.current = store;
+  const inFlightRef = useRef<Record<ProfileId, boolean>>({ matthieu: false, agathe: false });
+  const queuedSyncRef = useRef<Record<ProfileId, boolean>>({ matthieu: false, agathe: false });
+  const lastVisibilitySyncRef = useRef<number>(0);
+
   const currentProgress = store[activeProfile];
 
   useEffect(() => {
@@ -68,36 +75,66 @@ export function App() {
     window.location.hash = `#/${tab}`;
   };
 
-  const runCloudSync = useCallback(
-    async (profile: ProfileId, stateSnapshot: ProfileProgressState) => {
-      setSyncStatus('syncing');
-      const res = await syncProfileWithSupabase(profile, stateSnapshot);
+  const runCloudSync = useCallback(async (profile: ProfileId) => {
+    if (inFlightRef.current[profile]) {
+      queuedSyncRef.current[profile] = true;
+      return;
+    }
+
+    inFlightRef.current[profile] = true;
+    queuedSyncRef.current[profile] = false;
+    setSyncStatus('syncing');
+
+    try {
+      const snapshot = storeRef.current[profile];
+      const res = await syncProfileWithSupabase(profile, snapshot);
       setSyncStatus(res.status);
       setSyncMessage(res.message || null);
+
       if (res.mergedState) {
         setStore((prev) => {
-          const next = { ...prev, [profile]: res.mergedState! };
+          const reconciled = mergeProfileStates(prev[profile], res.mergedState!);
+          const next = { ...prev, [profile]: reconciled };
+          storeRef.current = next;
           saveLocalProfilesStore(next);
           return next;
         });
       }
-    },
-    []
-  );
+    } finally {
+      inFlightRef.current[profile] = false;
+      if (queuedSyncRef.current[profile]) {
+        queuedSyncRef.current[profile] = false;
+        void runCloudSync(profile);
+      }
+    }
+  }, []);
 
   // Sync au chargement et au changement de profil
   useEffect(() => {
-    void runCloudSync(activeProfile, store[activeProfile]);
-  }, [activeProfile]);
+    void runCloudSync(activeProfile);
+  }, [activeProfile, runCloudSync]);
 
-  // Sync quand la connexion internet revient
+  // Sync quand la connexion internet revient ou quand l'onglet redevient visible
   useEffect(() => {
     const onOnline = () => {
-      void runCloudSync(activeProfile, store[activeProfile]);
+      void runCloudSync(activeProfile);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        const now = Date.now();
+        if (now - lastVisibilitySyncRef.current > 15_000) {
+          lastVisibilitySyncRef.current = now;
+          void runCloudSync(activeProfile);
+        }
+      }
     };
     window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
-  }, [activeProfile, store, runCloudSync]);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [activeProfile, runCloudSync]);
 
   const updateCurrentProfile = useCallback(
     (updater: (prev: ProfileProgressState) => ProfileProgressState) => {
@@ -110,14 +147,16 @@ export function App() {
           ...prevStore,
           [activeProfile]: nextProfileState,
         };
+        storeRef.current = nextStore;
         saveLocalProfilesStore(nextStore);
         setProfileDirty(activeProfile, true);
 
         if (syncTimerRef.current) {
           window.clearTimeout(syncTimerRef.current);
         }
+        const targetProfile = activeProfile;
         syncTimerRef.current = window.setTimeout(() => {
-          void runCloudSync(activeProfile, nextProfileState);
+          void runCloudSync(targetProfile);
         }, 800);
 
         return nextStore;
@@ -237,13 +276,14 @@ export function App() {
         store={store}
         onClose={() => setSyncModalOpen(false)}
         onConnectAndSync={async () => {
-          await runCloudSync('matthieu', store.matthieu);
-          await runCloudSync('agathe', store.agathe);
+          await runCloudSync('matthieu');
+          await runCloudSync('agathe');
         }}
         onImportStore={(nextStore) => {
+          storeRef.current = nextStore;
           setStore(nextStore);
           saveLocalProfilesStore(nextStore);
-          void runCloudSync(activeProfile, nextStore[activeProfile]);
+          void runCloudSync('matthieu').then(() => runCloudSync('agathe'));
         }}
       />
     </div>

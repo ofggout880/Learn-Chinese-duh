@@ -1,45 +1,27 @@
-# Configuration de la synchronisation Cloud Supabase (Gratuit)
+# Configuration de la synchronisation Cloud Supabase (Gratuit & Durcie)
 
-L'application fonctionne immédiatement en mode **local / hors-ligne** sur chaque appareil. Pour synchroniser automatiquement les espaces **Matthieu** et **Agathe** entre ton téléphone et ton ordinateur :
+L'application fonctionne immédiatement en mode **local / hors-ligne** sur chaque appareil. L'URL et la clé publique (`sb_publishable_...`) de ton projet Supabase `carnet-hsk` sont déjà configurées dans [src/config/supabaseConfig.ts](./src/config/supabaseConfig.ts).
 
-## Étape 1 — Créer le projet Supabase gratuit
-1. Crée un compte sur [supabase.com](https://supabase.com) et clique sur **New Project**.
-2. Choisis un nom (ex. `carnet-hsk`) et la région la plus proche (ex. `eu-west-3` Paris).
-
-## Étape 2 — Exécuter le script SQL sécurisé
+## Étape 1 — Appliquer le schéma SQL durci (V2) et définir votre mot de passe
 1. Dans Supabase, ouvre **SQL Editor > New query**.
-2. Copie le contenu de `supabase/schema.sql` (ou clique sur **Copier le SQL** directement depuis le bouton **Local / Cloud** dans l'application).
-3. Clique sur **Run**.
+2. Colle le contenu complet de [supabase/schema.sql](./supabase/schema.sql).
+3. Tout en bas du script, décommente la dernière ligne en mettant votre vrai mot de passe (8 caractères minimum) :
+   ```sql
+   select public.admin_set_sync_secret('VotreMotDePasse8CarMin');
+   ```
+4. Clique sur **Run**.
 
-Ce script active le chiffrement `pgcrypto`, active **Row Level Security (RLS)** sur toutes les tables (aucune lecture/écriture directe possible) et expose uniquement deux fonctions RPC sécurisées par votre **mot de passe commun**.
+### Ce que protège ce schéma V2
+* **Aucune lecture/écriture directe sur les tables** : RLS activé sans aucune policy publique (`HTTP 401` sur `/rest/v1/learner_progress`, `/rest/v1/app_sync_secret` et `/rest/v1/sync_rate_limit`).
+* **Mot de passe non modifiable depuis l'extérieur** : seule la fonction privée `admin_set_sync_secret` (inaccessible aux clés publiques) peut définir ou changer le mot de passe.
+* **Anti-bruteforce** : 5 tentatives erronées en 10 minutes déclenchent un verrouillage automatique de 15 minutes.
+* **Pare-feu JSONB** : chaque profil est limité à 256 Ko max avec validation stricte de la structure (impossible d'injecter du texte arbitraire ou de saturer la base).
 
-## Étape 3 — Récupérer l'URL et la clé Anon
-1. Va dans **Project Settings > API** (ou **Data API**).
-2. Copie :
-   - **Project URL** (`https://xxxxx.supabase.co`)
-   - **anon / public key** (`eyJhbGci...`)
+## Étape 2 — Fermer les inscriptions Supabase Auth (recommandé)
+Dans Supabase : **Authentication > Sign In / Providers > User Signups** : passe **Allow new users to sign up** sur **OFF** et sauvegarde.
 
-## Étape 4 — Comment connecter l'app (ou mettre en dur dans le code)
-
-### Option A : Via l'interface de l'application (sans toucher au code)
-Clique sur le bouton **Local** en haut à droite de l'app, colle ton **Project URL**, ta **clé Anon** et choisis un **mot de passe commun** (au moins 4 caractères). Lors de la toute première synchronisation, ce mot de passe est enregistré (hashé en bcrypt) dans Supabase ; sur tes autres appareils, il suffira de saisir le même mot de passe.
-
-### Option B : Mettre l'URL et la clé Anon en dur dans le code (recommandé une fois ton projet créé)
-Ouvre le fichier `src/config/supabaseConfig.ts` et renseigne les deux constantes en haut du fichier :
-
-```ts
-export const HARDCODED_SUPABASE_URL = 'https://xxxxx.supabase.co';
-export const HARDCODED_SUPABASE_ANON_KEY = 'eyJhbGci...';
-```
-
-Puis commit et push sur `main` :
-```bash
-git add src/config/supabaseConfig.ts
-git commit -m "chore: configure supabase endpoint"
-git push
-```
-
-**Pourquoi est-ce sans danger sur un dépôt GitHub public ?**
-- La clé `anon` est prévue pour être publique côté navigateur.
-- Les tables `app_sync_secret` et `learner_progress` ont **RLS activé sans aucune policy publique** : personne ne peut lire ou modifier vos données via l'API REST.
-- Seules les fonctions `pull_learner_progress` et `push_learner_progress` vérifient votre **mot de passe commun** (qui, lui, n'est **jamais** écrit dans le code et reste saisi une seule fois par appareil).
+## Étape 3 — Connecter vos appareils
+Sur votre ordinateur et sur le téléphone d'Agathe :
+1. Ouvrez le site, cliquez sur **Local** en haut à droite.
+2. Saisissez simplement votre **mot de passe commun** (mémorisé localement sur l'appareil).
+3. Cliquez sur **Connecter et synchroniser**.

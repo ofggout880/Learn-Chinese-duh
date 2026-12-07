@@ -4,14 +4,167 @@ import {
   isSupabaseConfigured,
   type SupabaseCredentials,
 } from '../config/supabaseConfig';
-import type { ProfileId, ProfileProgressState, ProfilesStore } from '../types/learning';
+import type {
+  CharOverride,
+  MasteryStatus,
+  ProfileId,
+  ProfileProgressState,
+  ProfilesStore,
+  WordProgress,
+} from '../types/learning';
 import { createEmptyProfileState, mergeProfileStates } from './progressionEngine';
 
 const STORE_KEY = 'learn_chinese_profiles_v1';
 const ACTIVE_PROFILE_KEY = 'learn_chinese_active_profile_v1';
 const DIRTY_KEY = 'learn_chinese_sync_dirty_v1';
+const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
+const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export type SyncStateStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
+
+function clampTimestamp(value: unknown, now: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return 0;
+  }
+  return Math.min(Math.floor(value), now + MAX_FUTURE_SKEW_MS);
+}
+
+function clampNonNegInt(value: unknown, max = 1_000_000): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return 0;
+  }
+  return Math.min(Math.floor(value), max);
+}
+
+function normalizeStatus(value: unknown): MasteryStatus | null {
+  if (value === 0 || value === 1 || value === 2 || value === 3) {
+    return value;
+  }
+  return null;
+}
+
+/**
+ * Nettoie et valide strictement tout état provenant du localStorage,
+ * du Cloud Supabase ou d'un fichier JSON importé (protection contre pollution
+ * d'objet, statuts invalides et empoisonnement par timestamp futur).
+ */
+export function sanitizeProfileState(
+  raw: unknown,
+  profileId: ProfileId,
+  now = Date.now()
+): ProfileProgressState {
+  const base = createEmptyProfileState(profileId);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return base;
+  }
+
+  const obj = raw as Record<string, unknown>;
+  const safeWords: Record<string, WordProgress> = {};
+
+  if (obj.words && typeof obj.words === 'object' && !Array.isArray(obj.words)) {
+    for (const [key, val] of Object.entries(obj.words as Record<string, unknown>)) {
+      if (DANGEROUS_KEYS.has(key) || !/^\d{1,4}$/.test(key)) continue;
+      const numId = Number(key);
+      if (numId < 1 || numId > 1000) continue;
+      if (!val || typeof val !== 'object' || Array.isArray(val)) continue;
+
+      const w = val as Record<string, unknown>;
+      const status = normalizeStatus(w.status);
+      if (status === null) continue;
+
+      const entry: WordProgress = {
+        status,
+        streak: clampNonNegInt(w.streak, 10_000),
+        correct: clampNonNegInt(w.correct, 100_000),
+        wrong: clampNonNegInt(w.wrong, 100_000),
+        updatedAt: clampTimestamp(w.updatedAt, now),
+        manual: Boolean(w.manual),
+      };
+
+      const lastErr = clampTimestamp(w.lastErrorAt, now);
+      if (lastErr > 0) entry.lastErrorAt = lastErr;
+      const resolvedErr = clampTimestamp(w.resolvedErrorAt, now);
+      if (resolvedErr > 0) entry.resolvedErrorAt = resolvedErr;
+
+      safeWords[String(numId)] = entry;
+    }
+  }
+
+  const safeChars: Record<string, CharOverride> = {};
+  if (obj.charOverrides && typeof obj.charOverrides === 'object' && !Array.isArray(obj.charOverrides)) {
+    for (const [ch, val] of Object.entries(obj.charOverrides as Record<string, unknown>)) {
+      if (DANGEROUS_KEYS.has(ch) || Array.from(ch).length !== 1) continue;
+      if (!val || typeof val !== 'object' || Array.isArray(val)) continue;
+
+      const c = val as Record<string, unknown>;
+      const status = normalizeStatus(c.status);
+      if (status === null) continue;
+
+      safeChars[ch] = {
+        status,
+        updatedAt: clampTimestamp(c.updatedAt, now),
+      };
+    }
+  }
+
+  return {
+    profileId,
+    words: safeWords,
+    charOverrides: safeChars,
+    sessionsCompleted: clampNonNegInt(obj.sessionsCompleted, 100_000),
+    totalAnswers: clampNonNegInt(obj.totalAnswers, 1_000_000),
+    totalCorrect: clampNonNegInt(obj.totalCorrect, 1_000_000),
+    lastActiveAt: clampTimestamp(obj.lastActiveAt, now),
+  };
+}
+
+export function areProfileStatesEqual(a: ProfileProgressState, b: ProfileProgressState): boolean {
+  if (
+    a.profileId !== b.profileId ||
+    a.sessionsCompleted !== b.sessionsCompleted ||
+    a.totalAnswers !== b.totalAnswers ||
+    a.totalCorrect !== b.totalCorrect ||
+    a.lastActiveAt !== b.lastActiveAt
+  ) {
+    return false;
+  }
+
+  const aWordKeys = Object.keys(a.words);
+  const bWordKeys = Object.keys(b.words);
+  if (aWordKeys.length !== bWordKeys.length) return false;
+
+  for (const k of aWordKeys) {
+    const aw = a.words[k];
+    const bw = b.words[k];
+    if (
+      !bw ||
+      aw.status !== bw.status ||
+      aw.streak !== bw.streak ||
+      aw.correct !== bw.correct ||
+      aw.wrong !== bw.wrong ||
+      aw.updatedAt !== bw.updatedAt ||
+      (aw.lastErrorAt || 0) !== (bw.lastErrorAt || 0) ||
+      (aw.resolvedErrorAt || 0) !== (bw.resolvedErrorAt || 0) ||
+      Boolean(aw.manual) !== Boolean(bw.manual)
+    ) {
+      return false;
+    }
+  }
+
+  const aCharKeys = Object.keys(a.charOverrides);
+  const bCharKeys = Object.keys(b.charOverrides);
+  if (aCharKeys.length !== bCharKeys.length) return false;
+
+  for (const k of aCharKeys) {
+    const ac = a.charOverrides[k];
+    const bc = b.charOverrides[k];
+    if (!bc || ac.status !== bc.status || ac.updatedAt !== bc.updatedAt) {
+      return false;
+    }
+  }
+
+  return true;
+}
 
 export function loadLocalProfilesStore(): ProfilesStore {
   try {
@@ -19,12 +172,8 @@ export function loadLocalProfilesStore(): ProfilesStore {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<ProfilesStore>;
       return {
-        matthieu: parsed.matthieu
-          ? { ...createEmptyProfileState('matthieu'), ...parsed.matthieu, profileId: 'matthieu' }
-          : createEmptyProfileState('matthieu'),
-        agathe: parsed.agathe
-          ? { ...createEmptyProfileState('agathe'), ...parsed.agathe, profileId: 'agathe' }
-          : createEmptyProfileState('agathe'),
+        matthieu: sanitizeProfileState(parsed.matthieu, 'matthieu'),
+        agathe: sanitizeProfileState(parsed.agathe, 'agathe'),
       };
     }
   } catch {
@@ -87,10 +236,19 @@ export function setProfileDirty(profileId: ProfileId, dirty: boolean): void {
   }
 }
 
-function makeClient(creds: SupabaseCredentials): SupabaseClient {
-  return createClient(creds.url, creds.anonKey, {
+let cachedClientKey = '';
+let cachedClient: SupabaseClient | null = null;
+
+function getClient(creds: SupabaseCredentials): SupabaseClient {
+  const cacheKey = `${creds.url}|${creds.anonKey}`;
+  if (cachedClient && cachedClientKey === cacheKey) {
+    return cachedClient;
+  }
+  cachedClientKey = cacheKey;
+  cachedClient = createClient(creds.url, creds.anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  return cachedClient;
 }
 
 export interface SyncResult {
@@ -99,10 +257,50 @@ export interface SyncResult {
   message?: string;
 }
 
+function mapRpcErrorCode(code: string): string {
+  if (code === 'RATE_LIMITED') {
+    return 'Trop de tentatives erronées. Accès bloqué 15 minutes par sécurité.';
+  }
+  if (code === 'SECRET_NOT_INITIALIZED') {
+    return 'Mot de passe non encore initialisé dans Supabase SQL Editor (voir Paramètres avancés).';
+  }
+  if (code === 'INVALID_SECRET') {
+    return 'Mot de passe commun incorrect.';
+  }
+  if (code === 'INVALID_PAYLOAD') {
+    return 'Données refusées par le pare-feu de la base (format invalide).';
+  }
+  return `Erreur de synchronisation (${code}).`;
+}
+
+export interface RpcEnvelope {
+  ok: boolean;
+  code?: string;
+  state_json?: unknown;
+  updated_at?: string | null;
+}
+
+export function parsePullRpcPayload(data: unknown): RpcEnvelope {
+  if (data && typeof data === 'object' && !Array.isArray(data) && 'ok' in data) {
+    return data as RpcEnvelope;
+  }
+  // Compatibilité descendante avec l'ancien schéma V1 (tableau de lignes)
+  if (Array.isArray(data)) {
+    const row = data.length > 0 ? (data[0] as { state_json?: unknown; updated_at?: string | null }) : null;
+    return {
+      ok: true,
+      state_json: row?.state_json ?? {},
+      updated_at: row?.updated_at ?? null,
+    };
+  }
+  return { ok: true, state_json: {}, updated_at: null };
+}
+
 export async function syncProfileWithSupabase(
   profileId: ProfileId,
   localState: ProfileProgressState,
-  credsOverride?: SupabaseCredentials
+  credsOverride?: SupabaseCredentials,
+  clientOverride?: SupabaseClient
 ): Promise<SyncResult> {
   const creds = credsOverride || getStoredSupabaseCredentials();
   if (!isSupabaseConfigured(creds)) {
@@ -114,10 +312,10 @@ export async function syncProfileWithSupabase(
   }
 
   try {
-    const client = makeClient(creds);
+    const client = clientOverride || getClient(creds);
 
     // 1. Pull distant
-    const { data: pullRows, error: pullErr } = await client.rpc('pull_learner_progress', {
+    const { data: pullData, error: pullErr } = await client.rpc('pull_learner_progress', {
       p_secret: creds.secret,
       p_profile_id: profileId,
     });
@@ -130,22 +328,19 @@ export async function syncProfileWithSupabase(
       return { status: 'error', message: `Erreur Supabase : ${msg}` };
     }
 
-    const row = Array.isArray(pullRows) && pullRows.length > 0 ? pullRows[0] : null;
-    const remoteState = row?.state_json && Object.keys(row.state_json).length > 0
-      ? ({ ...createEmptyProfileState(profileId), ...row.state_json, profileId } as ProfileProgressState)
-      : createEmptyProfileState(profileId);
+    const envelope = parsePullRpcPayload(pullData);
+    if (!envelope.ok) {
+      return { status: 'error', message: mapRpcErrorCode(envelope.code || 'UNKNOWN') };
+    }
 
-    const merged = mergeProfileStates(localState, remoteState);
+    const remoteState = sanitizeProfileState(envelope.state_json, profileId);
+    const safeLocal = sanitizeProfileState(localState, profileId);
+    const merged = mergeProfileStates(safeLocal, remoteState);
 
-    // 2. Push si le local avait du neuf ou si distant vide
-    const localHasNewer =
-      merged.lastActiveAt > remoteState.lastActiveAt ||
-      Object.keys(merged.words).length > Object.keys(remoteState.words).length ||
-      Object.keys(merged.charOverrides).length > Object.keys(remoteState.charOverrides).length ||
-      !row;
-
-    if (localHasNewer) {
-      const { error: pushErr } = await client.rpc('push_learner_progress', {
+    // 2. Push si l'état fusionné diffère du distant ou si aucune ligne distante n'existe encore
+    const remoteEmpty = envelope.updated_at === null || envelope.updated_at === undefined;
+    if (remoteEmpty || !areProfileStatesEqual(merged, remoteState)) {
+      const { data: pushData, error: pushErr } = await client.rpc('push_learner_progress', {
         p_secret: creds.secret,
         p_profile_id: profileId,
         p_state: merged,
@@ -158,6 +353,18 @@ export async function syncProfileWithSupabase(
           mergedState: merged,
           message: `Envoi Cloud impossible : ${pushErr.message}`,
         };
+      }
+
+      if (pushData && typeof pushData === 'object' && !Array.isArray(pushData) && 'ok' in pushData) {
+        const pushEnv = pushData as RpcEnvelope;
+        if (!pushEnv.ok) {
+          setProfileDirty(profileId, true);
+          return {
+            status: 'error',
+            mergedState: merged,
+            message: mapRpcErrorCode(pushEnv.code || 'PUSH_FAILED'),
+          };
+        }
       }
     }
 
@@ -186,15 +393,11 @@ export function exportProfileBackup(store: ProfilesStore): string {
 export function parseProfileBackup(jsonText: string): ProfilesStore {
   const parsed = JSON.parse(jsonText) as { profiles?: Partial<ProfilesStore> };
   const src = parsed.profiles || (parsed as unknown as Partial<ProfilesStore>);
-  if (!src.matthieu && !src.agathe) {
+  if (!src || (typeof src.matthieu !== 'object' && typeof src.agathe !== 'object')) {
     throw new Error('Fichier de sauvegarde invalide.');
   }
   return {
-    matthieu: src.matthieu
-      ? { ...createEmptyProfileState('matthieu'), ...src.matthieu, profileId: 'matthieu' }
-      : createEmptyProfileState('matthieu'),
-    agathe: src.agathe
-      ? { ...createEmptyProfileState('agathe'), ...src.agathe, profileId: 'agathe' }
-      : createEmptyProfileState('agathe'),
+    matthieu: sanitizeProfileState(src.matthieu, 'matthieu'),
+    agathe: sanitizeProfileState(src.agathe, 'agathe'),
   };
 }
