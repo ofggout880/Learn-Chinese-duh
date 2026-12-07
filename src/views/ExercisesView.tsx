@@ -1,5 +1,6 @@
-import { AlertTriangle, CheckCircle2, Play, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, EyeOff, Play, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
 import { CATEGORIES, HSK_WORDS, sentencesById } from '../services/hskCatalog';
 import { getActiveErrorWordIds } from '../services/progressionEngine';
@@ -55,6 +56,7 @@ export function ExercisesView({
   const [statusShift, setStatusShift] = useState<{ prev: MasteryStatus; next: MasteryStatus } | null>(null);
   const [outcomes, setOutcomes] = useState<SessionOutcome[]>([]);
   const [playingPath, setPlayingPath] = useState<string | null>(null);
+  const [showPromptPinyin, setShowPromptPinyin] = useState(false);
 
   useEffect(() => {
     return audioPlayer.subscribe(setPlayingPath);
@@ -78,6 +80,7 @@ export function ExercisesView({
     setAnsweredCorrect(null);
     setStatusShift(null);
     setOutcomes([]);
+    setShowPromptPinyin(false);
   };
 
   useEffect(() => {
@@ -91,6 +94,7 @@ export function ExercisesView({
   const sessionFinished = questions.length > 0 && qIndex >= questions.length;
 
   useEffect(() => {
+    setShowPromptPinyin(false);
     if (currentQuestion && (currentQuestion.kind === 'audio-to-hanzi' || currentQuestion.kind === 'audio-to-fr')) {
       if (currentQuestion.audioPath) {
         audioPlayer.play(currentQuestion.audioPath, currentQuestion.word.hanzi);
@@ -228,9 +232,24 @@ export function ExercisesView({
             </div>
           )}
 
-          {currentQuestion.promptSub && currentQuestion.kind !== 'hanzi-to-pinyin' && (
-            <p className="page-desc">{currentQuestion.promptSub}</p>
-          )}
+          {currentQuestion.promptSub &&
+            currentQuestion.kind !== 'hanzi-to-pinyin' &&
+            (currentQuestion.kind === 'sentence-order' ? (
+              <div className="toolbar-row" style={{ marginTop: 8 }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  aria-expanded={showPromptPinyin}
+                  onClick={() => setShowPromptPinyin((v) => !v)}
+                >
+                  {showPromptPinyin ? <EyeOff size={14} /> : <Eye size={14} />}
+                  <span>{showPromptPinyin ? 'Masquer le pinyin' : 'Afficher le pinyin'}</span>
+                </button>
+                {showPromptPinyin && <span className="sentence-pinyin">{currentQuestion.promptSub}</span>}
+              </div>
+            ) : (
+              <p className="page-desc">{currentQuestion.promptSub}</p>
+            ))}
 
           {currentQuestion.audioPath && (
             <div className="toolbar-row" style={{ marginTop: 12 }}>
@@ -354,10 +373,19 @@ export function ExercisesView({
                   </span>
                 )}
               </div>
-              {currentQuestion.sentence && (
-                <p style={{ margin: '8px 0 0' }}>
-                  Phrase : {currentQuestion.sentence.hanzi} ({currentQuestion.sentence.pinyin}) - {currentQuestion.sentence.fr}
-                </p>
+              {(currentQuestion.sentence ||
+                (currentQuestion.word.sentenceId
+                  ? sentencesById.get(currentQuestion.word.sentenceId)
+                  : undefined)) && (
+                <ExampleSentenceBlock
+                  sentence={
+                    (currentQuestion.sentence ||
+                      sentencesById.get(currentQuestion.word.sentenceId!))!
+                  }
+                  targetWord={currentQuestion.word}
+                  playingPath={playingPath}
+                  compact
+                />
               )}
               <div style={{ marginTop: 12 }}>
                 <button type="button" className="btn btn-primary" onClick={handleNextQuestion}>

@@ -60,6 +60,8 @@
   --text-xl: 1.3125rem;
   --text-2xl: 1.625rem;
   --text-3xl: 2.125rem;
+  --text-sentence-hanzi: 1.875rem;
+  --text-sentence-pinyin: 1.125rem;
   --text-hanzi-lg: 3.25rem;
 
   /* Espacements */

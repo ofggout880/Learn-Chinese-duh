@@ -1,5 +1,6 @@
 import { Volume2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { ExampleSentenceBlock } from './ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
 import {
   categoriesById,
@@ -223,18 +224,11 @@ export function WordDetailModal({
 
         {sentence && (
           <div className="divider-band">
-            <p className="section-heading">Phrase d’exemple (HSK {sentence.level})</p>
-            <p className="word-chip-hanzi">{sentence.hanzi}</p>
-            <p className="page-desc">{sentence.pinyin}</p>
-            <p>{sentence.fr}</p>
-            <button
-              type="button"
-              className={`icon-audio-btn ${playingPath === sentence.audio ? 'is-playing' : ''}`}
-              onClick={() => audioPlayer.play(sentence.audio, sentence.hanzi)}
-            >
-              <Volume2 size={14} />
-              <span>Écouter la phrase (MP3)</span>
-            </button>
+            <ExampleSentenceBlock
+              sentence={sentence}
+              targetWord={word}
+              playingPath={playingPath}
+            />
           </div>
         )}
       </div>

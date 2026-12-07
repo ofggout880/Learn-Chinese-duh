@@ -1,5 +1,6 @@
 import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Play, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import type { DetailTarget } from '../components/WordDetailModal';
 import { audioPlayer } from '../services/audioPlayer';
 import {
@@ -168,20 +169,11 @@ export function ParcoursView({
 
           {sentence && (
             <div className="divider-band">
-              <div className="level-row-head">
-                <p className="section-heading">Phrase d’exemple (HSK {sentence.level})</p>
-                <button
-                  type="button"
-                  className={`icon-audio-btn ${playingPath === sentence.audio ? 'is-playing' : ''}`}
-                  onClick={() => audioPlayer.play(sentence.audio, sentence.hanzi)}
-                >
-                  <Volume2 size={14} />
-                  <span>Écouter la phrase</span>
-                </button>
-              </div>
-              <p className="word-chip-hanzi">{sentence.hanzi}</p>
-              <p className="page-desc">{sentence.pinyin}</p>
-              <p>{sentence.fr}</p>
+              <ExampleSentenceBlock
+                sentence={sentence}
+                targetWord={currentWord}
+                playingPath={playingPath}
+              />
             </div>
           )}
 
