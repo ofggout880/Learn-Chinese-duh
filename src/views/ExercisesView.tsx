@@ -1,4 +1,4 @@
-import { AlertTriangle, BookMarked, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
@@ -200,10 +200,6 @@ export function ExercisesView({
               <span>Rejouer mes erreurs ({wrongOutcomes.length})</span>
             </button>
           )}
-          <button type="button" className="btn" onClick={() => onOpenNotes()}>
-            <BookMarked size={15} />
-            <span>Fiches ({notes.length})</span>
-          </button>
         </div>
       </div>
     );
@@ -216,10 +212,6 @@ export function ExercisesView({
         <div className="level-row-head quiz-top-bar">
           <button type="button" className="btn btn-sm" onClick={() => setQuestions([])}>
             Quitter la session
-          </button>
-          <button type="button" className="btn btn-sm" onClick={() => onOpenNotes()}>
-            <BookMarked size={14} />
-            <span>Fiches ({notes.length})</span>
           </button>
           <span className="tabular-num page-desc">
             Question {qIndex + 1} sur {questions.length}
@@ -458,10 +450,6 @@ export function ExercisesView({
               Entraîne-toi par sujet, sur un niveau HSK global ou sur tes erreurs passées (images, pistes MP3, vocabulaire et phrases en contexte).
             </p>
           </div>
-          <button type="button" className="btn" onClick={() => onOpenNotes()}>
-            <BookMarked size={16} />
-            <span>Ouvrir mes fiches ({notes.length})</span>
-          </button>
         </div>
 
         <section className="surface-panel form-stack" style={{ marginBottom: 20 }}>
@@ -471,7 +459,7 @@ export function ExercisesView({
                 Mes petites fiches de notes
               </h2>
               <p className="page-desc">
-                Choisis une fiche pour la relire ou glisse l’onglet vert à gauche vers la droite pendant tes leçons et exercices.
+                Choisis une fiche pour la relire ou ouvre le menu en haut à droite pendant tes leçons et exercices.
               </p>
             </div>
             <button type="button" className="btn btn-sm" onClick={handleCreateQuickNote}>

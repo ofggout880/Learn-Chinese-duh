@@ -94,7 +94,7 @@ export function DashboardView({
           </button>
           <button
             type="button"
-            className="btn"
+            className="btn desktop-only"
             disabled={errorIds.length === 0}
             onClick={() => onLaunchQuiz({ type: 'errors' }, 'mix')}
           >

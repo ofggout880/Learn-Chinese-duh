@@ -3,10 +3,11 @@ import { resolve } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { App } from '../src/App';
 import { AppHeader } from '../src/components/AppHeader';
+import { QuickMenuDrawer, stripPinyinTones } from '../src/components/QuickMenuDrawer';
 import { HSK_UNITS, getWordsForUnit } from '../src/services/hskCatalog';
-import { createEmptyProfileState, setWordStatusManual } from '../src/services/progressionEngine';
-import { ExercisesView } from '../src/views/ExercisesView';
+import { createEmptyProfileState, setWordStatusManual, upsertStudyNote } from '../src/services/progressionEngine';
 import { ParcoursView, getUnitPalierCode } from '../src/views/ParcoursView';
 
 describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => {
@@ -48,24 +49,30 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
     expect(screen.getByText(/Salutations — Palier 2/i)).toBeDefined();
   });
 
-  it('expose un accès Fiches dans AppHeader mobile avec libellés courts en bas', () => {
-    const onOpenNotes = vi.fn();
+  it('affiche le profil actif cliquable et remplace Cloud actif par le bouton Menu avec pastille dans AppHeader', () => {
+    const onToggleQuickMenu = vi.fn();
+    const onProfileChange = vi.fn();
     const { container } = render(
       createElement(AppHeader, {
         activeTab: 'dashboard',
         onTabChange: vi.fn(),
         activeProfile: 'matthieu',
-        onProfileChange: vi.fn(),
+        onProfileChange,
         syncStatus: 'synced',
-        onOpenSyncModal: vi.fn(),
-        notesCount: 4,
-        onOpenNotes,
+        quickMenuOpen: false,
+        onToggleQuickMenu,
       })
     );
 
-    const notesBtn = screen.getByRole('button', { name: /Ouvrir mes fiches de notes \(4\)/i });
-    fireEvent.click(notesBtn);
-    expect(onOpenNotes).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/Cloud actif/i)).toBeNull();
+    const profileBtn = screen.getByRole('button', { name: /Profil actif : Matthieu/i });
+    fireEvent.click(profileBtn);
+    expect(onProfileChange).toHaveBeenCalledWith('agathe');
+
+    const menuBtn = screen.getByRole('button', { name: /Ouvrir le menu/i });
+    expect(menuBtn.querySelector('.menu-sync-dot.is-synced')).not.toBeNull();
+    fireEvent.click(menuBtn);
+    expect(onToggleQuickMenu).toHaveBeenCalledTimes(1);
 
     const mobileLabels = Array.from(container.querySelectorAll('.mobile-nav-label')).map(
       (el) => el.textContent
@@ -73,23 +80,94 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
     expect(mobileLabels).toEqual(['Dashboard', 'Parcours', 'Exercices', 'Map']);
   });
 
-  it('fournit un bouton inline Fiches (N) pendant un Quiz actif pour éviter toute superposition', () => {
+  it('regroupe dictionnaire éclair, fiches, erreurs, thème nuit et sync dans QuickMenuDrawer', () => {
+    expect(stripPinyinTones('nǐ hǎo')).toBe('nihao');
+
+    const onClose = vi.fn();
+    const onOpenDetail = vi.fn();
     const onOpenNotes = vi.fn();
+    const onCreateQuickNote = vi.fn();
+    const onLaunchErrorsQuiz = vi.fn();
+    const onThemeChange = vi.fn();
+    const onTriggerSync = vi.fn();
+    const onOpenSyncModal = vi.fn();
+
+    const state = upsertStudyNote(
+      createEmptyProfileState('matthieu'),
+      {
+        id: 'n_menu',
+        title: 'Fiche Grammaire',
+        content: '**的**',
+        categoryId: 'grammar',
+        level: 1,
+      },
+      1000
+    );
+
     render(
-      createElement(ExercisesView, {
-        progress: createEmptyProfileState('matthieu'),
-        pendingRequest: { source: { type: 'level', level: 1 }, format: 'mix' },
-        onConsumePendingRequest: vi.fn(),
-        onAnswerWord: vi.fn(() => ({ prevStatus: 0 as const, nextStatus: 1 as const })),
-        onCompleteSession: vi.fn(),
+      createElement(QuickMenuDrawer, {
+        open: true,
+        onClose,
+        activeProfile: 'matthieu',
+        onProfileChange: vi.fn(),
+        theme: 'light',
+        onThemeChange,
+        progress: state,
+        notes: Object.values(state.notes),
+        errorCount: 3,
+        syncStatus: 'synced',
         onOpenNotes,
-        onSaveNote: vi.fn(),
+        onCreateQuickNote,
+        onLaunchErrorsQuiz,
+        onOpenDetail,
+        onTriggerSync,
+        onOpenSyncModal,
       })
     );
 
-    const inlineNotesBtn = screen.getByRole('button', { name: /Fiches \(0\)/i });
-    fireEvent.click(inlineNotesBtn);
+    // Recherche éclair sans tons ("nihao")
+    const searchInput = screen.getByPlaceholderText(/Chercher hanzi, pinyin/i);
+    fireEvent.change(searchInput, { target: { value: 'nihao' } });
+    const nihaoResult = screen.getByText('你好');
+    fireEvent.click(nihaoResult);
+    expect(onOpenDetail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: 'word',
+        word: expect.objectContaining({ hanzi: '你好' }),
+      })
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir mes fiches \(1\)/i }));
     expect(onOpenNotes).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Nouvelle fiche/i }));
+    expect(onCreateQuickNote).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Erreurs passées \(3\)/i }));
+    expect(onLaunchErrorsQuiz).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Mode Nuit/i }));
+    expect(onThemeChange).toHaveBeenCalledWith('dark');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Synchroniser$/i }));
+    expect(onTriggerSync).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Configurer & JSON/i }));
+    expect(onOpenSyncModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('applique data-theme="dark" sur documentElement via le menu rapide dans App', () => {
+    window.localStorage.removeItem('carnet_hsk_theme_v1');
+    const appRender = render(createElement(App));
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    fireEvent.click(screen.getByRole('button', { name: /Ouvrir le menu/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Mode Nuit/i }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(window.localStorage.getItem('carnet_hsk_theme_v1')).toBe('dark');
+
+    appRender.unmount();
+    document.documentElement.dataset.theme = 'light';
   });
 
   it('applique la règle mobile de dégagement bas de .app-main après la règle desktop', () => {

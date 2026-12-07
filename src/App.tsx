@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppHeader } from './components/AppHeader';
+import { QuickMenuDrawer } from './components/QuickMenuDrawer';
 import { StudyNotesDrawer } from './components/StudyNotesDrawer';
 import { SupabaseSyncModal } from './components/SupabaseSyncModal';
 import { WordDetailModal, type DetailTarget } from './components/WordDetailModal';
 import { wordsById } from './services/hskCatalog';
 import {
   deleteStudyNote,
+  getActiveErrorWordIds,
   getActiveStudyNotes,
   getCharStatus,
   getWordStatus,
@@ -49,17 +51,36 @@ function parseTabFromHash(): AppTab {
   return 'dashboard';
 }
 
+const THEME_STORAGE_KEY = 'carnet_hsk_theme_v1';
+
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>(() => parseTabFromHash());
   const [activeProfile, setActiveProfile] = useState<ProfileId>(() => loadActiveProfileId());
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [store, setStore] = useState<ProfilesStore>(() => loadLocalProfilesStore());
   const [syncStatus, setSyncStatus] = useState<SyncStateStatus>('local');
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [quickMenuOpen, setQuickMenuOpen] = useState(false);
   const [detailTarget, setDetailTarget] = useState<DetailTarget | null>(null);
   const [pendingQuiz, setPendingQuiz] = useState<{ source: QuizSource; format: QuizFormatFilter } | null>(null);
   const [notesDrawerOpen, setNotesDrawerOpen] = useState(false);
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [theme]);
 
   const syncTimerRef = useRef<number | null>(null);
   const storeRef = useRef<ProfilesStore>(store);
@@ -197,6 +218,23 @@ export function App() {
     : 0;
 
   const activeNotes = getActiveStudyNotes(currentProgress);
+  const errorIds = getActiveErrorWordIds(currentProgress);
+
+  const handleCreateQuickNoteFromMenu = () => {
+    const id = `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    updateCurrentProfile((prev) =>
+      upsertStudyNote(prev, {
+        id,
+        title: 'Nouvelle fiche',
+        content: '# À retenir\n- **Mot** : ==signification ou astuce==',
+        categoryId: 'general',
+        level: 'all',
+        pinned: false,
+      })
+    );
+    setSelectedNoteId(id);
+    setNotesDrawerOpen(true);
+  };
 
   return (
     <div className="app-shell">
@@ -206,9 +244,8 @@ export function App() {
         activeProfile={activeProfile}
         onProfileChange={handleProfileChange}
         syncStatus={syncStatus}
-        onOpenSyncModal={() => setSyncModalOpen(true)}
-        notesCount={activeNotes.length}
-        onOpenNotes={() => handleOpenNotesDrawer()}
+        quickMenuOpen={quickMenuOpen}
+        onToggleQuickMenu={() => setQuickMenuOpen((v) => !v)}
       />
 
       <main className="app-main">
@@ -311,6 +348,27 @@ export function App() {
           saveLocalProfilesStore(nextStore);
           void runCloudSync('matthieu').then(() => runCloudSync('agathe'));
         }}
+      />
+
+      <QuickMenuDrawer
+        open={quickMenuOpen}
+        onClose={() => setQuickMenuOpen(false)}
+        activeProfile={activeProfile}
+        onProfileChange={handleProfileChange}
+        theme={theme}
+        onThemeChange={setTheme}
+        progress={currentProgress}
+        notes={activeNotes}
+        errorCount={errorIds.length}
+        syncStatus={syncStatus}
+        onOpenNotes={handleOpenNotesDrawer}
+        onCreateQuickNote={handleCreateQuickNoteFromMenu}
+        onLaunchErrorsQuiz={() => handleLaunchQuiz({ type: 'errors' }, 'mix')}
+        onOpenDetail={setDetailTarget}
+        onTriggerSync={() => {
+          void runCloudSync(activeProfile);
+        }}
+        onOpenSyncModal={() => setSyncModalOpen(true)}
       />
 
       <StudyNotesDrawer

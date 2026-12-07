@@ -100,3 +100,63 @@
   --container-max: 1320px;
   --header-height: 60px;
 }
+
+:root[data-theme="dark"] {
+  /* Encre & Bambou de nuit */
+  --color-paper-bg: #141916;
+  --color-paper-surface: #1c231f;
+  --color-paper-subtle: #252e29;
+  --color-paper-hover: #2e3933;
+  --color-tile-unlearned: #202823;
+  --color-ink: #efeae0;
+  --color-ink-secondary: #b8b1a3;
+  --color-ink-muted: #968f80;
+  --color-border: #323d36;
+  --color-border-strong: #49584e;
+  --color-backdrop: rgba(10, 13, 11, 0.72);
+
+  /* Accent principal Bambou */
+  --color-accent: #1f6f4a;
+  --color-accent-hover: #278558;
+  --color-accent-soft: #183326;
+  --color-accent-ink: #fffdf9;
+  --color-accent-strong: #84d6ac;
+  --color-focus: #60a5fa;
+
+  /* Accent secondaire Profil Agathe / Sceau */
+  --color-seal: #b34232;
+  --color-seal-soft: #3a1d19;
+  --color-seal-ink: #f9cdc7;
+
+  /* 4 statuts stricts de maîtrise */
+  --color-status-white-bg: #202823;
+  --color-status-white-border: #49584e;
+  --color-status-white-ink: #efeae0;
+
+  --color-status-red-bg: #361c1a;
+  --color-status-red: #e56b61;
+  --color-status-red-border: #8c3b35;
+  --color-status-red-ink: #fad2ce;
+
+  --color-status-orange-bg: #362614;
+  --color-status-orange: #e6993e;
+  --color-status-orange-border: #8f5c1e;
+  --color-status-orange-ink: #fce0ba;
+
+  --color-status-green-bg: #173325;
+  --color-status-green: #38a169;
+  --color-status-green-border: #2c7a51;
+  --color-status-green-ink: #c7f0da;
+
+  /* Surlignage carnet de notes */
+  --color-hl-amber-bg: #4a3712;
+  --color-hl-amber-ink: #fde7a9;
+  --color-hl-red-bg: #4a1f1c;
+  --color-hl-red-ink: #fcd5d1;
+  --color-hl-green-bg: #183d2a;
+  --color-hl-green-ink: #c8f2dc;
+
+  --shadow-sm: 0 1px 3px rgba(8, 10, 9, 0.35);
+  --shadow-md: 0 10px 28px rgba(8, 10, 9, 0.5);
+  --shadow-up: 0 -2px 14px rgba(8, 10, 9, 0.45);
+}

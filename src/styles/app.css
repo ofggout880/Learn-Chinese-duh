@@ -175,14 +175,63 @@ button {
 
 .profile-btn.is-active-matthieu {
   background-color: var(--color-accent);
-  color: var(--color-tile-unlearned);
+  color: var(--color-accent-ink);
   font-weight: 600;
 }
 
 .profile-btn.is-active-agathe {
   background-color: var(--color-seal);
-  color: var(--color-tile-unlearned);
+  color: var(--color-accent-ink);
   font-weight: 600;
+}
+
+.active-profile-pill {
+  border: 1px solid transparent;
+  padding: var(--space-1) var(--space-3);
+  min-height: 36px;
+}
+
+.header-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-paper-surface);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.header-menu-btn:hover {
+  background-color: var(--color-paper-subtle);
+}
+
+.menu-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.menu-sync-dot.is-synced {
+  background-color: var(--color-status-green);
+}
+
+.menu-sync-dot.is-syncing {
+  background-color: var(--color-focus);
+}
+
+.menu-sync-dot.is-error {
+  background-color: var(--color-status-red);
+}
+
+.menu-sync-dot.is-offline {
+  background-color: var(--color-status-orange);
 }
 
 .sync-btn {
@@ -315,6 +364,7 @@ button {
 /* Surfaces & Panels (single containment layer, no card inside card) */
 .surface-panel {
   background-color: var(--color-paper-surface);
+  color: var(--color-ink);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-5);
@@ -365,7 +415,7 @@ button {
 .btn-primary {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-tile-unlearned);
+  color: var(--color-accent-ink);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -410,7 +460,7 @@ button {
 .icon-audio-btn.is-playing {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-tile-unlearned);
+  color: var(--color-accent-ink);
 }
 
 /* Status pills & tiles */
@@ -655,7 +705,7 @@ button {
 
 .seg-btn.is-active {
   background-color: var(--color-accent);
-  color: var(--color-tile-unlearned);
+  color: var(--color-accent-ink);
   font-weight: 600;
 }
 
@@ -684,6 +734,7 @@ button {
   justify-content: space-between;
   gap: var(--space-3);
   background-color: var(--color-paper-surface);
+  color: var(--color-ink);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-4);
@@ -1026,6 +1077,7 @@ button {
   max-height: 90dvh;
   overflow-y: auto;
   background-color: var(--color-paper-surface);
+  color: var(--color-ink);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -1062,6 +1114,7 @@ button {
 
 .code-block {
   background-color: var(--color-paper-subtle);
+  color: var(--color-ink);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-3);
@@ -1132,26 +1185,7 @@ button {
 }
 
 .notes-pull-tab {
-  position: absolute;
-  left: 100%;
-  top: 34%;
-  min-width: 44px;
-  min-height: 88px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-2);
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
-  border: 1px solid var(--color-accent);
-  border-left: 0;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  touch-action: none;
-  user-select: none;
+  display: none;
 }
 
 .notes-pull-tab:hover {
@@ -1327,6 +1361,147 @@ button {
   background-color: var(--color-paper-bg);
 }
 
+/* Menu rapide en haut à droite */
+.quick-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background-color: var(--color-backdrop);
+}
+
+.quick-menu-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 110;
+  width: 400px;
+  max-width: 100%;
+  background-color: var(--color-paper-surface);
+  border-left: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.quick-menu-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-4) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  gap: var(--space-3);
+}
+
+.quick-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quick-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.quick-search-icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.quick-search-input {
+  width: 100%;
+  padding-left: var(--space-8);
+}
+
+.quick-dict-results {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+}
+
+.quick-dict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quick-dict-row:last-child {
+  border-bottom: 0;
+}
+
+.quick-dict-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.quick-dict-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-dict-meta .page-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.quick-seg-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.quick-seg-2 .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.quick-sync-footer {
+  margin-top: auto;
+}
+
+.quick-sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.quick-sync-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
 /* ==========================================================================
    Refonte Mobile (<= 820px)
    ========================================================================== */
@@ -1431,7 +1606,7 @@ button {
   /* Dashboard mobile : essentiel d'abord */
   .dashboard-cta-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     width: 100%;
     margin-bottom: 0;

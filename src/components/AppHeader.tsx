@@ -1,4 +1,4 @@
-import { BookMarked, BookOpen, Cloud, CloudOff, Compass, Grid3X3, LayoutDashboard, RefreshCw, Target, User } from 'lucide-react';
+import { BookOpen, Compass, Grid3X3, LayoutDashboard, Menu, Target, User } from 'lucide-react';
 import type { SyncStateStatus } from '../services/syncService';
 import type { AppTab, ProfileId } from '../types/learning';
 
@@ -8,9 +8,8 @@ interface AppHeaderProps {
   activeProfile: ProfileId;
   onProfileChange: (profile: ProfileId) => void;
   syncStatus: SyncStateStatus;
-  onOpenSyncModal: () => void;
-  notesCount: number;
-  onOpenNotes: () => void;
+  quickMenuOpen: boolean;
+  onToggleQuickMenu: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: AppTab; label: string; mobileLabel: string; icon: typeof LayoutDashboard }> = [
@@ -26,27 +25,12 @@ export function AppHeader({
   activeProfile,
   onProfileChange,
   syncStatus,
-  onOpenSyncModal,
-  notesCount,
-  onOpenNotes,
+  quickMenuOpen,
+  onToggleQuickMenu,
 }: AppHeaderProps) {
-  const syncLabel =
-    syncStatus === 'synced'
-      ? 'Cloud actif'
-      : syncStatus === 'syncing'
-        ? 'Synchro...'
-        : syncStatus === 'offline'
-          ? 'Hors-ligne'
-          : syncStatus === 'error'
-            ? 'Erreur sync'
-            : 'Local';
-
-  const syncClass =
-    syncStatus === 'synced'
-      ? 'sync-btn is-synced'
-      : syncStatus === 'error'
-        ? 'sync-btn is-error'
-        : 'sync-btn';
+  const nextProfile: ProfileId = activeProfile === 'matthieu' ? 'agathe' : 'matthieu';
+  const activeProfileLabel = activeProfile === 'matthieu' ? 'Matthieu' : 'Agathe';
+  const nextProfileLabel = nextProfile === 'matthieu' ? 'Matthieu' : 'Agathe';
 
   return (
     <>
@@ -79,53 +63,34 @@ export function AppHeader({
           </nav>
 
           <div className="header-controls">
-            <div className="profile-switch" role="group" aria-label="Espace apprenant">
-              <button
-                type="button"
-                className={`profile-btn ${activeProfile === 'matthieu' ? 'is-active-matthieu' : ''}`}
-                onClick={() => onProfileChange('matthieu')}
-                aria-pressed={activeProfile === 'matthieu'}
-              >
-                <User size={14} className="profile-btn-icon" aria-hidden="true" />
-                <span>Matthieu</span>
-              </button>
-              <button
-                type="button"
-                className={`profile-btn ${activeProfile === 'agathe' ? 'is-active-agathe' : ''}`}
-                onClick={() => onProfileChange('agathe')}
-                aria-pressed={activeProfile === 'agathe'}
-              >
-                <Compass size={14} className="profile-btn-icon" aria-hidden="true" />
-                <span>Agathe</span>
-              </button>
-            </div>
-
             <button
               type="button"
-              className="sync-btn mobile-only-inline"
-              onClick={onOpenNotes}
-              aria-label={`Ouvrir mes fiches de notes (${notesCount})`}
-              title="Ouvrir mes petites fiches de notes"
+              className={`profile-btn active-profile-pill ${
+                activeProfile === 'matthieu' ? 'is-active-matthieu' : 'is-active-agathe'
+              }`}
+              onClick={() => onProfileChange(nextProfile)}
+              aria-label={`Profil actif : ${activeProfileLabel} (cliquer pour passer sur ${nextProfileLabel})`}
+              title={`Passer au profil ${nextProfileLabel}`}
             >
-              <BookMarked size={15} aria-hidden="true" />
-              <span className="tabular-num">{notesCount}</span>
+              {activeProfile === 'matthieu' ? (
+                <User size={14} className="profile-btn-icon" aria-hidden="true" />
+              ) : (
+                <Compass size={14} className="profile-btn-icon" aria-hidden="true" />
+              )}
+              <span>{activeProfileLabel}</span>
             </button>
 
             <button
               type="button"
-              className={syncClass}
-              onClick={onOpenSyncModal}
-              aria-label={syncLabel}
-              title="Configurer ou vérifier la synchronisation Supabase"
+              className="header-menu-btn"
+              onClick={onToggleQuickMenu}
+              aria-expanded={quickMenuOpen}
+              aria-label="Ouvrir le menu"
+              title="Menu rapide (fiches, dictionnaire, erreurs, synchronisation)"
             >
-              {syncStatus === 'syncing' ? (
-                <RefreshCw size={15} aria-hidden="true" />
-              ) : syncStatus === 'offline' || syncStatus === 'local' ? (
-                <CloudOff size={15} aria-hidden="true" />
-              ) : (
-                <Cloud size={15} aria-hidden="true" />
-              )}
-              <span className="sync-btn-text">{syncLabel}</span>
+              <Menu size={18} aria-hidden="true" />
+              <span className="desktop-only">Menu</span>
+              <span className={`menu-sync-dot is-${syncStatus}`} aria-hidden="true" />
             </button>
           </div>
         </div>

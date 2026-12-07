@@ -130,10 +130,6 @@ export function ParcoursView({
             {cardIndex + 1} sur {unitWords.length}
             <span className="desktop-only">)</span>
           </span>
-          <button type="button" className="btn btn-sm" onClick={() => onOpenNotes()}>
-            <BookMarked size={14} />
-            <span>Fiches ({activeNotes.length})</span>
-          </button>
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -302,10 +298,6 @@ export function ParcoursView({
             Découvre les mots HSK 1, 2 et 3 palier par palier avec leur image, piste MP3, décomposition et phrase d’exemple avant de passer aux exercices.
           </p>
         </div>
-        <button type="button" className="btn" onClick={() => onOpenNotes()}>
-          <BookMarked size={16} />
-          <span>Ouvrir mes fiches ({activeNotes.length})</span>
-        </button>
       </div>
 
       <div className="toolbar-row parcours-filter-row">
