@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppHeader } from './components/AppHeader';
+import { StudyNotesDrawer } from './components/StudyNotesDrawer';
 import { SupabaseSyncModal } from './components/SupabaseSyncModal';
 import { WordDetailModal, type DetailTarget } from './components/WordDetailModal';
 import { wordsById } from './services/hskCatalog';
 import {
   deleteStudyNote,
+  getActiveStudyNotes,
   getCharStatus,
   getWordStatus,
   incrementCompletedSessions,
@@ -56,6 +58,8 @@ export function App() {
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [detailTarget, setDetailTarget] = useState<DetailTarget | null>(null);
   const [pendingQuiz, setPendingQuiz] = useState<{ source: QuizSource; format: QuizFormatFilter } | null>(null);
+  const [notesDrawerOpen, setNotesDrawerOpen] = useState(false);
+  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
 
   const syncTimerRef = useRef<number | null>(null);
   const storeRef = useRef<ProfilesStore>(store);
@@ -171,6 +175,14 @@ export function App() {
     setActiveProfile(nextProfile);
     saveActiveProfileId(nextProfile);
     setDetailTarget(null);
+    setSelectedNoteId(null);
+  };
+
+  const handleOpenNotesDrawer = (noteId?: string | null) => {
+    if (noteId !== undefined) {
+      setSelectedNoteId(noteId);
+    }
+    setNotesDrawerOpen(true);
   };
 
   const handleLaunchQuiz = (source: QuizSource, format: QuizFormatFilter = 'mix') => {
@@ -217,6 +229,10 @@ export function App() {
             }
             onLaunchQuiz={handleLaunchQuiz}
             onOpenDetail={setDetailTarget}
+            onOpenNotes={handleOpenNotesDrawer}
+            onSaveNote={(input) =>
+              updateCurrentProfile((prev) => upsertStudyNote(prev, input))
+            }
           />
         )}
 
@@ -237,11 +253,9 @@ export function App() {
             onCompleteSession={() =>
               updateCurrentProfile((prev) => incrementCompletedSessions(prev))
             }
+            onOpenNotes={handleOpenNotesDrawer}
             onSaveNote={(input) =>
               updateCurrentProfile((prev) => upsertStudyNote(prev, input))
-            }
-            onDeleteNote={(noteId) =>
-              updateCurrentProfile((prev) => deleteStudyNote(prev, noteId))
             }
           />
         )}
@@ -293,6 +307,16 @@ export function App() {
           saveLocalProfilesStore(nextStore);
           void runCloudSync('matthieu').then(() => runCloudSync('agathe'));
         }}
+      />
+
+      <StudyNotesDrawer
+        notes={getActiveStudyNotes(currentProgress)}
+        open={notesDrawerOpen}
+        selectedNoteId={selectedNoteId}
+        onOpenChange={setNotesDrawerOpen}
+        onSelectNoteId={setSelectedNoteId}
+        onSaveNote={(input) => updateCurrentProfile((prev) => upsertStudyNote(prev, input))}
+        onDeleteNote={(noteId) => updateCurrentProfile((prev) => deleteStudyNote(prev, noteId))}
       />
     </div>
   );

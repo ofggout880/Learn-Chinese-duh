@@ -1089,7 +1089,7 @@ button {
 .notes-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 55;
+  z-index: 115;
   background-color: var(--color-backdrop);
 }
 
@@ -1098,7 +1098,7 @@ button {
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 60;
+  z-index: 120;
   width: 430px;
   max-width: calc(100% - 46px);
   background-color: var(--color-paper-surface);

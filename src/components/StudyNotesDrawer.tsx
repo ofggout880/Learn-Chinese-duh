@@ -85,7 +85,22 @@ export function StudyNotesDrawer({
     return notes.find((n) => n.id === selectedNoteId) || notes[0] || null;
   }, [notes, selectedNoteId]);
 
+  const lastSyncedIdRef = useRef<string | null>(null);
+
   useEffect(() => {
+    if (!open && editing) {
+      setEditing(false);
+    }
+  }, [open, editing]);
+
+  useEffect(() => {
+    const nextId = activeNote?.id ?? null;
+    const idChanged = lastSyncedIdRef.current !== nextId;
+    if (!idChanged && editing) {
+      return;
+    }
+    lastSyncedIdRef.current = nextId;
+
     if (activeNote) {
       setDraftTitle(activeNote.title);
       setDraftContent(activeNote.content);
@@ -99,7 +114,7 @@ export function StudyNotesDrawer({
       setDraftLevel('all');
       setDraftPinned(false);
     }
-  }, [activeNote?.id, activeNote?.updatedAt]);
+  }, [activeNote?.id, activeNote?.updatedAt, editing]);
 
   useEffect(() => {
     if (!open) return;

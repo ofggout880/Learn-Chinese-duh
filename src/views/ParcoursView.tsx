@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, BookMarked, CheckCircle2, ChevronLeft, ChevronRight, Play, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import type { DetailTarget } from '../components/WordDetailModal';
@@ -11,7 +11,7 @@ import {
   getWordChars,
   getWordsForUnit,
 } from '../services/hskCatalog';
-import { countWordStatuses, getWordStatus } from '../services/progressionEngine';
+import { countWordStatuses, getActiveStudyNotes, getWordStatus } from '../services/progressionEngine';
 import type { QuizFormatFilter, QuizSource } from '../services/quizGenerator';
 import type { HskLevel, HskUnit, MasteryStatus, ProfileProgressState } from '../types/learning';
 
@@ -21,6 +21,15 @@ interface ParcoursViewProps {
   onSetWordStatus: (wordId: number, status: MasteryStatus) => void;
   onLaunchQuiz: (source: QuizSource, format?: QuizFormatFilter) => void;
   onOpenDetail: (target: DetailTarget) => void;
+  onOpenNotes: (noteId?: string | null) => void;
+  onSaveNote: (input: {
+    id: string;
+    title: string;
+    content: string;
+    categoryId: string;
+    level: HskLevel | 'all';
+    pinned?: boolean;
+  }) => void;
 }
 
 export function ParcoursView({
@@ -29,6 +38,8 @@ export function ParcoursView({
   onSetWordStatus,
   onLaunchQuiz,
   onOpenDetail,
+  onOpenNotes,
+  onSaveNote,
 }: ParcoursViewProps) {
   const [selectedLevel, setSelectedLevel] = useState<HskLevel>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -60,12 +71,43 @@ export function ParcoursView({
 
   const base = (import.meta.env?.BASE_URL as string | undefined) || './';
   const normBase = base.endsWith('/') ? base : `${base}/`;
+  const activeNotes = useMemo(() => getActiveStudyNotes(progress), [progress]);
 
   if (activeUnit && currentWord) {
     const status = getWordStatus(progress, currentWord.id);
     const sentence = getSentenceForWord(currentWord);
     const chars = getWordChars(currentWord);
     const cat = categoriesById.get(currentWord.categoryId);
+
+    const handleAddWordToNote = () => {
+      const existing = activeNotes.find((n) => n.categoryId === currentWord.categoryId);
+      const line = `- **${currentWord.hanzi}** (${currentWord.pinyin}) : ${currentWord.fr}`;
+      if (existing) {
+        if (!existing.content.includes(`**${currentWord.hanzi}**`)) {
+          onSaveNote({
+            id: existing.id,
+            title: existing.title,
+            content: existing.content.trimEnd() ? `${existing.content.trimEnd()}\n${line}` : line,
+            categoryId: existing.categoryId,
+            level: existing.level,
+            pinned: existing.pinned,
+          });
+        }
+        onOpenNotes(existing.id);
+        return;
+      }
+
+      const id = `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      onSaveNote({
+        id,
+        title: `Fiche ${cat?.short || 'Vocabulaire'}`,
+        content: `# ${cat?.label || 'Vocabulaire'}\n${line}`,
+        categoryId: currentWord.categoryId,
+        level: currentWord.level,
+        pinned: false,
+      });
+      onOpenNotes(id);
+    };
 
     return (
       <div className="flashcard-stage">
@@ -77,6 +119,10 @@ export function ParcoursView({
           <span className="page-desc">
             HSK {activeUnit.level} / {activeUnit.title} ({cardIndex + 1} sur {unitWords.length})
           </span>
+          <button type="button" className="btn btn-sm" onClick={() => onOpenNotes()}>
+            <BookMarked size={14} />
+            <span>Fiches ({activeNotes.length})</span>
+          </button>
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -125,6 +171,10 @@ export function ParcoursView({
                 >
                   <CheckCircle2 size={15} />
                   <span>{status === 3 ? 'Connu à 100 %' : 'Marquer déjà connu'}</span>
+                </button>
+                <button type="button" className="btn btn-sm" onClick={handleAddWordToNote}>
+                  <BookMarked size={15} />
+                  <span>Ajouter à une fiche</span>
                 </button>
               </div>
             </div>
@@ -239,6 +289,10 @@ export function ParcoursView({
             Découvre les mots HSK 1, 2 et 3 palier par palier avec leur image, piste MP3, décomposition et phrase d’exemple avant de passer aux exercices.
           </p>
         </div>
+        <button type="button" className="btn" onClick={() => onOpenNotes()}>
+          <BookMarked size={16} />
+          <span>Ouvrir mes fiches ({activeNotes.length})</span>
+        </button>
       </div>
 
       <div className="toolbar-row">
