@@ -4,6 +4,7 @@ import { SupabaseSyncModal } from './components/SupabaseSyncModal';
 import { WordDetailModal, type DetailTarget } from './components/WordDetailModal';
 import { wordsById } from './services/hskCatalog';
 import {
+  deleteStudyNote,
   getCharStatus,
   getWordStatus,
   incrementCompletedSessions,
@@ -13,6 +14,7 @@ import {
   setCharStatusManual,
   setWordStatusManual,
   setWordsStatusBatch,
+  upsertStudyNote,
 } from './services/progressionEngine';
 import type { QuizFormatFilter, QuizSource } from './services/quizGenerator';
 import {
@@ -234,6 +236,12 @@ export function App() {
             }}
             onCompleteSession={() =>
               updateCurrentProfile((prev) => incrementCompletedSessions(prev))
+            }
+            onSaveNote={(input) =>
+              updateCurrentProfile((prev) => upsertStudyNote(prev, input))
+            }
+            onDeleteNote={(noteId) =>
+              updateCurrentProfile((prev) => deleteStudyNote(prev, noteId))
             }
           />
         )}

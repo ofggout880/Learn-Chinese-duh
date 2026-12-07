@@ -1,9 +1,10 @@
-import { AlertTriangle, CheckCircle2, Eye, EyeOff, Play, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { AlertTriangle, BookMarked, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
+import { StudyNotesDrawer } from '../components/StudyNotesDrawer';
 import { audioPlayer } from '../services/audioPlayer';
-import { CATEGORIES, HSK_WORDS, sentencesById } from '../services/hskCatalog';
-import { getActiveErrorWordIds } from '../services/progressionEngine';
+import { CATEGORIES, HSK_WORDS, categoriesById, sentencesById } from '../services/hskCatalog';
+import { getActiveErrorWordIds, getActiveStudyNotes } from '../services/progressionEngine';
 import {
   generateQuizSession,
   type QuizFormatFilter,
@@ -19,6 +20,15 @@ interface ExercisesViewProps {
   onConsumePendingRequest: () => void;
   onAnswerWord: (wordId: number, isCorrect: boolean) => { prevStatus: MasteryStatus; nextStatus: MasteryStatus };
   onCompleteSession: () => void;
+  onSaveNote: (input: {
+    id: string;
+    title: string;
+    content: string;
+    categoryId: string;
+    level: HskLevel | 'all';
+    pinned?: boolean;
+  }) => void;
+  onDeleteNote: (noteId: string) => void;
 }
 
 interface SessionOutcome {
@@ -41,12 +51,18 @@ export function ExercisesView({
   onConsumePendingRequest,
   onAnswerWord,
   onCompleteSession,
+  onSaveNote,
+  onDeleteNote,
 }: ExercisesViewProps) {
   const [sourceMode, setSourceMode] = useState<'category' | 'level' | 'errors' | 'review'>('level');
   const [selectedLevel, setSelectedLevel] = useState<HskLevel | 'all'>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('food');
   const [format, setFormat] = useState<QuizFormatFilter>('mix');
   const [length, setLength] = useState<number>(10);
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
+  const notes = useMemo(() => getActiveStudyNotes(progress), [progress]);
 
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [qIndex, setQIndex] = useState(0);
@@ -144,12 +160,26 @@ export function ExercisesView({
     }
   };
 
+  const renderDrawer = () => (
+    <StudyNotesDrawer
+      notes={notes}
+      open={drawerOpen}
+      selectedNoteId={selectedNoteId}
+      onOpenChange={setDrawerOpen}
+      onSelectNoteId={setSelectedNoteId}
+      onSaveNote={onSaveNote}
+      onDeleteNote={onDeleteNote}
+    />
+  );
+
   if (sessionFinished) {
     const score = outcomes.filter((o) => o.isCorrect).length;
     const wrongOutcomes = outcomes.filter((o) => !o.isCorrect);
 
     return (
-      <div className="quiz-shell surface-panel">
+      <>
+        {renderDrawer()}
+        <div className="quiz-shell surface-panel">
         <h1 className="page-title">Bilan de la session</h1>
         <p className="fr-lead tabular-num">
           Score : {score} sur {outcomes.length} ({Math.round((score / Math.max(1, outcomes.length)) * 100)} %)
@@ -189,13 +219,16 @@ export function ExercisesView({
           )}
         </div>
       </div>
+      </>
     );
   }
 
   if (currentQuestion) {
     const ratio = (qIndex + (answeredCorrect !== null ? 1 : 0)) / questions.length;
     return (
-      <div className="quiz-shell">
+      <>
+        {renderDrawer()}
+        <div className="quiz-shell">
         <div className="level-row-head">
           <button type="button" className="btn btn-sm" onClick={() => setQuestions([])}>
             Quitter la session
@@ -396,6 +429,7 @@ export function ExercisesView({
           )}
         </article>
       </div>
+      </>
     );
   }
 
@@ -413,16 +447,85 @@ export function ExercisesView({
     startSession(source, format, length);
   };
 
+  const handleCreateQuickNote = () => {
+    const id = `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const catId = sourceMode === 'category' ? selectedCategory : 'general';
+    const catLabel = categoriesById.get(catId)?.short || 'Général';
+    onSaveNote({
+      id,
+      title: `Fiche ${catLabel}`,
+      content: '# À retenir\n- **Mot** : ==signification ou astuce==',
+      categoryId: catId,
+      level: selectedLevel,
+      pinned: false,
+    });
+    setSelectedNoteId(id);
+    setDrawerOpen(true);
+  };
+
   return (
-    <div className="quiz-shell">
-      <div className="page-head">
-        <div>
-          <h1 className="page-title">Centre d’exercices</h1>
-          <p className="page-desc">
-            Entraîne-toi par sujet, sur un niveau HSK global ou sur tes erreurs passées (images, pistes MP3, vocabulaire et phrases en contexte).
-          </p>
+    <>
+      {renderDrawer()}
+      <div className="quiz-shell">
+        <div className="page-head">
+          <div>
+            <h1 className="page-title">Centre d’exercices</h1>
+            <p className="page-desc">
+              Entraîne-toi par sujet, sur un niveau HSK global ou sur tes erreurs passées (images, pistes MP3, vocabulaire et phrases en contexte).
+            </p>
+          </div>
+          <button type="button" className="btn" onClick={() => setDrawerOpen(true)}>
+            <BookMarked size={16} />
+            <span>Ouvrir mes fiches ({notes.length})</span>
+          </button>
         </div>
-      </div>
+
+        <section className="surface-panel form-stack" style={{ marginBottom: 20 }}>
+          <div className="level-row-head">
+            <div>
+              <h2 className="section-heading" style={{ marginBottom: 4 }}>
+                Mes petites fiches de notes
+              </h2>
+              <p className="page-desc">
+                Choisis une fiche pour la relire ou glisse l’onglet vert à gauche vers la droite pendant tes exercices.
+              </p>
+            </div>
+            <button type="button" className="btn btn-sm" onClick={handleCreateQuickNote}>
+              <Plus size={14} />
+              <span>Nouvelle fiche</span>
+            </button>
+          </div>
+
+          {notes.length === 0 ? (
+            <p className="page-desc">
+              Aucune petite fiche créée pour l’instant. Crée une fiche pour noter des règles, du gras et du surlignage sur tes leçons.
+            </p>
+          ) : (
+            <div className="notes-home-grid">
+              {notes.slice(0, 6).map((n) => {
+                const cat = categoriesById.get(n.categoryId);
+                return (
+                  <button
+                    key={n.id}
+                    type="button"
+                    className="note-home-tile"
+                    onClick={() => {
+                      setSelectedNoteId(n.id);
+                      setDrawerOpen(true);
+                    }}
+                  >
+                    <strong>{n.title || 'Sans titre'}</strong>
+                    <span className="page-desc">
+                      {n.pinned ? 'Épinglée ' : ''}
+                      {n.level !== 'all' ? `HSK ${n.level} ` : ''}
+                      {cat ? cat.short : 'Général'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
       <section className="surface-panel form-stack">
         <div>
@@ -572,6 +675,7 @@ export function ExercisesView({
           </button>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

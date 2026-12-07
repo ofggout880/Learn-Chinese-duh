@@ -128,7 +128,7 @@ declare
   v_val jsonb;
   v_count integer;
   v_allowed_top text[] := array[
-    'profileId', 'words', 'charOverrides',
+    'profileId', 'words', 'charOverrides', 'notes',
     'sessionsCompleted', 'totalAnswers', 'totalCorrect', 'lastActiveAt'
   ];
 begin
@@ -136,8 +136,8 @@ begin
     return false;
   end if;
 
-  -- Plafond strict : 256 Ko max par profil (total base < 512 Ko)
-  if pg_column_size(p_state) > 262144 then
+  -- Plafond strict : 512 Ko max par profil (total base ~1 Mo max sur 500 Mo gratuits)
+  if pg_column_size(p_state) > 524288 then
     return false;
   end if;
 
@@ -192,6 +192,30 @@ begin
         return false;
       end if;
       if (v_val->>'status')::numeric not in (0, 1, 2, 3) then
+        return false;
+      end if;
+    end loop;
+  end if;
+
+  if p_state ? 'notes' then
+    if jsonb_typeof(p_state->'notes') <> 'object' then
+      return false;
+    end if;
+    select count(*) into v_count from jsonb_object_keys(p_state->'notes');
+    if v_count > 200 then
+      return false;
+    end if;
+    for v_k, v_val in select key, value from jsonb_each(p_state->'notes') loop
+      if v_k !~ '^[a-zA-Z0-9_-]{1,48}$' or jsonb_typeof(v_val) <> 'object' then
+        return false;
+      end if;
+      if not (v_val ? 'title') or jsonb_typeof(v_val->'title') <> 'string' or char_length(v_val->>'title') > 120 then
+        return false;
+      end if;
+      if not (v_val ? 'content') or jsonb_typeof(v_val->'content') <> 'string' or char_length(v_val->>'content') > 12000 then
+        return false;
+      end if;
+      if not (v_val ? 'updatedAt') or jsonb_typeof(v_val->'updatedAt') <> 'number' or (v_val->>'updatedAt')::numeric < 0 then
         return false;
       end if;
     end loop;

@@ -15,7 +15,7 @@ L'application fonctionne immédiatement en mode **local / hors-ligne** sur chaqu
 * **Aucune lecture/écriture directe sur les tables** : RLS activé sans aucune policy publique (`HTTP 401` sur `/rest/v1/learner_progress`, `/rest/v1/app_sync_secret` et `/rest/v1/sync_rate_limit`).
 * **Mot de passe non modifiable depuis l'extérieur** : seule la fonction privée `admin_set_sync_secret` (inaccessible aux clés publiques) peut définir ou changer le mot de passe.
 * **Anti-bruteforce** : 5 tentatives erronées en 10 minutes déclenchent un verrouillage automatique de 15 minutes.
-* **Pare-feu JSONB** : chaque profil est limité à 256 Ko max avec validation stricte de la structure (impossible d'injecter du texte arbitraire ou de saturer la base).
+* **Pare-feu JSONB** : chaque profil est limité à 512 Ko max avec validation stricte de la structure (vocabulaire + jusqu'à 200 fiches de notes, impossible d'injecter du contenu hors schéma ou de saturer la base).
 
 ## Étape 2 — Fermer les inscriptions Supabase Auth (recommandé)
 Dans Supabase : **Authentication > Sign In / Providers > User Signups** : passe **Allow new users to sign up** sur **OFF** et sauvegarde.

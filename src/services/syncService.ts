@@ -6,10 +6,12 @@ import {
 } from '../config/supabaseConfig';
 import type {
   CharOverride,
+  HskLevel,
   MasteryStatus,
   ProfileId,
   ProfileProgressState,
   ProfilesStore,
+  StudyNoteCard,
   WordProgress,
 } from '../types/learning';
 import { createEmptyProfileState, mergeProfileStates } from './progressionEngine';
@@ -107,10 +109,39 @@ export function sanitizeProfileState(
     }
   }
 
+  const safeNotes: Record<string, StudyNoteCard> = {};
+  if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
+    let count = 0;
+    for (const [nid, val] of Object.entries(obj.notes as Record<string, unknown>)) {
+      if (count >= 200) break;
+      if (DANGEROUS_KEYS.has(nid) || !/^[a-zA-Z0-9_-]{1,48}$/.test(nid)) continue;
+      if (!val || typeof val !== 'object' || Array.isArray(val)) continue;
+      const n = val as Record<string, unknown>;
+      const title = typeof n.title === 'string' ? n.title.slice(0, 120) : '';
+      const content = typeof n.content === 'string' ? n.content.slice(0, 12_000) : '';
+      const categoryId = typeof n.categoryId === 'string' ? n.categoryId.slice(0, 48) : 'general';
+      const lvl: HskLevel | 'all' =
+        n.level === 1 || n.level === 2 || n.level === 3 || n.level === 'all' ? n.level : 'all';
+
+      safeNotes[nid] = {
+        id: nid,
+        title,
+        content,
+        categoryId,
+        level: lvl,
+        pinned: Boolean(n.pinned),
+        deleted: Boolean(n.deleted),
+        updatedAt: clampTimestamp(n.updatedAt, now),
+      };
+      count += 1;
+    }
+  }
+
   return {
     profileId,
     words: safeWords,
     charOverrides: safeChars,
+    notes: safeNotes,
     sessionsCompleted: clampNonNegInt(obj.sessionsCompleted, 100_000),
     totalAnswers: clampNonNegInt(obj.totalAnswers, 1_000_000),
     totalCorrect: clampNonNegInt(obj.totalCorrect, 1_000_000),
@@ -159,6 +190,29 @@ export function areProfileStatesEqual(a: ProfileProgressState, b: ProfileProgres
     const ac = a.charOverrides[k];
     const bc = b.charOverrides[k];
     if (!bc || ac.status !== bc.status || ac.updatedAt !== bc.updatedAt) {
+      return false;
+    }
+  }
+
+  const aNotes = a.notes || {};
+  const bNotes = b.notes || {};
+  const aNoteKeys = Object.keys(aNotes);
+  const bNoteKeys = Object.keys(bNotes);
+  if (aNoteKeys.length !== bNoteKeys.length) return false;
+
+  for (const k of aNoteKeys) {
+    const an = aNotes[k];
+    const bn = bNotes[k];
+    if (
+      !bn ||
+      an.title !== bn.title ||
+      an.content !== bn.content ||
+      an.categoryId !== bn.categoryId ||
+      an.level !== bn.level ||
+      Boolean(an.pinned) !== Boolean(bn.pinned) ||
+      Boolean(an.deleted) !== Boolean(bn.deleted) ||
+      an.updatedAt !== bn.updatedAt
+    ) {
       return false;
     }
   }
@@ -358,6 +412,23 @@ export async function syncProfileWithSupabase(
       if (pushData && typeof pushData === 'object' && !Array.isArray(pushData) && 'ok' in pushData) {
         const pushEnv = pushData as RpcEnvelope;
         if (!pushEnv.ok) {
+          // Compatibilité si la base distante a encore le pare-feu SQL V2 (sans 'notes')
+          if (pushEnv.code === 'INVALID_PAYLOAD' && Object.keys(merged.notes || {}).length > 0) {
+            const { notes: _omitNotes, ...withoutNotes } = merged;
+            await client.rpc('push_learner_progress', {
+              p_secret: creds.secret,
+              p_profile_id: profileId,
+              p_state: withoutNotes,
+            });
+            setProfileDirty(profileId, true);
+            return {
+              status: 'error',
+              mergedState: merged,
+              message:
+                'Mots synchronisés. Exécutez la mise à jour SQL (Sync Cloud > Paramètres avancés) pour activer aussi la synchro Cloud des fiches de notes.',
+            };
+          }
+
           setProfileDirty(profileId, true);
           return {
             status: 'error',

@@ -48,6 +48,14 @@
   --color-status-green-border: #4ea578;
   --color-status-green-ink: #10492c;
 
+  /* Surlignage carnet de notes */
+  --color-hl-amber-bg: #fae6a7;
+  --color-hl-amber-ink: #4a3004;
+  --color-hl-red-bg: #fad6d2;
+  --color-hl-red-ink: #6e1813;
+  --color-hl-green-bg: #cfeede;
+  --color-hl-green-ink: #0f4428;
+
   /* Typographie */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-hanzi: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Songti SC", "Microsoft YaHei", sans-serif;

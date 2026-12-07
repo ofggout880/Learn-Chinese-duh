@@ -1,10 +1,12 @@
 import type {
   CharOverride,
   HskChar,
+  HskLevel,
   HskWord,
   MasteryStatus,
   ProfileId,
   ProfileProgressState,
+  StudyNoteCard,
   WordProgress,
 } from '../types/learning';
 
@@ -13,6 +15,7 @@ export function createEmptyProfileState(profileId: ProfileId): ProfileProgressSt
     profileId,
     words: {},
     charOverrides: {},
+    notes: {},
     sessionsCompleted: 0,
     totalAnswers: 0,
     totalCorrect: 0,
@@ -337,15 +340,94 @@ export function mergeProfileStates(
     }
   }
 
+  const mergedNotes: Record<string, StudyNoteCard> = { ...(remote.notes || {}) };
+  for (const [nid, lNote] of Object.entries(local.notes || {})) {
+    const rNote = mergedNotes[nid];
+    if (!rNote || lNote.updatedAt >= rNote.updatedAt) {
+      mergedNotes[nid] = lNote;
+    }
+  }
+
   return {
     profileId: local.profileId,
     words: mergedWords,
     charOverrides: mergedChars,
+    notes: mergedNotes,
     sessionsCompleted: Math.max(local.sessionsCompleted, remote.sessionsCompleted),
     totalAnswers: Math.max(local.totalAnswers, remote.totalAnswers),
     totalCorrect: Math.max(local.totalCorrect, remote.totalCorrect),
     lastActiveAt: Math.max(local.lastActiveAt, remote.lastActiveAt),
   };
+}
+
+export function upsertStudyNote(
+  state: ProfileProgressState,
+  input: {
+    id: string;
+    title: string;
+    content: string;
+    categoryId: string;
+    level: HskLevel | 'all';
+    pinned?: boolean;
+  },
+  now = Date.now()
+): ProfileProgressState {
+  const safeId = input.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48) || `note_${now}`;
+  const card: StudyNoteCard = {
+    id: safeId,
+    title: input.title.slice(0, 120),
+    content: input.content.slice(0, 12_000),
+    categoryId: input.categoryId || 'general',
+    level: input.level,
+    pinned: Boolean(input.pinned),
+    deleted: false,
+    updatedAt: now,
+  };
+  return {
+    ...state,
+    lastActiveAt: now,
+    notes: {
+      ...(state.notes || {}),
+      [safeId]: card,
+    },
+  };
+}
+
+export function deleteStudyNote(
+  state: ProfileProgressState,
+  noteId: string,
+  now = Date.now()
+): ProfileProgressState {
+  const existing = (state.notes || {})[noteId];
+  if (!existing) return state;
+  return {
+    ...state,
+    lastActiveAt: now,
+    notes: {
+      ...(state.notes || {}),
+      [noteId]: {
+        id: noteId,
+        title: '',
+        content: '',
+        categoryId: 'general',
+        level: 'all',
+        pinned: false,
+        deleted: true,
+        updatedAt: now,
+      },
+    },
+  };
+}
+
+export function getActiveStudyNotes(state: ProfileProgressState): StudyNoteCard[] {
+  return Object.values(state.notes || {})
+    .filter((n) => !n.deleted)
+    .sort((a, b) => {
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+        return a.pinned ? -1 : 1;
+      }
+      return b.updatedAt - a.updatedAt;
+    });
 }
 
 export interface StatusCounts {

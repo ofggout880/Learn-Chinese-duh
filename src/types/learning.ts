@@ -77,10 +77,22 @@ export interface CharOverride {
   updatedAt: number;
 }
 
+export interface StudyNoteCard {
+  id: string;
+  title: string;
+  content: string;
+  categoryId: string;
+  level: HskLevel | 'all';
+  pinned?: boolean;
+  deleted?: boolean;
+  updatedAt: number;
+}
+
 export interface ProfileProgressState {
   profileId: ProfileId;
   words: Record<string, WordProgress>;
   charOverrides: Record<string, CharOverride>;
+  notes: Record<string, StudyNoteCard>;
   sessionsCompleted: number;
   totalAnswers: number;
   totalCorrect: number;
