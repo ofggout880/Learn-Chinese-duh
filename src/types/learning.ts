@@ -1,0 +1,93 @@
+export type HskLevel = 1 | 2 | 3;
+
+export type MasteryStatus = 0 | 1 | 2 | 3;
+// 0 = Blanc (Non appris)
+// 1 = Rouge (Découvert)
+// 2 = Orange (En cours d'apprentissage)
+// 3 = Vert (Connu à 100 %)
+
+export type ProfileId = 'matthieu' | 'agathe';
+
+export type AppTab = 'dashboard' | 'parcours' | 'exercices' | 'map';
+
+export interface HskWord {
+  id: number;
+  level: HskLevel;
+  hanzi: string;
+  pinyin: string;
+  pos: string;
+  fr: string;
+  frAlt: string[];
+  categoryId: string;
+  unitId: string;
+  audio: string;
+  illustration: string | null;
+  sentenceId: string | null;
+  chars: string[];
+}
+
+export interface HskChar {
+  char: string;
+  hex: string;
+  level: HskLevel;
+  pinyin: string;
+  fr: string;
+  audio: string;
+  wordIds: number[];
+}
+
+export interface SentenceToken {
+  word: string;
+  pinyin: string;
+  fr: string;
+}
+
+export interface HskSentence {
+  id: string;
+  level: HskLevel;
+  hanzi: string;
+  pinyin: string;
+  fr: string;
+  audio: string;
+  tokens: SentenceToken[];
+}
+
+export interface HskUnit {
+  id: string;
+  order: number;
+  level: HskLevel;
+  categoryId: string;
+  title: string;
+  wordIds: number[];
+}
+
+export interface WordProgress {
+  status: MasteryStatus;
+  streak: number;
+  correct: number;
+  wrong: number;
+  updatedAt: number;
+  lastErrorAt?: number;
+  resolvedErrorAt?: number;
+  manual?: boolean;
+}
+
+export interface CharOverride {
+  status: MasteryStatus;
+  updatedAt: number;
+}
+
+export interface ProfileProgressState {
+  profileId: ProfileId;
+  words: Record<string, WordProgress>;
+  charOverrides: Record<string, CharOverride>;
+  sessionsCompleted: number;
+  totalAnswers: number;
+  totalCorrect: number;
+  lastActiveAt: number;
+}
+
+export interface ProfilesStore {
+  matthieu: ProfileProgressState;
+  agathe: ProfileProgressState;
+}

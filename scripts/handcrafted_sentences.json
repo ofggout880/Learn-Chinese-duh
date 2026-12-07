@@ -1,0 +1,745 @@
+[
+  {
+    "targetHanzi": "女士",
+    "level": 1,
+    "chinese": "王女士是我的汉语老师。",
+    "pinyin": "Wáng nǚshì shì wǒ de Hànyǔ lǎoshī.",
+    "fr": "Madame Wang est ma professeure de chinois.",
+    "tokens": [
+      {"word": "王", "pinyin": "Wáng", "fr": "Wang"},
+      {"word": "女士", "pinyin": "nǚshì", "fr": "Madame"},
+      {"word": "是", "pinyin": "shì", "fr": "être"},
+      {"word": "我的", "pinyin": "wǒ de", "fr": "mon / ma"},
+      {"word": "汉语", "pinyin": "Hànyǔ", "fr": "chinois"},
+      {"word": "老师", "pinyin": "lǎoshī", "fr": "professeur"}
+    ]
+  },
+  {
+    "targetHanzi": "没意思",
+    "level": 2,
+    "chinese": "我觉得这个电影很没意思。",
+    "pinyin": "Wǒ juéde zhège diànyǐng hěn méi yìsi.",
+    "fr": "Je trouve que ce film est vraiment ennuyeux.",
+    "tokens": [
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "觉得", "pinyin": "juéde", "fr": "trouver / penser"},
+      {"word": "这个", "pinyin": "zhège", "fr": "ce"},
+      {"word": "电影", "pinyin": "diànyǐng", "fr": "film"},
+      {"word": "很", "pinyin": "hěn", "fr": "très"},
+      {"word": "没意思", "pinyin": "méi yìsi", "fr": "ennuyeux / sans intérêt"}
+    ]
+  },
+  {
+    "targetHanzi": "妻子",
+    "level": 2,
+    "chinese": "他的妻子在医院工作。",
+    "pinyin": "Tā de qīzi zài yīyuàn gōngzuò.",
+    "fr": "Sa femme travaille à l'hôpital.",
+    "tokens": [
+      {"word": "他的", "pinyin": "tā de", "fr": "son / sa"},
+      {"word": "妻子", "pinyin": "qīzi", "fr": "épouse / femme"},
+      {"word": "在", "pinyin": "zài", "fr": "à"},
+      {"word": "医院", "pinyin": "yīyuàn", "fr": "hôpital"},
+      {"word": "工作", "pinyin": "gōngzuò", "fr": "travailler"}
+    ]
+  },
+  {
+    "targetHanzi": "踢",
+    "level": 2,
+    "chinese": "弟弟喜欢在公园踢足球。",
+    "pinyin": "Dìdi xǐhuan zài gōngyuán tī zúqiú.",
+    "fr": "Mon petit frère aime jouer au football au parc.",
+    "tokens": [
+      {"word": "弟弟", "pinyin": "dìdi", "fr": "petit frère"},
+      {"word": "喜欢", "pinyin": "xǐhuan", "fr": "aimer"},
+      {"word": "在", "pinyin": "zài", "fr": "à"},
+      {"word": "公园", "pinyin": "gōngyuán", "fr": "parc"},
+      {"word": "踢", "pinyin": "tī", "fr": "donner un coup de pied / jouer"},
+      {"word": "足球", "pinyin": "zúqiú", "fr": "football"}
+    ]
+  },
+  {
+    "targetHanzi": "丈夫",
+    "level": 2,
+    "chinese": "她的丈夫每天早上喝咖啡。",
+    "pinyin": "Tā de zhàngfu měitiān zǎoshang hē kāfēi.",
+    "fr": "Son mari boit du café tous les matins.",
+    "tokens": [
+      {"word": "她的", "pinyin": "tā de", "fr": "son"},
+      {"word": "丈夫", "pinyin": "zhàngfu", "fr": "mari"},
+      {"word": "每天", "pinyin": "měitiān", "fr": "tous les jours"},
+      {"word": "早上", "pinyin": "zǎoshang", "fr": "matin"},
+      {"word": "喝", "pinyin": "hē", "fr": "boire"},
+      {"word": "咖啡", "pinyin": "kāfēi", "fr": "café"}
+    ]
+  },
+  {
+    "targetHanzi": "阿姨",
+    "level": 3,
+    "chinese": "阿姨给我们买了新鲜的水果。",
+    "pinyin": "Āyí gěi wǒmen mǎi le xīnxiān de shuǐguǒ.",
+    "fr": "Ma tante nous a acheté des fruits frais.",
+    "tokens": [
+      {"word": "阿姨", "pinyin": "āyí", "fr": "tante"},
+      {"word": "给", "pinyin": "gěi", "fr": "pour"},
+      {"word": "我们", "pinyin": "wǒmen", "fr": "nous"},
+      {"word": "买了", "pinyin": "mǎi le", "fr": "a acheté"},
+      {"word": "新鲜的", "pinyin": "xīnxiān de", "fr": "frais"},
+      {"word": "水果", "pinyin": "shuǐguǒ", "fr": "fruits"}
+    ]
+  },
+  {
+    "targetHanzi": "矮",
+    "level": 3,
+    "chinese": "哥哥比我高，我比哥哥矮。",
+    "pinyin": "Gēge bǐ wǒ gāo, wǒ bǐ gēge ǎi.",
+    "fr": "Mon grand frère est plus grand que moi, je suis plus petit que lui.",
+    "tokens": [
+      {"word": "哥哥", "pinyin": "gēge", "fr": "grand frère"},
+      {"word": "比", "pinyin": "bǐ", "fr": "par rapport à"},
+      {"word": "我", "pinyin": "wǒ", "fr": "moi"},
+      {"word": "高", "pinyin": "gāo", "fr": "grand"},
+      {"word": "矮", "pinyin": "ǎi", "fr": "petit (taille)"}
+    ]
+  },
+  {
+    "targetHanzi": "冰",
+    "level": 3,
+    "chinese": "天气很热，我想加一点儿冰。",
+    "pinyin": "Tiānqì hěn rè, wǒ xiǎng jiā yìdiǎnr bīng.",
+    "fr": "Il fait très chaud, je voudrais ajouter un peu de glace.",
+    "tokens": [
+      {"word": "天气", "pinyin": "tiānqì", "fr": "temps / météo"},
+      {"word": "很", "pinyin": "hěn", "fr": "très"},
+      {"word": "热", "pinyin": "rè", "fr": "chaud"},
+      {"word": "我想", "pinyin": "wǒ xiǎng", "fr": "je voudrais"},
+      {"word": "加", "pinyin": "jiā", "fr": "ajouter"},
+      {"word": "一点儿", "pinyin": "yìdiǎnr", "fr": "un peu"},
+      {"word": "冰", "pinyin": "bīng", "fr": "glace"}
+    ]
+  },
+  {
+    "targetHanzi": "冰激凌",
+    "level": 3,
+    "chinese": "夏天我最喜欢吃冰激凌。",
+    "pinyin": "Xiàtiān wǒ zuì xǐhuan chī bīngjīlíng.",
+    "fr": "En été, ce que j'aime le plus manger, c'est la glace.",
+    "tokens": [
+      {"word": "夏天", "pinyin": "xiàtiān", "fr": "été"},
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "最", "pinyin": "zuì", "fr": "le plus"},
+      {"word": "喜欢", "pinyin": "xǐhuan", "fr": "aimer"},
+      {"word": "吃", "pinyin": "chī", "fr": "manger"},
+      {"word": "冰激凌", "pinyin": "bīngjīlíng", "fr": "glace / crème glacée"}
+    ]
+  },
+  {
+    "targetHanzi": "冰箱",
+    "level": 3,
+    "chinese": "冰箱里面有牛奶和鸡蛋。",
+    "pinyin": "Bīngxiāng lǐmiàn yǒu niúnǎi hé jīdàn.",
+    "fr": "Il y a du lait et des œufs dans le réfrigérateur.",
+    "tokens": [
+      {"word": "冰箱", "pinyin": "bīngxiāng", "fr": "réfrigérateur"},
+      {"word": "里面", "pinyin": "lǐmiàn", "fr": "à l'intérieur"},
+      {"word": "有", "pinyin": "yǒu", "fr": "il y a"},
+      {"word": "牛奶", "pinyin": "niúnǎi", "fr": "lait"},
+      {"word": "和", "pinyin": "hé", "fr": "et"},
+      {"word": "鸡蛋", "pinyin": "jīdàn", "fr": "œuf"}
+    ]
+  },
+  {
+    "targetHanzi": "尝",
+    "level": 3,
+    "chinese": "你尝一尝我做的中国菜吧。",
+    "pinyin": "Nǐ cháng yi cháng wǒ zuò de Zhōngguócài ba.",
+    "fr": "Goûte donc le plat chinois que j'ai préparé.",
+    "tokens": [
+      {"word": "你", "pinyin": "nǐ", "fr": "tu"},
+      {"word": "尝", "pinyin": "cháng", "fr": "goûter"},
+      {"word": "一尝", "pinyin": "yi cháng", "fr": "un peu"},
+      {"word": "我做的", "pinyin": "wǒ zuò de", "fr": "que j'ai fait"},
+      {"word": "中国菜", "pinyin": "Zhōngguócài", "fr": "plat chinois"},
+      {"word": "吧", "pinyin": "ba", "fr": "suggestion"}
+    ]
+  },
+  {
+    "targetHanzi": "聪明",
+    "level": 3,
+    "chinese": "这个小女孩儿非常聪明。",
+    "pinyin": "Zhège xiǎo nǚháir fēicháng cōngmíng.",
+    "fr": "Cette petite fille est très intelligente.",
+    "tokens": [
+      {"word": "这个", "pinyin": "zhège", "fr": "cette"},
+      {"word": "小", "pinyin": "xiǎo", "fr": "petite"},
+      {"word": "女孩儿", "pinyin": "nǚháir", "fr": "fille"},
+      {"word": "非常", "pinyin": "fēicháng", "fr": "très"},
+      {"word": "聪明", "pinyin": "cōngmíng", "fr": "intelligent"}
+    ]
+  },
+  {
+    "targetHanzi": "打扫",
+    "level": 3,
+    "chinese": "周末我经常打扫房间。",
+    "pinyin": "Zhōumò wǒ jīngcháng dǎsǎo fángjiān.",
+    "fr": "Le week-end, je nettoie souvent ma chambre.",
+    "tokens": [
+      {"word": "周末", "pinyin": "zhōumò", "fr": "week-end"},
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "经常", "pinyin": "jīngcháng", "fr": "souvent"},
+      {"word": "打扫", "pinyin": "dǎsǎo", "fr": "nettoyer / balayer"},
+      {"word": "房间", "pinyin": "fángjiān", "fr": "chambre"}
+    ]
+  },
+  {
+    "targetHanzi": "大熊猫",
+    "level": 3,
+    "chinese": "成都的大熊猫非常可爱。",
+    "pinyin": "Chéngdū de dàxióngmāo fēicháng kě'ài.",
+    "fr": "Les pandas géants de Chengdu sont adorables.",
+    "tokens": [
+      {"word": "成都的", "pinyin": "Chéngdū de", "fr": "de Chengdu"},
+      {"word": "大熊猫", "pinyin": "dàxióngmāo", "fr": "panda géant"},
+      {"word": "非常", "pinyin": "fēicháng", "fr": "très"},
+      {"word": "可爱", "pinyin": "kě'ài", "fr": "mignon / adorable"}
+    ]
+  },
+  {
+    "targetHanzi": "蛋糕",
+    "level": 3,
+    "chinese": "今天是妈妈的生日，我们买了蛋糕。",
+    "pinyin": "Jīntiān shì māma de shēngrì, wǒmen mǎi le dàngāo.",
+    "fr": "Aujourd'hui c'est l'anniversaire de maman, nous avons acheté un gâteau.",
+    "tokens": [
+      {"word": "今天", "pinyin": "jīntiān", "fr": "aujourd'hui"},
+      {"word": "是", "pinyin": "shì", "fr": "être"},
+      {"word": "妈妈的", "pinyin": "māma de", "fr": "de maman"},
+      {"word": "生日", "pinyin": "shēngrì", "fr": "anniversaire"},
+      {"word": "我们", "pinyin": "wǒmen", "fr": "nous"},
+      {"word": "买了", "pinyin": "mǎi le", "fr": "avons acheté"},
+      {"word": "蛋糕", "pinyin": "dàngāo", "fr": "gâteau"}
+    ]
+  },
+  {
+    "targetHanzi": "电子书",
+    "level": 3,
+    "chinese": "我在手机上经常看电子书。",
+    "pinyin": "Wǒ zài shǒujī shang jīngcháng kàn diànzǐshū.",
+    "fr": "Je lis souvent des livres numériques sur mon téléphone.",
+    "tokens": [
+      {"word": "我在", "pinyin": "wǒ zài", "fr": "je... sur"},
+      {"word": "手机上", "pinyin": "shǒujī shang", "fr": "sur téléphone"},
+      {"word": "经常", "pinyin": "jīngcháng", "fr": "souvent"},
+      {"word": "看", "pinyin": "kàn", "fr": "lire"},
+      {"word": "电子书", "pinyin": "diànzǐshū", "fr": "livre numérique"}
+    ]
+  },
+  {
+    "targetHanzi": "耳朵",
+    "level": 3,
+    "chinese": "小猫有两只白白的耳朵。",
+    "pinyin": "Xiǎomāo yǒu liǎng zhī báibái de ěrduo.",
+    "fr": "Le petit chat a deux oreilles toutes blanches.",
+    "tokens": [
+      {"word": "小猫", "pinyin": "xiǎomāo", "fr": "petit chat"},
+      {"word": "有", "pinyin": "yǒu", "fr": "avoir"},
+      {"word": "两只", "pinyin": "liǎng zhī", "fr": "deux"},
+      {"word": "白白的", "pinyin": "báibái de", "fr": "toutes blanches"},
+      {"word": "耳朵", "pinyin": "ěrduo", "fr": "oreilles"}
+    ]
+  },
+  {
+    "targetHanzi": "耳机",
+    "level": 3,
+    "chinese": "请戴上耳机听这段录音。",
+    "pinyin": "Qǐng dàishàng ěrjī tīng zhè duàn lùyīn.",
+    "fr": "Mets tes écouteurs pour écouter cet enregistrement.",
+    "tokens": [
+      {"word": "请", "pinyin": "qǐng", "fr": "s'il te plaît"},
+      {"word": "戴上", "pinyin": "dàishàng", "fr": "mettre (porter)"},
+      {"word": "耳机", "pinyin": "ěrjī", "fr": "écouteurs / casque"},
+      {"word": "听", "pinyin": "tīng", "fr": "écouter"},
+      {"word": "这段", "pinyin": "zhè duàn", "fr": "cet extrait"},
+      {"word": "录音", "pinyin": "lùyīn", "fr": "enregistrement"}
+    ]
+  },
+  {
+    "targetHanzi": "发烧",
+    "level": 3,
+    "chinese": "他感冒了，还有点儿发烧。",
+    "pinyin": "Tā gǎnmào le, hái yǒudiǎnr fāshāo.",
+    "fr": "Il a attrapé un rhume et il a aussi un peu de fièvre.",
+    "tokens": [
+      {"word": "他", "pinyin": "tā", "fr": "il"},
+      {"word": "感冒了", "pinyin": "gǎnmào le", "fr": "a pris froid"},
+      {"word": "还", "pinyin": "hái", "fr": "en plus"},
+      {"word": "有点儿", "pinyin": "yǒudiǎnr", "fr": "un peu"},
+      {"word": "发烧", "pinyin": "fāshāo", "fr": "avoir de la fièvre"}
+    ]
+  },
+  {
+    "targetHanzi": "附近",
+    "level": 3,
+    "chinese": "我家附近有一个大超市。",
+    "pinyin": "Wǒ jiā fùjìn yǒu yí gè dà chāoshì.",
+    "fr": "Il y a un grand supermarché près de chez moi.",
+    "tokens": [
+      {"word": "我家", "pinyin": "wǒ jiā", "fr": "chez moi"},
+      {"word": "附近", "pinyin": "fùjìn", "fr": "aux alentours / près de"},
+      {"word": "有", "pinyin": "yǒu", "fr": "il y a"},
+      {"word": "一个", "pinyin": "yí gè", "fr": "un"},
+      {"word": "大超市", "pinyin": "dà chāoshì", "fr": "grand supermarché"}
+    ]
+  },
+  {
+    "targetHanzi": "感兴趣",
+    "level": 3,
+    "chinese": "我对中国历史很感兴趣。",
+    "pinyin": "Wǒ duì Zhōngguó lìshǐ hěn gǎn xìngqù.",
+    "fr": "Je m'intéresse beaucoup à l'histoire de la Chine.",
+    "tokens": [
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "对", "pinyin": "duì", "fr": "à / envers"},
+      {"word": "中国", "pinyin": "Zhōngguó", "fr": "Chine"},
+      {"word": "历史", "pinyin": "lìshǐ", "fr": "histoire"},
+      {"word": "很", "pinyin": "hěn", "fr": "très"},
+      {"word": "感兴趣", "pinyin": "gǎn xìngqù", "fr": "intéressé par"}
+    ]
+  },
+  {
+    "targetHanzi": "高铁",
+    "level": 3,
+    "chinese": "坐高铁去上海又快又舒服。",
+    "pinyin": "Zuò gāotiě qù Shànghǎi yòu kuài yòu shūfu.",
+    "fr": "Prendre le TGV pour aller à Shanghai est à la fois rapide et confortable.",
+    "tokens": [
+      {"word": "坐", "pinyin": "zuò", "fr": "prendre (transport)"},
+      {"word": "高铁", "pinyin": "gāotiě", "fr": "TGV / train à grande vitesse"},
+      {"word": "去", "pinyin": "qù", "fr": "aller à"},
+      {"word": "上海", "pinyin": "Shànghǎi", "fr": "Shanghai"},
+      {"word": "又快又舒服", "pinyin": "yòu kuài yòu shūfu", "fr": "rapide et confortable"}
+    ]
+  },
+  {
+    "targetHanzi": "关于",
+    "level": 3,
+    "chinese": "这是一本关于中国茶的书。",
+    "pinyin": "Zhè shì yì běn guānyú Zhōngguó chá de shū.",
+    "fr": "C'est un livre à propos du thé chinois.",
+    "tokens": [
+      {"word": "这", "pinyin": "zhè", "fr": "ceci"},
+      {"word": "是一本", "pinyin": "shì yì běn", "fr": "est un (livre)"},
+      {"word": "关于", "pinyin": "guānyú", "fr": "à propos de"},
+      {"word": "中国茶的", "pinyin": "Zhōngguó chá de", "fr": "du thé chinois"},
+      {"word": "书", "pinyin": "shū", "fr": "livre"}
+    ]
+  },
+  {
+    "targetHanzi": "号码",
+    "level": 3,
+    "chinese": "请问，你的电话号码是多少？",
+    "pinyin": "Qǐngwèn, nǐ de diànhuà hàomǎ shì duōshao?",
+    "fr": "Excusez-moi, quel est votre numéro de téléphone ?",
+    "tokens": [
+      {"word": "请问", "pinyin": "qǐngwèn", "fr": "excusez-moi"},
+      {"word": "你的", "pinyin": "nǐ de", "fr": "ton / votre"},
+      {"word": "电话", "pinyin": "diànhuà", "fr": "téléphone"},
+      {"word": "号码", "pinyin": "hàomǎ", "fr": "numéro"},
+      {"word": "是多少", "pinyin": "shì duōshao", "fr": "est combien / quel est"}
+    ]
+  },
+  {
+    "targetHanzi": "红绿灯",
+    "level": 3,
+    "chinese": "前面红绿灯往左拐就到了。",
+    "pinyin": "Qiánmiàn hóng-lǜdēng wǎng zuǒ guǎi jiù dào le.",
+    "fr": "Tournez à gauche au feu tricolore devant et vous y êtes.",
+    "tokens": [
+      {"word": "前面", "pinyin": "qiánmiàn", "fr": "devant"},
+      {"word": "红绿灯", "pinyin": "hóng-lǜdēng", "fr": "feu tricolore"},
+      {"word": "往左拐", "pinyin": "wǎng zuǒ guǎi", "fr": "tourner à gauche"},
+      {"word": "就到了", "pinyin": "jiù dào le", "fr": "on y est"}
+    ]
+  },
+  {
+    "targetHanzi": "季节",
+    "level": 3,
+    "chinese": "一年有四个季节。",
+    "pinyin": "Yì nián yǒu sì gè jìjié.",
+    "fr": "Il y a quatre saisons dans une année.",
+    "tokens": [
+      {"word": "一年", "pinyin": "yì nián", "fr": "une année"},
+      {"word": "有", "pinyin": "yǒu", "fr": "il y a"},
+      {"word": "四个", "pinyin": "sì gè", "fr": "quatre"},
+      {"word": "季节", "pinyin": "jìjié", "fr": "saisons"}
+    ]
+  },
+  {
+    "targetHanzi": "检票",
+    "level": 3,
+    "chinese": "火车快开了，请大家排队检票。",
+    "pinyin": "Huǒchē kuài kāi le, qǐng dàjiā páiduì jiǎnpiào.",
+    "fr": "Le train va bientôt partir, veuillez faire la queue pour le contrôle des billets.",
+    "tokens": [
+      {"word": "火车", "pinyin": "huǒchē", "fr": "train"},
+      {"word": "快开了", "pinyin": "kuài kāi le", "fr": "va partir"},
+      {"word": "请大家", "pinyin": "qǐng dàjiā", "fr": "tout le monde svp"},
+      {"word": "排队", "pinyin": "páiduì", "fr": "faire la queue"},
+      {"word": "检票", "pinyin": "jiǎnpiào", "fr": "contrôler les billets"}
+    ]
+  },
+  {
+    "targetHanzi": "姐妹",
+    "level": 3,
+    "chinese": "她们两姐妹长得非常像。",
+    "pinyin": "Tāmen liǎng jiěmèi zhǎng de fēicháng xiàng.",
+    "fr": "Ces deux sœurs se ressemblent beaucoup.",
+    "tokens": [
+      {"word": "她们", "pinyin": "tāmen", "fr": "elles"},
+      {"word": "两", "pinyin": "liǎng", "fr": "deux"},
+      {"word": "姐妹", "pinyin": "jiěmèi", "fr": "sœurs"},
+      {"word": "长得", "pinyin": "zhǎng de", "fr": "ont l'air"},
+      {"word": "非常像", "pinyin": "fēicháng xiàng", "fr": "très ressemblantes"}
+    ]
+  },
+  {
+    "targetHanzi": "矿泉水",
+    "level": 3,
+    "chinese": "我口渴了，想买一瓶矿泉水。",
+    "pinyin": "Wǒ kǒukě le, xiǎng mǎi yì píng kuàngquánshuǐ.",
+    "fr": "J'ai soif, je veux acheter une bouteille d'eau minérale.",
+    "tokens": [
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "口渴了", "pinyin": "kǒukě le", "fr": "ai soif"},
+      {"word": "想买", "pinyin": "xiǎng mǎi", "fr": "veux acheter"},
+      {"word": "一瓶", "pinyin": "yì píng", "fr": "une bouteille"},
+      {"word": "矿泉水", "pinyin": "kuàngquánshuǐ", "fr": "eau minérale"}
+    ]
+  },
+  {
+    "targetHanzi": "历史",
+    "level": 3,
+    "chinese": "北京是一座有历史的城市。",
+    "pinyin": "Běijīng shì yí zuò yǒu lìshǐ de chéngshì.",
+    "fr": "Pékin est une ville riche d'histoire.",
+    "tokens": [
+      {"word": "北京", "pinyin": "Běijīng", "fr": "Pékin"},
+      {"word": "是一座", "pinyin": "shì yí zuò", "fr": "est une"},
+      {"word": "有", "pinyin": "yǒu", "fr": "qui a"},
+      {"word": "历史的", "pinyin": "lìshǐ de", "fr": "histoire"},
+      {"word": "城市", "pinyin": "chéngshì", "fr": "ville"}
+    ]
+  },
+  {
+    "targetHanzi": "邻居",
+    "level": 3,
+    "chinese": "我们的新邻居很热情。",
+    "pinyin": "Wǒmen de xīn línjū hěn rèqíng.",
+    "fr": "Nos nouveaux voisins sont très chaleureux.",
+    "tokens": [
+      {"word": "我们的", "pinyin": "wǒmen de", "fr": "nos"},
+      {"word": "新", "pinyin": "xīn", "fr": "nouveau"},
+      {"word": "邻居", "pinyin": "línjū", "fr": "voisin"},
+      {"word": "很", "pinyin": "hěn", "fr": "très"},
+      {"word": "热情", "pinyin": "rèqíng", "fr": "chaleureux"}
+    ]
+  },
+  {
+    "targetHanzi": "名人",
+    "level": 3,
+    "chinese": "他读了很多名人的故事。",
+    "pinyin": "Tā dú le hěn duō míngrén de gùshi.",
+    "fr": "Il a lu beaucoup d'histoires de personnalités célèbres.",
+    "tokens": [
+      {"word": "他", "pinyin": "tā", "fr": "il"},
+      {"word": "读了", "pinyin": "dú le", "fr": "a lu"},
+      {"word": "很多", "pinyin": "hěn duō", "fr": "beaucoup de"},
+      {"word": "名人的", "pinyin": "míngrén de", "fr": "de célébrités"},
+      {"word": "故事", "pinyin": "gùshi", "fr": "histoires"}
+    ]
+  },
+  {
+    "targetHanzi": "扫",
+    "level": 3,
+    "chinese": "妈妈正在厨房里扫地。",
+    "pinyin": "Māma zhèngzài chúfáng lǐ sǎodì.",
+    "fr": "Maman est en train de balayer la cuisine.",
+    "tokens": [
+      {"word": "妈妈", "pinyin": "māma", "fr": "maman"},
+      {"word": "正在", "pinyin": "zhèngzài", "fr": "être en train de"},
+      {"word": "厨房里", "pinyin": "chúfáng lǐ", "fr": "dans la cuisine"},
+      {"word": "扫", "pinyin": "sǎo", "fr": "balayer"},
+      {"word": "地", "pinyin": "dì", "fr": "le sol"}
+    ]
+  },
+  {
+    "targetHanzi": "勺子",
+    "level": 3,
+    "chinese": "喝汤的时候要用勺子。",
+    "pinyin": "Hē tāng de shíhou yào yòng sháozi.",
+    "fr": "Il faut utiliser une cuillère pour manger la soupe.",
+    "tokens": [
+      {"word": "喝汤", "pinyin": "hē tāng", "fr": "boire la soupe"},
+      {"word": "的时候", "pinyin": "de shíhou", "fr": "au moment où"},
+      {"word": "要用", "pinyin": "yào yòng", "fr": "il faut utiliser"},
+      {"word": "勺子", "pinyin": "sháozi", "fr": "cuillère"}
+    ]
+  },
+  {
+    "targetHanzi": "身高",
+    "level": 3,
+    "chinese": "他的身高是一米八。",
+    "pinyin": "Tā de shēngāo shì yì mǐ bā.",
+    "fr": "Il mesure un mètre quatre-vingts.",
+    "tokens": [
+      {"word": "他的", "pinyin": "tā de", "fr": "sa"},
+      {"word": "身高", "pinyin": "shēngāo", "fr": "taille (stature)"},
+      {"word": "是", "pinyin": "shì", "fr": "est"},
+      {"word": "一米八", "pinyin": "yì mǐ bā", "fr": "1 m 80"}
+    ]
+  },
+  {
+    "targetHanzi": "叔叔",
+    "level": 3,
+    "chinese": "叔叔周末带我们去爬山。",
+    "pinyin": "Shūshu zhōumò dài wǒmen qù páshān.",
+    "fr": "Mon oncle nous emmène faire de la randonnée ce week-end.",
+    "tokens": [
+      {"word": "叔叔", "pinyin": "shūshu", "fr": "oncle"},
+      {"word": "周末", "pinyin": "zhōumò", "fr": "week-end"},
+      {"word": "带", "pinyin": "dài", "fr": "emmener"},
+      {"word": "我们", "pinyin": "wǒmen", "fr": "nous"},
+      {"word": "去爬山", "pinyin": "qù páshān", "fr": "aller randonner"}
+    ]
+  },
+  {
+    "targetHanzi": "数学",
+    "level": 3,
+    "chinese": "我弟弟的数学成绩很好。",
+    "pinyin": "Wǒ dìdi de shùxué chéngjì hěn hǎo.",
+    "fr": "Les notes de mathématiques de mon petit frère sont très bonnes.",
+    "tokens": [
+      {"word": "我弟弟的", "pinyin": "wǒ dìdi de", "fr": "de mon petit frère"},
+      {"word": "数学", "pinyin": "shùxué", "fr": "mathématiques"},
+      {"word": "成绩", "pinyin": "chéngjì", "fr": "résultats scolaires"},
+      {"word": "很好", "pinyin": "hěn hǎo", "fr": "très bons"}
+    ]
+  },
+  {
+    "targetHanzi": "晚点",
+    "level": 3,
+    "chinese": "今天的飞机晚点了二十分钟。",
+    "pinyin": "Jīntiān de fēijī wǎndiǎn le èrshí fēnzhōng.",
+    "fr": "L'avion d'aujourd'hui a vingt minutes de retard.",
+    "tokens": [
+      {"word": "今天的", "pinyin": "jīntiān de", "fr": "d'aujourd'hui"},
+      {"word": "飞机", "pinyin": "fēijī", "fr": "avion"},
+      {"word": "晚点了", "pinyin": "wǎndiǎn le", "fr": "a du retard"},
+      {"word": "二十分钟", "pinyin": "èrshí fēnzhōng", "fr": "vingt minutes"}
+    ]
+  },
+  {
+    "targetHanzi": "箱子",
+    "level": 3,
+    "chinese": "这个箱子太重了，我拿不动。",
+    "pinyin": "Zhège xiāngzi tài zhòng le, wǒ nábudòng.",
+    "fr": "Cette valise est trop lourde, je n'arrive pas à la porter.",
+    "tokens": [
+      {"word": "这个", "pinyin": "zhège", "fr": "cette"},
+      {"word": "箱子", "pinyin": "xiāngzi", "fr": "valise / caisse"},
+      {"word": "太重了", "pinyin": "tài zhòng le", "fr": "trop lourde"},
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "拿不动", "pinyin": "nábudòng", "fr": "ne peux pas soulever"}
+    ]
+  },
+  {
+    "targetHanzi": "新鲜",
+    "level": 3,
+    "chinese": "早上的空气非常新鲜。",
+    "pinyin": "Zǎoshang de kōngqì fēicháng xīnxiān.",
+    "fr": "L'air du matin est très frais.",
+    "tokens": [
+      {"word": "早上的", "pinyin": "zǎoshang de", "fr": "du matin"},
+      {"word": "空气", "pinyin": "kōngqì", "fr": "air"},
+      {"word": "非常", "pinyin": "fēicháng", "fr": "très"},
+      {"word": "新鲜", "pinyin": "xīnxiān", "fr": "frais"}
+    ]
+  },
+  {
+    "targetHanzi": "选择",
+    "level": 3,
+    "chinese": "我们可以选择坐地铁去机场。",
+    "pinyin": "Wǒmen kěyǐ xuǎnzé zuò dìtiě qù jīchǎng.",
+    "fr": "Nous pouvons choisir de prendre le métro pour aller à l'aéroport.",
+    "tokens": [
+      {"word": "我们", "pinyin": "wǒmen", "fr": "nous"},
+      {"word": "可以", "pinyin": "kěyǐ", "fr": "pouvoir"},
+      {"word": "选择", "pinyin": "xuǎnzé", "fr": "choisir"},
+      {"word": "坐地铁", "pinyin": "zuò dìtiě", "fr": "prendre le métro"},
+      {"word": "去机场", "pinyin": "qù jīchǎng", "fr": "aller à l'aéroport"}
+    ]
+  },
+  {
+    "targetHanzi": "饮料",
+    "level": 3,
+    "chinese": "桌子上放着几瓶饮料。",
+    "pinyin": "Zhuōzi shang fàngzhe jǐ píng yǐnliào.",
+    "fr": "Il y a plusieurs bouteilles de boisson posées sur la table.",
+    "tokens": [
+      {"word": "桌子上", "pinyin": "zhuōzi shang", "fr": "sur la table"},
+      {"word": "放着", "pinyin": "fàngzhe", "fr": "posé"},
+      {"word": "几瓶", "pinyin": "jǐ píng", "fr": "quelques bouteilles"},
+      {"word": "饮料", "pinyin": "yǐnliào", "fr": "boisson"}
+    ]
+  },
+  {
+    "targetHanzi": "运动会",
+    "level": 3,
+    "chinese": "下个月学校要开运动会。",
+    "pinyin": "Xià gè yuè xuéxiào yào kāi yùndònghuì.",
+    "fr": "Le mois prochain, l'école va organiser les jeux sportifs.",
+    "tokens": [
+      {"word": "下个月", "pinyin": "xià gè yuè", "fr": "le mois prochain"},
+      {"word": "学校", "pinyin": "xuéxiào", "fr": "école"},
+      {"word": "要开", "pinyin": "yào kāi", "fr": "va organiser"},
+      {"word": "运动会", "pinyin": "yùndònghuì", "fr": "rencontre sportive"}
+    ]
+  },
+  {
+    "targetHanzi": "运动员",
+    "level": 3,
+    "chinese": "这位中国运动员跑得真快！",
+    "pinyin": "Zhè wèi Zhōngguó yùndòngyuán pǎo de zhēn kuài!",
+    "fr": "Cet athlète chinois court vraiment vite !",
+    "tokens": [
+      {"word": "这位", "pinyin": "zhè wèi", "fr": "ce / cette"},
+      {"word": "中国", "pinyin": "Zhōngguó", "fr": "chinois"},
+      {"word": "运动员", "pinyin": "yùndòngyuán", "fr": "athlète / sportif"},
+      {"word": "跑得", "pinyin": "pǎo de", "fr": "court"},
+      {"word": "真快", "pinyin": "zhēn kuài", "fr": "vraiment vite"}
+    ]
+  },
+  {
+    "targetHanzi": "回",
+    "level": 1,
+    "chinese": "我下午五点回家。",
+    "pinyin": "Wǒ xiàwǔ wǔ diǎn huí jiā.",
+    "fr": "Je rentre à la maison à cinq heures de l'après-midi.",
+    "tokens": [
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "下午", "pinyin": "xiàwǔ", "fr": "après-midi"},
+      {"word": "五点", "pinyin": "wǔ diǎn", "fr": "cinq heures"},
+      {"word": "回", "pinyin": "huí", "fr": "rentrer / retourner"},
+      {"word": "家", "pinyin": "jiā", "fr": "maison"}
+    ]
+  },
+  {
+    "targetHanzi": "右",
+    "level": 2,
+    "chinese": "地铁站就在前面的右边。",
+    "pinyin": "Dìtiězhàn jiù zài qiánmiàn de yòubian.",
+    "fr": "La station de métro est juste devant sur la droite.",
+    "tokens": [
+      {"word": "地铁站", "pinyin": "dìtiězhàn", "fr": "station de métro"},
+      {"word": "就", "pinyin": "jiù", "fr": "justement"},
+      {"word": "在", "pinyin": "zài", "fr": "se trouver"},
+      {"word": "前面的", "pinyin": "qiánmiàn de", "fr": "devant"},
+      {"word": "右边", "pinyin": "yòubian", "fr": "côté droit"}
+    ]
+  },
+  {
+    "targetHanzi": "正",
+    "level": 2,
+    "chinese": "我正想给你打电话呢。",
+    "pinyin": "Wǒ zhèng xiǎng gěi nǐ dǎ diànhuà ne.",
+    "fr": "J'étais justement sur le point de t'appeler.",
+    "tokens": [
+      {"word": "我", "pinyin": "wǒ", "fr": "je"},
+      {"word": "正", "pinyin": "zhèng", "fr": "justement"},
+      {"word": "想", "pinyin": "xiǎng", "fr": "vouloir / penser"},
+      {"word": "给你", "pinyin": "gěi nǐ", "fr": "te"},
+      {"word": "打电话", "pinyin": "dǎ diànhuà", "fr": "téléphoner"}
+    ]
+  },
+  {
+    "targetHanzi": "差",
+    "level": 3,
+    "chinese": "现在差十分八点。",
+    "pinyin": "Xiànzài chà shí fēn bā diǎn.",
+    "fr": "Il est huit heures moins dix.",
+    "tokens": [
+      {"word": "现在", "pinyin": "xiànzài", "fr": "maintenant"},
+      {"word": "差", "pinyin": "chà", "fr": "moins / manquer"},
+      {"word": "十分", "pinyin": "shí fēn", "fr": "dix minutes"},
+      {"word": "八点", "pinyin": "bā diǎn", "fr": "huit heures"}
+    ]
+  },
+  {
+    "targetHanzi": "刮",
+    "level": 3,
+    "chinese": "今天外面刮大风了。",
+    "pinyin": "Jīntiān wàimiàn guā dàfēng le.",
+    "fr": "Aujourd'hui il y a un grand vent dehors.",
+    "tokens": [
+      {"word": "今天", "pinyin": "jīntiān", "fr": "aujourd'hui"},
+      {"word": "外面", "pinyin": "wàimiàn", "fr": "dehors"},
+      {"word": "刮", "pinyin": "guā", "fr": "souffler (vent)"},
+      {"word": "大风了", "pinyin": "dàfēng le", "fr": "grand vent"}
+    ]
+  },
+  {
+    "targetHanzi": "季",
+    "level": 3,
+    "chinese": "春季和秋季是我最喜欢的季节。",
+    "pinyin": "Chūnjì hé qiūjì shì wǒ zuì xǐhuan de jìjié.",
+    "fr": "Le printemps et l'automne sont mes saisons préférées.",
+    "tokens": [
+      {"word": "春季", "pinyin": "chūnjì", "fr": "printemps"},
+      {"word": "和", "pinyin": "hé", "fr": "et"},
+      {"word": "秋季", "pinyin": "qiūjì", "fr": "automne"},
+      {"word": "是我最喜欢的", "pinyin": "shì wǒ zuì xǐhuan de", "fr": "sont mes préférés"},
+      {"word": "季节", "pinyin": "jìjié", "fr": "saisons"}
+    ]
+  },
+  {
+    "targetHanzi": "声",
+    "level": 3,
+    "chinese": "请大家小声一点儿说话。",
+    "pinyin": "Qǐng dàjiā xiǎoshēng yìdiǎnr shuōhuà.",
+    "fr": "Veuillez parler un peu plus doucement, s'il vous plaît.",
+    "tokens": [
+      {"word": "请", "pinyin": "qǐng", "fr": "s'il vous plaît"},
+      {"word": "大家", "pinyin": "dàjiā", "fr": "tout le monde"},
+      {"word": "小声", "pinyin": "xiǎoshēng", "fr": "à voix basse"},
+      {"word": "一点儿", "pinyin": "yìdiǎnr", "fr": "un peu"},
+      {"word": "说话", "pinyin": "shuōhuà", "fr": "parler"}
+    ]
+  },
+  {
+    "targetHanzi": "园",
+    "level": 3,
+    "chinese": "周末公园里有很多孩子。",
+    "pinyin": "Zhōumò gōngyuán lǐ yǒu hěn duō háizi.",
+    "fr": "Le week-end, il y a beaucoup d'enfants dans le parc.",
+    "tokens": [
+      {"word": "周末", "pinyin": "zhōumò", "fr": "week-end"},
+      {"word": "公园里", "pinyin": "gōngyuán lǐ", "fr": "dans le parc"},
+      {"word": "有", "pinyin": "yǒu", "fr": "il y a"},
+      {"word": "很多", "pinyin": "hěn duō", "fr": "beaucoup de"},
+      {"word": "孩子", "pinyin": "háizi", "fr": "enfants"}
+    ]
+  },
+  {
+    "targetHanzi": "员",
+    "level": 3,
+    "chinese": "这位服务员非常热情。",
+    "pinyin": "Zhè wèi fúwùyuán fēicháng rèqíng.",
+    "fr": "Ce serveur est vraiment très aimable.",
+    "tokens": [
+      {"word": "这位", "pinyin": "zhè wèi", "fr": "ce / cette"},
+      {"word": "服务员", "pinyin": "fúwùyuán", "fr": "serveur / employé"},
+      {"word": "非常", "pinyin": "fēicháng", "fr": "très"},
+      {"word": "热情", "pinyin": "rèqíng", "fr": "chaleureux"}
+    ]
+  }
+]

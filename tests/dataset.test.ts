@@ -1,0 +1,61 @@
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { HSK_CHARS, HSK_SENTENCES, HSK_UNITS, HSK_WORDS, sentencesById } from '../src/services/hskCatalog';
+
+const PUBLIC_DIR = resolve(process.cwd(), 'public');
+
+describe('Intégrité du dataset HSK 3.0 (niveaux 1 à 3)', () => {
+  it('contient exactement 300 mots HSK 1, 200 mots HSK 2 et 500 mots HSK 3 (1 000 au total)', () => {
+    expect(HSK_WORDS).toHaveLength(1000);
+    expect(HSK_WORDS.filter((w) => w.level === 1)).toHaveLength(300);
+    expect(HSK_WORDS.filter((w) => w.level === 2)).toHaveLength(200);
+    expect(HSK_WORDS.filter((w) => w.level === 3)).toHaveLength(500);
+  });
+
+  it('fournit une traduction française non vide et un pinyin pour 100 % des mots, caractères et phrases', () => {
+    for (const w of HSK_WORDS) {
+      expect(w.fr.trim().length, `Mot ${w.id} (${w.hanzi}) sans fr`).toBeGreaterThan(0);
+      expect(w.pinyin.trim().length, `Mot ${w.id} (${w.hanzi}) sans pinyin`).toBeGreaterThan(0);
+      expect(w.sentenceId, `Mot ${w.id} (${w.hanzi}) sans sentenceId`).toBeTruthy();
+      expect(sentencesById.has(w.sentenceId!)).toBe(true);
+    }
+
+    for (const c of HSK_CHARS) {
+      expect(c.fr.trim().length, `Caractère ${c.char} sans fr`).toBeGreaterThan(0);
+    }
+
+    for (const s of HSK_SENTENCES) {
+      expect(s.fr.trim().length, `Phrase ${s.id} sans fr`).toBeGreaterThan(0);
+      expect(s.hanzi.trim().length).toBeGreaterThan(0);
+    }
+
+    expect(HSK_UNITS.length).toBeGreaterThan(20);
+  });
+
+  it('dispose bien de tous les fichiers MP3 et SVG référencés dans public/', () => {
+    for (const w of HSK_WORDS) {
+      const mp3 = resolve(PUBLIC_DIR, w.audio);
+      expect(existsSync(mp3), `MP3 manquant: ${w.audio}`).toBe(true);
+      expect(statSync(mp3).size).toBeGreaterThan(700);
+
+      if (w.illustration) {
+        const svg = resolve(PUBLIC_DIR, w.illustration);
+        expect(existsSync(svg), `SVG manquant: ${w.illustration}`).toBe(true);
+        expect(statSync(svg).size).toBeGreaterThan(100);
+      }
+    }
+
+    for (const c of HSK_CHARS) {
+      const mp3 = resolve(PUBLIC_DIR, c.audio);
+      expect(existsSync(mp3), `MP3 caractère manquant: ${c.audio}`).toBe(true);
+      expect(statSync(mp3).size).toBeGreaterThan(700);
+    }
+
+    for (const s of HSK_SENTENCES) {
+      const mp3 = resolve(PUBLIC_DIR, s.audio);
+      expect(existsSync(mp3), `MP3 phrase manquant: ${s.audio}`).toBe(true);
+      expect(statSync(mp3).size).toBeGreaterThan(700);
+    }
+  });
+});

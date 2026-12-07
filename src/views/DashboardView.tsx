@@ -1,0 +1,291 @@
+import { AlertTriangle, ArrowRight, BookOpen, Grid3X3, Play } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import type { DetailTarget } from '../components/WordDetailModal';
+import { CATEGORIES, HSK_WORDS } from '../services/hskCatalog';
+import { countWordStatuses, getActiveErrorWordIds, getWordStatus } from '../services/progressionEngine';
+import type { QuizFormatFilter, QuizSource } from '../services/quizGenerator';
+import type { AppTab, HskLevel, MasteryStatus, ProfileId, ProfileProgressState } from '../types/learning';
+
+interface DashboardViewProps {
+  profileId: ProfileId;
+  progress: ProfileProgressState;
+  onNavigateTab: (tab: AppTab) => void;
+  onLaunchQuiz: (source: QuizSource, format?: QuizFormatFilter) => void;
+  onOpenDetail: (target: DetailTarget) => void;
+}
+
+const STATUS_LABELS: Record<MasteryStatus, string> = {
+  0: 'Blanc (Non appris)',
+  1: 'Rouge (Découvert)',
+  2: 'Orange (En cours)',
+  3: 'Vert (Connu 100 %)',
+};
+
+export function DashboardView({
+  profileId,
+  progress,
+  onNavigateTab,
+  onLaunchQuiz,
+  onOpenDetail,
+}: DashboardViewProps) {
+  const [wordFilter, setWordFilter] = useState<'learned' | 'learning' | 'discovered'>('learned');
+  const [search, setSearch] = useState('');
+
+  const globalCounts = useMemo(() => countWordStatuses(HSK_WORDS, progress), [progress]);
+  const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
+
+  const levelStats = useMemo(() => {
+    return ([1, 2, 3] as HskLevel[]).map((lvl) => {
+      const words = HSK_WORDS.filter((w) => w.level === lvl);
+      const counts = countWordStatuses(words, progress);
+      const known = counts[3];
+      const active = counts[1] + counts[2] + counts[3];
+      const pctKnown = words.length ? known / words.length : 0;
+      return { level: lvl, words, counts, known, active, pctKnown };
+    });
+  }, [progress]);
+
+  const categoryRows = useMemo(() => {
+    return CATEGORIES.map((cat) => {
+      const words = HSK_WORDS.filter((w) => w.categoryId === cat.id);
+      const counts = countWordStatuses(words, progress);
+      const ratio = words.length ? counts[3] / words.length : 0;
+      return { cat, counts, ratio };
+    });
+  }, [progress]);
+
+  const filteredWords = useMemo(() => {
+    const targetStatus: MasteryStatus =
+      wordFilter === 'learned' ? 3 : wordFilter === 'learning' ? 2 : 1;
+    const q = search.trim().toLowerCase();
+    return HSK_WORDS.filter((w) => {
+      if (getWordStatus(progress, w.id) !== targetStatus) return false;
+      if (!q) return true;
+      return (
+        w.hanzi.includes(q) ||
+        w.pinyin.toLowerCase().includes(q) ||
+        w.fr.toLowerCase().includes(q)
+      );
+    }).slice(0, 48);
+  }, [progress, wordFilter, search]);
+
+  const profileName = profileId === 'matthieu' ? 'Matthieu' : 'Agathe';
+  const hsk1Mastered = levelStats[0].known;
+  const hsk2CumulMastered = levelStats[0].known + levelStats[1].known;
+  const hsk3CumulMastered = globalCounts[3];
+  const accuracy =
+    progress.totalAnswers > 0
+      ? Math.round((progress.totalCorrect / progress.totalAnswers) * 100)
+      : 0;
+
+  return (
+    <div>
+      <div className="page-head">
+        <div>
+          <h1 className="page-title">Tableau de bord de {profileName}</h1>
+          <p className="page-desc">
+            Suivi personnel HSK 3.0 (1 000 mots officiels répartis sur les niveaux 1, 2 et 3).
+          </p>
+        </div>
+        <div className="toolbar-row">
+          <button type="button" className="btn btn-primary" onClick={() => onNavigateTab('parcours')}>
+            <BookOpen size={16} />
+            <span>Continuer le parcours</span>
+          </button>
+          <button
+            type="button"
+            className="btn"
+            disabled={errorIds.length === 0}
+            onClick={() => onLaunchQuiz({ type: 'errors' }, 'mix')}
+          >
+            <AlertTriangle size={16} />
+            <span>Erreurs passées ({errorIds.length})</span>
+          </button>
+        </div>
+      </div>
+
+      <section className="stats-strip" aria-label="Compteurs globaux">
+        <div className="stat-cell status-3">
+          <div className="stat-value">{globalCounts[3]}</div>
+          <div className="stat-label">{STATUS_LABELS[3]}</div>
+        </div>
+        <div className="stat-cell status-2">
+          <div className="stat-value">{globalCounts[2]}</div>
+          <div className="stat-label">{STATUS_LABELS[2]}</div>
+        </div>
+        <div className="stat-cell status-1">
+          <div className="stat-value">{globalCounts[1]}</div>
+          <div className="stat-label">{STATUS_LABELS[1]}</div>
+        </div>
+        <div className="stat-cell status-0">
+          <div className="stat-value">{globalCounts[0]}</div>
+          <div className="stat-label">{STATUS_LABELS[0]}</div>
+        </div>
+        <div className="stat-cell">
+          <div className="stat-value">{accuracy}%</div>
+          <div className="stat-label">
+            Précision ({progress.sessionsCompleted} sessions)
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-panel section-gap" aria-label="Progression par palier HSK">
+        <h2 className="section-heading">Avancement par niveau HSK 3.0</h2>
+        <div className="hsk-levels-grid">
+          {levelStats.map((st) => {
+            const cumulKnown =
+              st.level === 1
+                ? hsk1Mastered
+                : st.level === 2
+                  ? hsk2CumulMastered
+                  : hsk3CumulMastered;
+            const cumulTarget = st.level === 1 ? 300 : st.level === 2 ? 500 : 1000;
+            return (
+              <div key={st.level}>
+                <div className="level-row-head">
+                  <span className="level-name">HSK {st.level}</span>
+                  <span className="tabular-num page-desc">
+                    {st.known} / {st.words.length} connus (cumulé {cumulKnown} / {cumulTarget})
+                  </span>
+                </div>
+                <div className="meter-track" role="progressbar" aria-valuenow={Math.round(st.pctKnown * 100)} aria-valuemin={0} aria-valuemax={100}>
+                  <div className="meter-fill" style={{ transform: `scaleX(${st.pctKnown})` }} />
+                </div>
+                <div className="toolbar-row section-gap">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onLaunchQuiz({ type: 'level', level: st.level }, 'mix')}
+                  >
+                    <Play size={14} />
+                    <span>Exercice HSK {st.level}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onNavigateTab('map')}
+                  >
+                    <Grid3X3 size={14} />
+                    <span>Voir sur la Map</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="surface-panel section-gap" aria-label="Progression par catégorie thématique">
+        <div className="level-row-head">
+          <h2 className="section-heading">Catégories thématiques suivies</h2>
+          <button type="button" className="btn btn-sm" onClick={() => onNavigateTab('parcours')}>
+            <span>Ouvrir les paliers</span>
+            <ArrowRight size={14} />
+          </button>
+        </div>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="category-table">
+            <thead>
+              <tr>
+                <th>Catégorie</th>
+                <th>Connu (Vert)</th>
+                <th>En cours (Orange)</th>
+                <th>Découvert (Rouge)</th>
+                <th>Total mots</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {categoryRows.map(({ cat, counts, ratio }) => (
+                <tr key={cat.id}>
+                  <td>
+                    <div>
+                      <strong>{cat.label}</strong>
+                    </div>
+                    <div className="meter-track" style={{ marginTop: 4, maxWidth: 220 }}>
+                      <div className="meter-fill" style={{ transform: `scaleX(${ratio})` }} />
+                    </div>
+                  </td>
+                  <td className="tabular-num">{counts[3]}</td>
+                  <td className="tabular-num">{counts[2]}</td>
+                  <td className="tabular-num">{counts[1]}</td>
+                  <td className="tabular-num">{counts.total}</td>
+                  <td>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() =>
+                        onLaunchQuiz({ type: 'category', categoryId: cat.id, level: 'all' }, 'mix')
+                      }
+                    >
+                      S’entraîner
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="surface-panel section-gap" aria-label="Liste des mots appris">
+        <div className="level-row-head">
+          <h2 className="section-heading">Mes mots par statut</h2>
+          <div className="toolbar-row">
+            <div className="seg-group" role="group" aria-label="Filtrer par statut">
+              <button
+                type="button"
+                className={`seg-btn ${wordFilter === 'learned' ? 'is-active' : ''}`}
+                onClick={() => setWordFilter('learned')}
+              >
+                Connus ({globalCounts[3]})
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${wordFilter === 'learning' ? 'is-active' : ''}`}
+                onClick={() => setWordFilter('learning')}
+              >
+                En cours ({globalCounts[2]})
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${wordFilter === 'discovered' ? 'is-active' : ''}`}
+                onClick={() => setWordFilter('discovered')}
+              >
+                Découverts ({globalCounts[1]})
+              </button>
+            </div>
+            <input
+              type="search"
+              className="input-control"
+              placeholder="Filtrer (hanzi, pinyin, français)"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+        </div>
+
+        {filteredWords.length === 0 ? (
+          <p className="page-desc">
+            Aucun mot dans cette catégorie pour l’instant. Explore un palier dans Parcours ou coche tes acquis sur la Map.
+          </p>
+        ) : (
+          <div className="word-chip-list">
+            {filteredWords.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                className={`word-chip status-${getWordStatus(progress, w.id)}`}
+                onClick={() => onOpenDetail({ kind: 'word', word: w })}
+              >
+                <span className="word-chip-hanzi">{w.hanzi}</span>
+                <span>{w.pinyin}</span>
+                <span>({w.fr})</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

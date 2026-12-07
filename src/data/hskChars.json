@@ -1,0 +1,8254 @@
+[
+  {
+    "char": "一",
+    "hex": "4E00",
+    "level": 1,
+    "pinyin": "yī",
+    "fr": "1 (nombre), un",
+    "audio": "audio/words/w_254.mp3",
+    "wordIds": [
+      254,
+      258,
+      259,
+      261,
+      262,
+      471,
+      473,
+      922,
+      923,
+      924,
+      925,
+      932,
+      933,
+      934
+    ]
+  },
+  {
+    "char": "七",
+    "hex": "4E03",
+    "level": 1,
+    "pinyin": "qī",
+    "fr": "sept, 7",
+    "audio": "audio/words/w_160.mp3",
+    "wordIds": [
+      160
+    ]
+  },
+  {
+    "char": "三",
+    "hex": "4E09",
+    "level": 1,
+    "pinyin": "sān",
+    "fr": "trois, 3",
+    "audio": "audio/words/w_173.mp3",
+    "wordIds": [
+      173
+    ]
+  },
+  {
+    "char": "上",
+    "hex": "4E0A",
+    "level": 1,
+    "pinyin": "shàng",
+    "fr": "monter, grimper",
+    "audio": "audio/words/w_175.mp3",
+    "wordIds": [
+      175,
+      176,
+      177,
+      178,
+      179,
+      217,
+      275,
+      393,
+      425,
+      426,
+      427,
+      428,
+      451,
+      766,
+      824,
+      928
+    ]
+  },
+  {
+    "char": "下",
+    "hex": "4E0B",
+    "level": 1,
+    "pinyin": "xià",
+    "fr": "sous, dessous",
+    "audio": "audio/words/w_226.mp3",
+    "wordIds": [
+      226,
+      227,
+      228,
+      229,
+      230,
+      259,
+      458,
+      459,
+      460,
+      931
+    ]
+  },
+  {
+    "char": "不",
+    "hex": "4E0D",
+    "level": 1,
+    "pinyin": "bù",
+    "fr": "non, ne... pas",
+    "audio": "audio/words/w_13.mp3",
+    "wordIds": [
+      13,
+      14,
+      15,
+      45,
+      312,
+      313,
+      538,
+      539,
+      540,
+      541,
+      542,
+      543,
+      552
+    ]
+  },
+  {
+    "char": "东",
+    "hex": "4E1C",
+    "level": 1,
+    "pinyin": "dōng",
+    "fr": "est (n.m.), Orient",
+    "audio": "audio/words/w_597.mp3",
+    "wordIds": [
+      40,
+      597,
+      598,
+      599,
+      600
+    ]
+  },
+  {
+    "char": "两",
+    "hex": "4E24",
+    "level": 1,
+    "pinyin": "liǎng",
+    "fr": "deux (unités), once",
+    "audio": "audio/words/w_111.mp3",
+    "wordIds": [
+      111
+    ]
+  },
+  {
+    "char": "个",
+    "hex": "4E2A",
+    "level": 1,
+    "pinyin": "gè",
+    "fr": "classificateur général",
+    "audio": "audio/words/w_60.mp3",
+    "wordIds": [
+      60,
+      132,
+      138,
+      281,
+      344
+    ]
+  },
+  {
+    "char": "中",
+    "hex": "4E2D",
+    "level": 1,
+    "pinyin": "zhōng",
+    "fr": "milieu, centre",
+    "audio": "audio/words/w_981.mp3",
+    "wordIds": [
+      289,
+      290,
+      291,
+      292,
+      293,
+      342,
+      565,
+      981,
+      982
+    ]
+  },
+  {
+    "char": "么",
+    "hex": "4E48",
+    "level": 1,
+    "pinyin": "me5",
+    "fr": "(suffixe de certaines formes indéfinies), ainsi",
+    "audio": "audio/chars/c_4E48.mp3",
+    "wordIds": [
+      182,
+      276,
+      277,
+      406,
+      454,
+      488,
+      964
+    ]
+  },
+  {
+    "char": "九",
+    "hex": "4E5D",
+    "level": 1,
+    "pinyin": "jiǔ",
+    "fr": "neuf (chiffre), 9",
+    "audio": "audio/words/w_95.mp3",
+    "wordIds": [
+      95
+    ]
+  },
+  {
+    "char": "也",
+    "hex": "4E5F",
+    "level": 1,
+    "pinyin": "yě",
+    "fr": "aussi, également",
+    "audio": "audio/words/w_253.mp3",
+    "wordIds": [
+      253
+    ]
+  },
+  {
+    "char": "习",
+    "hex": "4E60",
+    "level": 1,
+    "pinyin": "xi2",
+    "fr": "étudier, apprendre",
+    "audio": "audio/chars/c_4E60.mp3",
+    "wordIds": [
+      249,
+      634,
+      752,
+      885
+    ]
+  },
+  {
+    "char": "书",
+    "hex": "4E66",
+    "level": 1,
+    "pinyin": "shū",
+    "fr": "livre, bouquin",
+    "audio": "audio/words/w_190.mp3",
+    "wordIds": [
+      43,
+      190,
+      191,
+      435,
+      595,
+      863
+    ]
+  },
+  {
+    "char": "买",
+    "hex": "4E70",
+    "level": 1,
+    "pinyin": "mǎi",
+    "fr": "acheter",
+    "audio": "audio/words/w_116.mp3",
+    "wordIds": [
+      116
+    ]
+  },
+  {
+    "char": "了",
+    "hex": "4E86",
+    "level": 1,
+    "pinyin": "le",
+    "fr": "accompli (particule)",
+    "audio": "audio/words/w_108.mp3",
+    "wordIds": [
+      108,
+      566,
+      757,
+      876
+    ]
+  },
+  {
+    "char": "事",
+    "hex": "4E8B",
+    "level": 1,
+    "pinyin": "shì",
+    "fr": "être occupé, être engagé dans",
+    "audio": "audio/words/w_187.mp3",
+    "wordIds": [
+      121,
+      187,
+      432,
+      650,
+      859
+    ]
+  },
+  {
+    "char": "二",
+    "hex": "4E8C",
+    "level": 1,
+    "pinyin": "èr",
+    "fr": "deux, 2",
+    "audio": "audio/words/w_49.mp3",
+    "wordIds": [
+      49
+    ]
+  },
+  {
+    "char": "五",
+    "hex": "4E94",
+    "level": 1,
+    "pinyin": "wǔ",
+    "fr": "cinq, 5",
+    "audio": "audio/words/w_223.mp3",
+    "wordIds": [
+      223
+    ]
+  },
+  {
+    "char": "些",
+    "hex": "4E9B",
+    "level": 1,
+    "pinyin": "xiē",
+    "fr": "certains, quelques",
+    "audio": "audio/words/w_239.mp3",
+    "wordIds": [
+      135,
+      141,
+      239,
+      262,
+      266,
+      284
+    ]
+  },
+  {
+    "char": "亮",
+    "hex": "4EAE",
+    "level": 1,
+    "pinyin": "liang4",
+    "fr": "brillant, clair",
+    "audio": "audio/chars/c_4EAE.mp3",
+    "wordIds": [
+      158,
+      959
+    ]
+  },
+  {
+    "char": "人",
+    "hex": "4EBA",
+    "level": 1,
+    "pinyin": "rén",
+    "fr": "personne (n.f.), homme",
+    "audio": "audio/words/w_170.mp3",
+    "wordIds": [
+      87,
+      170,
+      503,
+      532,
+      537,
+      574,
+      737,
+      746,
+      773,
+      779,
+      787
+    ]
+  },
+  {
+    "char": "什",
+    "hex": "4EC0",
+    "level": 1,
+    "pinyin": "shen2",
+    "fr": "que, quoi",
+    "audio": "audio/chars/c_4EC0.mp3",
+    "wordIds": [
+      182,
+      454
+    ]
+  },
+  {
+    "char": "今",
+    "hex": "4ECA",
+    "level": 1,
+    "pinyin": "jin1",
+    "fr": "actuel, présent",
+    "audio": "audio/chars/c_4ECA.mp3",
+    "wordIds": [
+      93,
+      94
+    ]
+  },
+  {
+    "char": "他",
+    "hex": "4ED6",
+    "level": 1,
+    "pinyin": "tā",
+    "fr": "il, lui",
+    "audio": "audio/words/w_200.mp3",
+    "wordIds": [
+      200,
+      203,
+      800
+    ]
+  },
+  {
+    "char": "以",
+    "hex": "4EE5",
+    "level": 1,
+    "pinyin": "yi3",
+    "fr": "utiliser, prendre",
+    "audio": "audio/chars/c_4EE5.mp3",
+    "wordIds": [
+      102,
+      439,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931
+    ]
+  },
+  {
+    "char": "们",
+    "hex": "4EEC",
+    "level": 1,
+    "pinyin": "men",
+    "fr": "marque du pluriel",
+    "audio": "audio/words/w_124.mp3",
+    "wordIds": [
+      124,
+      148,
+      203,
+      204,
+      205,
+      222,
+      962
+    ]
+  },
+  {
+    "char": "件",
+    "hex": "4EF6",
+    "level": 1,
+    "pinyin": "jiàn",
+    "fr": "classificateur (vêtements, affaires)",
+    "audio": "audio/words/w_89.mp3",
+    "wordIds": [
+      89,
+      942
+    ]
+  },
+  {
+    "char": "休",
+    "hex": "4F11",
+    "level": 1,
+    "pinyin": "xiu1",
+    "fr": "se reposer",
+    "audio": "audio/chars/c_4F11.mp3",
+    "wordIds": [
+      246,
+      911
+    ]
+  },
+  {
+    "char": "会",
+    "hex": "4F1A",
+    "level": 1,
+    "pinyin": "huì",
+    "fr": "savoir faire (acquis), pouvoir, probablement",
+    "audio": "audio/words/w_82.mp3",
+    "wordIds": [
+      82,
+      471,
+      683,
+      684,
+      689,
+      727,
+      871,
+      960
+    ]
+  },
+  {
+    "char": "住",
+    "hex": "4F4F",
+    "level": 1,
+    "pinyin": "zhù",
+    "fr": "habiter, loger",
+    "audio": "audio/words/w_294.mp3",
+    "wordIds": [
+      294,
+      989
+    ]
+  },
+  {
+    "char": "作",
+    "hex": "4F5C",
+    "level": 1,
+    "pinyin": "zuo4",
+    "fr": "faire, apparaitre",
+    "audio": "audio/chars/c_4F5C.mp3",
+    "wordIds": [
+      63,
+      649,
+      1000
+    ]
+  },
+  {
+    "char": "你",
+    "hex": "4F60",
+    "level": 1,
+    "pinyin": "nǐ",
+    "fr": "tu, toi",
+    "audio": "audio/words/w_146.mp3",
+    "wordIds": [
+      146,
+      147,
+      148
+    ]
+  },
+  {
+    "char": "便",
+    "hex": "4FBF",
+    "level": 1,
+    "pinyin": "pian2",
+    "fr": "bon marché, avantage",
+    "audio": "audio/chars/c_4FBF.mp3",
+    "wordIds": [
+      157,
+      619,
+      620
+    ]
+  },
+  {
+    "char": "候",
+    "hex": "5019",
+    "level": 1,
+    "pinyin": "hou4",
+    "fr": "attendre, saison",
+    "audio": "audio/chars/c_5019.mp3",
+    "wordIds": [
+      185,
+      462
+    ]
+  },
+  {
+    "char": "做",
+    "hex": "505A",
+    "level": 1,
+    "pinyin": "zuò",
+    "fr": "faire, effectuer",
+    "audio": "audio/words/w_299.mp3",
+    "wordIds": [
+      299,
+      300,
+      999
+    ]
+  },
+  {
+    "char": "儿",
+    "hex": "513F",
+    "level": 1,
+    "pinyin": "r",
+    "fr": "(suffixe diminutif non-syllabique), (finale rétroflexe)",
+    "audio": "audio/chars/c_513F.mp3",
+    "wordIds": [
+      48,
+      75,
+      127,
+      134,
+      140,
+      153,
+      261,
+      265,
+      283,
+      410,
+      412,
+      461,
+      471,
+      756,
+      924
+    ]
+  },
+  {
+    "char": "元",
+    "hex": "5143",
+    "level": 1,
+    "pinyin": "yuán",
+    "fr": "yuan, (dollar, yen)",
+    "audio": "audio/words/w_268.mp3",
+    "wordIds": [
+      268
+    ]
+  },
+  {
+    "char": "先",
+    "hex": "5148",
+    "level": 1,
+    "pinyin": "xiān",
+    "fr": "premièrement, d'abord",
+    "audio": "audio/words/w_890.mp3",
+    "wordIds": [
+      231,
+      890
+    ]
+  },
+  {
+    "char": "八",
+    "hex": "516B",
+    "level": 1,
+    "pinyin": "bā",
+    "fr": "huit, 8",
+    "audio": "audio/words/w_2.mp3",
+    "wordIds": [
+      2
+    ]
+  },
+  {
+    "char": "公",
+    "hex": "516C",
+    "level": 1,
+    "pinyin": "gong1",
+    "fr": "public, commun",
+    "audio": "audio/chars/c_516C.mp3",
+    "wordIds": [
+      62,
+      346,
+      512,
+      647,
+      648
+    ]
+  },
+  {
+    "char": "六",
+    "hex": "516D",
+    "level": 1,
+    "pinyin": "liù",
+    "fr": "six, 6",
+    "audio": "audio/words/w_113.mp3",
+    "wordIds": [
+      113
+    ]
+  },
+  {
+    "char": "关",
+    "hex": "5173",
+    "level": 1,
+    "pinyin": "guān",
+    "fr": "passe, défilé",
+    "audio": "audio/words/w_652.mp3",
+    "wordIds": [
+      120,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      946
+    ]
+  },
+  {
+    "char": "兴",
+    "hex": "5174",
+    "level": 1,
+    "pinyin": "xing1",
+    "fr": "s'élever, élever",
+    "audio": "audio/chars/c_5174.mp3",
+    "wordIds": [
+      57,
+      637,
+      910
+    ]
+  },
+  {
+    "char": "再",
+    "hex": "518D",
+    "level": 1,
+    "pinyin": "zài",
+    "fr": "à nouveau, de nouveau",
+    "audio": "audio/words/w_270.mp3",
+    "wordIds": [
+      270,
+      272
+    ]
+  },
+  {
+    "char": "写",
+    "hex": "5199",
+    "level": 1,
+    "pinyin": "xiě",
+    "fr": "écrire, composer",
+    "audio": "audio/words/w_240.mp3",
+    "wordIds": [
+      240
+    ]
+  },
+  {
+    "char": "冷",
+    "hex": "51B7",
+    "level": 1,
+    "pinyin": "lěng",
+    "fr": "froid, glacial",
+    "audio": "audio/words/w_109.mp3",
+    "wordIds": [
+      109
+    ]
+  },
+  {
+    "char": "几",
+    "hex": "51E0",
+    "level": 1,
+    "pinyin": "jǐ",
+    "fr": "combien (petit nombre), quelques",
+    "audio": "audio/words/w_85.mp3",
+    "wordIds": [
+      85,
+      688
+    ]
+  },
+  {
+    "char": "出",
+    "hex": "51FA",
+    "level": 1,
+    "pinyin": "chū",
+    "fr": "sortir, dépasser",
+    "audio": "audio/words/w_316.mp3",
+    "wordIds": [
+      22,
+      316,
+      317,
+      318,
+      319,
+      320,
+      562,
+      563,
+      564
+    ]
+  },
+  {
+    "char": "分",
+    "hex": "5206",
+    "level": 1,
+    "pinyin": "fēn",
+    "fr": "diviser, partager",
+    "audio": "audio/words/w_55.mp3",
+    "wordIds": [
+      55,
+      56,
+      585,
+      628
+    ]
+  },
+  {
+    "char": "到",
+    "hex": "5230",
+    "level": 1,
+    "pinyin": "dào",
+    "fr": "arriver, jusqu'à",
+    "audio": "audio/words/w_29.mp3",
+    "wordIds": [
+      29,
+      561,
+      582,
+      584,
+      638,
+      837,
+      840,
+      953,
+      974
+    ]
+  },
+  {
+    "char": "前",
+    "hex": "524D",
+    "level": 1,
+    "pinyin": "qián",
+    "fr": "avant, devant",
+    "audio": "audio/words/w_163.mp3",
+    "wordIds": [
+      163,
+      419,
+      770,
+      805,
+      806,
+      927
+    ]
+  },
+  {
+    "char": "包",
+    "hex": "5305",
+    "level": 1,
+    "pinyin": "bāo",
+    "fr": "envelopper, empaqueter",
+    "audio": "audio/words/w_307.mp3",
+    "wordIds": [
+      8,
+      126,
+      307,
+      435
+    ]
+  },
+  {
+    "char": "医",
+    "hex": "533B",
+    "level": 1,
+    "pinyin": "yi1",
+    "fr": "médecine, médecin",
+    "audio": "audio/chars/c_533B.mp3",
+    "wordIds": [
+      256,
+      257
+    ]
+  },
+  {
+    "char": "十",
+    "hex": "5341",
+    "level": 1,
+    "pinyin": "shí",
+    "fr": "dix, 10",
+    "audio": "audio/words/w_184.mp3",
+    "wordIds": [
+      184
+    ]
+  },
+  {
+    "char": "千",
+    "hex": "5343",
+    "level": 1,
+    "pinyin": "qiān",
+    "fr": "mille, un grand nombre de",
+    "audio": "audio/words/w_162.mp3",
+    "wordIds": [
+      162
+    ]
+  },
+  {
+    "char": "午",
+    "hex": "5348",
+    "level": 1,
+    "pinyin": "wu3",
+    "fr": "7e des 12 Rameaux terrestres (11h-13h), midi",
+    "audio": "audio/chars/c_5348.mp3",
+    "wordIds": [
+      178,
+      224,
+      230,
+      291
+    ]
+  },
+  {
+    "char": "半",
+    "hex": "534A",
+    "level": 1,
+    "pinyin": "bàn",
+    "fr": "demi, semi",
+    "audio": "audio/words/w_7.mp3",
+    "wordIds": [
+      7,
+      258,
+      513
+    ]
+  },
+  {
+    "char": "卖",
+    "hex": "5356",
+    "level": 1,
+    "pinyin": "mài",
+    "fr": "vendre",
+    "audio": "audio/words/w_117.mp3",
+    "wordIds": [
+      117,
+      866
+    ]
+  },
+  {
+    "char": "去",
+    "hex": "53BB",
+    "level": 1,
+    "pinyin": "qù",
+    "fr": "aller, quitter",
+    "audio": "audio/words/w_167.mp3",
+    "wordIds": [
+      167,
+      168,
+      320,
+      350,
+      362,
+      373,
+      427,
+      460,
+      660
+    ]
+  },
+  {
+    "char": "友",
+    "hex": "53CB",
+    "level": 1,
+    "pinyin": "you3",
+    "fr": "ami",
+    "audio": "audio/chars/c_53CB.mp3",
+    "wordIds": [
+      143,
+      154,
+      156,
+      235
+    ]
+  },
+  {
+    "char": "口",
+    "hex": "53E3",
+    "level": 1,
+    "pinyin": "kǒu",
+    "fr": "bouche, ouverture",
+    "audio": "audio/words/w_104.mp3",
+    "wordIds": [
+      104,
+      401,
+      763
+    ]
+  },
+  {
+    "char": "只",
+    "hex": "53EA",
+    "level": 1,
+    "pinyin": "zhī",
+    "fr": "classificateur (animaux, objets d'une paire)",
+    "audio": "audio/words/w_287.mp3",
+    "wordIds": [
+      287,
+      975,
+      977,
+      978,
+      979,
+      980
+    ]
+  },
+  {
+    "char": "叫",
+    "hex": "53EB",
+    "level": 1,
+    "pinyin": "jiào",
+    "fr": "s'appeler, appeler",
+    "audio": "audio/words/w_91.mp3",
+    "wordIds": [
+      91
+    ]
+  },
+  {
+    "char": "可",
+    "hex": "53EF",
+    "level": 1,
+    "pinyin": "kě",
+    "fr": "pouvoir, permettre",
+    "audio": "audio/words/w_731.mp3",
+    "wordIds": [
+      102,
+      382,
+      731,
+      733,
+      734
+    ]
+  },
+  {
+    "char": "号",
+    "hex": "53F7",
+    "level": 1,
+    "pinyin": "hào",
+    "fr": "numéro, jour du mois",
+    "audio": "audio/words/w_76.mp3",
+    "wordIds": [
+      76,
+      666
+    ]
+  },
+  {
+    "char": "司",
+    "hex": "53F8",
+    "level": 1,
+    "pinyin": "si1",
+    "fr": "diriger, se charger de",
+    "audio": "audio/chars/c_53F8.mp3",
+    "wordIds": [
+      62,
+      847
+    ]
+  },
+  {
+    "char": "吃",
+    "hex": "5403",
+    "level": 1,
+    "pinyin": "chī",
+    "fr": "manger, prendre qch (par voie orale)",
+    "audio": "audio/words/w_21.mp3",
+    "wordIds": [
+      21,
+      72
+    ]
+  },
+  {
+    "char": "同",
+    "hex": "540C",
+    "level": 1,
+    "pinyin": "tong4",
+    "fr": "(hutong)",
+    "audio": "audio/chars/c_540C.mp3",
+    "wordIds": [
+      211,
+      541,
+      859,
+      860
+    ]
+  },
+  {
+    "char": "名",
+    "hex": "540D",
+    "level": 1,
+    "pinyin": "míng",
+    "fr": "nom, nomination",
+    "audio": "audio/words/w_404.mp3",
+    "wordIds": [
+      130,
+      404,
+      465,
+      772,
+      773,
+      947
+    ]
+  },
+  {
+    "char": "后",
+    "hex": "540E",
+    "level": 1,
+    "pinyin": "hòu",
+    "fr": "arrière, descendant",
+    "audio": "audio/words/w_80.mp3",
+    "wordIds": [
+      80,
+      356,
+      671,
+      672,
+      673,
+      813,
+      926,
+      997
+    ]
+  },
+  {
+    "char": "吗",
+    "hex": "5417",
+    "level": 1,
+    "pinyin": "ma",
+    "fr": "particule interrogative",
+    "audio": "audio/words/w_115.mp3",
+    "wordIds": [
+      115
+    ]
+  },
+  {
+    "char": "吧",
+    "hex": "5427",
+    "level": 1,
+    "pinyin": "ba",
+    "fr": "suggestion (particule)",
+    "audio": "audio/words/w_4.mp3",
+    "wordIds": [
+      4
+    ]
+  },
+  {
+    "char": "听",
+    "hex": "542C",
+    "level": 1,
+    "pinyin": "tīng",
+    "fr": "sourire (arch.)",
+    "audio": "audio/words/w_209.mp3",
+    "wordIds": [
+      74,
+      209,
+      210,
+      782,
+      857
+    ]
+  },
+  {
+    "char": "呢",
+    "hex": "5462",
+    "level": 1,
+    "pinyin": "ne",
+    "fr": "et... ? (particule)",
+    "audio": "audio/words/w_144.mp3",
+    "wordIds": [
+      144
+    ]
+  },
+  {
+    "char": "和",
+    "hex": "548C",
+    "level": 1,
+    "pinyin": "hé",
+    "fr": "et, avec",
+    "audio": "audio/words/w_78.mp3",
+    "wordIds": [
+      78
+    ]
+  },
+  {
+    "char": "哥",
+    "hex": "54E5",
+    "level": 1,
+    "pinyin": "ge1",
+    "fr": "grand frère",
+    "audio": "audio/chars/c_54E5.mp3",
+    "wordIds": [
+      59,
+      59
+    ]
+  },
+  {
+    "char": "哪",
+    "hex": "54EA",
+    "level": 1,
+    "pinyin": "nǎ",
+    "fr": "quel, lequel",
+    "audio": "audio/words/w_131.mp3",
+    "wordIds": [
+      131,
+      132,
+      133,
+      134,
+      135
+    ]
+  },
+  {
+    "char": "唱",
+    "hex": "5531",
+    "level": 1,
+    "pinyin": "chàng",
+    "fr": "chanter, crier",
+    "audio": "audio/words/w_18.mp3",
+    "wordIds": [
+      18
+    ]
+  },
+  {
+    "char": "商",
+    "hex": "5546",
+    "level": 1,
+    "pinyin": "shang1",
+    "fr": "marchand, commerce",
+    "audio": "audio/chars/c_5546.mp3",
+    "wordIds": [
+      174,
+      424
+    ]
+  },
+  {
+    "char": "喂",
+    "hex": "5582",
+    "level": 1,
+    "pinyin": "wèi",
+    "fr": "nourrir, faire manger",
+    "audio": "audio/words/w_218.mp3",
+    "wordIds": [
+      218
+    ]
+  },
+  {
+    "char": "喜",
+    "hex": "559C",
+    "level": 1,
+    "pinyin": "xi3",
+    "fr": "aimer, adorer",
+    "audio": "audio/chars/c_559C.mp3",
+    "wordIds": [
+      225,
+      886
+    ]
+  },
+  {
+    "char": "喝",
+    "hex": "559D",
+    "level": 1,
+    "pinyin": "hē",
+    "fr": "boire",
+    "audio": "audio/words/w_77.mp3",
+    "wordIds": [
+      77
+    ]
+  },
+  {
+    "char": "四",
+    "hex": "56DB",
+    "level": 1,
+    "pinyin": "sì",
+    "fr": "quatre, 4",
+    "audio": "audio/words/w_198.mp3",
+    "wordIds": [
+      198,
+      848
+    ]
+  },
+  {
+    "char": "回",
+    "hex": "56DE",
+    "level": 1,
+    "pinyin": "huí",
+    "fr": "rentrer, retourner",
+    "audio": "audio/words/w_81.mp3",
+    "wordIds": [
+      81,
+      361,
+      362,
+      682
+    ]
+  },
+  {
+    "char": "国",
+    "hex": "56FD",
+    "level": 1,
+    "pinyin": "guó",
+    "fr": "pays, royaume",
+    "audio": "audio/words/w_66.mp3",
+    "wordIds": [
+      66,
+      289,
+      317,
+      446,
+      658
+    ]
+  },
+  {
+    "char": "在",
+    "hex": "5728",
+    "level": 1,
+    "pinyin": "zài",
+    "fr": "être à, se trouver à, en train de",
+    "audio": "audio/words/w_271.mp3",
+    "wordIds": [
+      232,
+      271,
+      286
+    ]
+  },
+  {
+    "char": "坐",
+    "hex": "5750",
+    "level": 1,
+    "pinyin": "zuò",
+    "fr": "s'asseoir, prendre (un transport)",
+    "audio": "audio/words/w_298.mp3",
+    "wordIds": [
+      298
+    ]
+  },
+  {
+    "char": "块",
+    "hex": "5757",
+    "level": 1,
+    "pinyin": "kuài",
+    "fr": "yuan (monnaie), morceau",
+    "audio": "audio/words/w_105.mp3",
+    "wordIds": [
+      105,
+      924
+    ]
+  },
+  {
+    "char": "士",
+    "hex": "58EB",
+    "level": 1,
+    "pinyin": "shi4",
+    "fr": "lettré, soldat",
+    "audio": "audio/chars/c_58EB.mp3",
+    "wordIds": [
+      155
+    ]
+  },
+  {
+    "char": "外",
+    "hex": "5916",
+    "level": 1,
+    "pinyin": "wài",
+    "fr": "extérieur, étranger",
+    "audio": "audio/words/w_212.mp3",
+    "wordIds": [
+      212,
+      213,
+      446,
+      447,
+      865,
+      866,
+      867,
+      929
+    ]
+  },
+  {
+    "char": "多",
+    "hex": "591A",
+    "level": 1,
+    "pinyin": "duō",
+    "fr": "beaucoup, nombreux",
+    "audio": "audio/words/w_46.mp3",
+    "wordIds": [
+      46,
+      47,
+      552,
+      663
+    ]
+  },
+  {
+    "char": "大",
+    "hex": "5927",
+    "level": 1,
+    "pinyin": "dà",
+    "fr": "grand, massif",
+    "audio": "audio/words/w_25.mp3",
+    "wordIds": [
+      25,
+      26,
+      27,
+      28,
+      573,
+      574,
+      575,
+      576,
+      577
+    ]
+  },
+  {
+    "char": "天",
+    "hex": "5929",
+    "level": 1,
+    "pinyin": "tiān",
+    "fr": "ciel, jour",
+    "audio": "audio/words/w_207.mp3",
+    "wordIds": [
+      5,
+      94,
+      129,
+      207,
+      208,
+      245,
+      297,
+      513,
+      568,
+      601,
+      673,
+      756,
+      806,
+      810,
+      889
+    ]
+  },
+  {
+    "char": "太",
+    "hex": "592A",
+    "level": 1,
+    "pinyin": "tài",
+    "fr": "trop, extrêmement",
+    "audio": "audio/words/w_206.mp3",
+    "wordIds": [
+      206,
+      849
+    ]
+  },
+  {
+    "char": "女",
+    "hex": "5973",
+    "level": 1,
+    "pinyin": "nǚ",
+    "fr": "femme, dame",
+    "audio": "audio/words/w_152.mp3",
+    "wordIds": [
+      152,
+      153,
+      154,
+      155,
+      412,
+      787,
+      788
+    ]
+  },
+  {
+    "char": "奶",
+    "hex": "5976",
+    "level": 1,
+    "pinyin": "nai3",
+    "fr": "lait, grand-mère",
+    "audio": "audio/chars/c_5976.mp3",
+    "wordIds": [
+      151,
+      408,
+      409,
+      409
+    ]
+  },
+  {
+    "char": "她",
+    "hex": "5979",
+    "level": 1,
+    "pinyin": "tā",
+    "fr": "elle",
+    "audio": "audio/words/w_202.mp3",
+    "wordIds": [
+      202,
+      205
+    ]
+  },
+  {
+    "char": "好",
+    "hex": "597D",
+    "level": 1,
+    "pinyin": "hǎo",
+    "fr": "bien, bon",
+    "audio": "audio/words/w_71.mp3",
+    "wordIds": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      147,
+      302,
+      313,
+      663,
+      664,
+      665,
+      996
+    ]
+  },
+  {
+    "char": "妈",
+    "hex": "5988",
+    "level": 1,
+    "pinyin": "ma1",
+    "fr": "maman",
+    "audio": "audio/chars/c_5988.mp3",
+    "wordIds": [
+      114,
+      114
+    ]
+  },
+  {
+    "char": "妹",
+    "hex": "59B9",
+    "level": 1,
+    "pinyin": "mei4",
+    "fr": "petite sœur",
+    "audio": "audio/chars/c_59B9.mp3",
+    "wordIds": [
+      123,
+      123,
+      714
+    ]
+  },
+  {
+    "char": "姐",
+    "hex": "59D0",
+    "level": 1,
+    "pinyin": "jie3",
+    "fr": "grande sœur",
+    "audio": "audio/chars/c_59D0.mp3",
+    "wordIds": [
+      92,
+      92,
+      714
+    ]
+  },
+  {
+    "char": "子",
+    "hex": "5B50",
+    "level": 1,
+    "pinyin": "zi",
+    "fr": "jeune, petit",
+    "audio": "audio/words/w_992.mp3",
+    "wordIds": [
+      8,
+      9,
+      48,
+      68,
+      90,
+      260,
+      295,
+      308,
+      344,
+      383,
+      417,
+      595,
+      623,
+      723,
+      741,
+      792,
+      796,
+      812,
+      825,
+      879,
+      893,
+      992
+    ]
+  },
+  {
+    "char": "字",
+    "hex": "5B57",
+    "level": 1,
+    "pinyin": "zì",
+    "fr": "caractère, mot",
+    "audio": "audio/words/w_296.mp3",
+    "wordIds": [
+      70,
+      130,
+      296,
+      990
+    ]
+  },
+  {
+    "char": "学",
+    "hex": "5B66",
+    "level": 1,
+    "pinyin": "xué",
+    "fr": "étudier, apprendre",
+    "audio": "audio/words/w_247.mp3",
+    "wordIds": [
+      27,
+      28,
+      179,
+      211,
+      237,
+      238,
+      247,
+      248,
+      249,
+      250,
+      292,
+      293,
+      379,
+      627,
+      759,
+      760,
+      843,
+      915
+    ]
+  },
+  {
+    "char": "孩",
+    "hex": "5B69",
+    "level": 1,
+    "pinyin": "hai2",
+    "fr": "enfant",
+    "audio": "audio/chars/c_5B69.mp3",
+    "wordIds": [
+      68,
+      410,
+      412,
+      461
+    ]
+  },
+  {
+    "char": "它",
+    "hex": "5B83",
+    "level": 1,
+    "pinyin": "tā",
+    "fr": "(genre neutre) il, elle",
+    "audio": "audio/words/w_201.mp3",
+    "wordIds": [
+      201,
+      204
+    ]
+  },
+  {
+    "char": "宜",
+    "hex": "5B9C",
+    "level": 1,
+    "pinyin": "yi2",
+    "fr": "convenable, approprié",
+    "audio": "audio/chars/c_5B9C.mp3",
+    "wordIds": [
+      157
+    ]
+  },
+  {
+    "char": "客",
+    "hex": "5BA2",
+    "level": 1,
+    "pinyin": "ke4",
+    "fr": "invité, hôte",
+    "audio": "audio/chars/c_5BA2.mp3",
+    "wordIds": [
+      14,
+      737,
+      809,
+      943,
+      999
+    ]
+  },
+  {
+    "char": "家",
+    "hex": "5BB6",
+    "level": 1,
+    "pinyin": "jiā",
+    "fr": "famille, foyer",
+    "audio": "audio/words/w_86.mp3",
+    "wordIds": [
+      26,
+      86,
+      87,
+      509,
+      658,
+      676
+    ]
+  },
+  {
+    "char": "对",
+    "hex": "5BF9",
+    "level": 1,
+    "pinyin": "duì",
+    "fr": "juste, correct ; envers, face à",
+    "audio": "audio/words/w_44.mp3",
+    "wordIds": [
+      44,
+      45,
+      609
+    ]
+  },
+  {
+    "char": "小",
+    "hex": "5C0F",
+    "level": 1,
+    "pinyin": "xiǎo",
+    "fr": "petit, jeune",
+    "audio": "audio/words/w_234.mp3",
+    "wordIds": [
+      234,
+      235,
+      236,
+      237,
+      238,
+      325,
+      461,
+      462,
+      575,
+      897,
+      898
+    ]
+  },
+  {
+    "char": "少",
+    "hex": "5C11",
+    "level": 1,
+    "pinyin": "shǎo",
+    "fr": "peu, quelque",
+    "audio": "audio/words/w_180.mp3",
+    "wordIds": [
+      47,
+      180
+    ]
+  },
+  {
+    "char": "岁",
+    "hex": "5C81",
+    "level": 1,
+    "pinyin": "suì",
+    "fr": "an (âge)",
+    "audio": "audio/words/w_199.mp3",
+    "wordIds": [
+      199
+    ]
+  },
+  {
+    "char": "工",
+    "hex": "5DE5",
+    "level": 1,
+    "pinyin": "gong1",
+    "fr": "travail, travailler",
+    "audio": "audio/chars/c_5DE5.mp3",
+    "wordIds": [
+      63,
+      649
+    ]
+  },
+  {
+    "char": "市",
+    "hex": "5E02",
+    "level": 1,
+    "pinyin": "shì",
+    "fr": "marché, ville",
+    "audio": "audio/words/w_832.mp3",
+    "wordIds": [
+      19,
+      560,
+      832
+    ]
+  },
+  {
+    "char": "师",
+    "hex": "5E08",
+    "level": 1,
+    "pinyin": "shi1",
+    "fr": "maitre, chef",
+    "audio": "audio/chars/c_5E08.mp3",
+    "wordIds": [
+      107
+    ]
+  },
+  {
+    "char": "常",
+    "hex": "5E38",
+    "level": 1,
+    "pinyin": "cháng",
+    "fr": "souvent, fréquemment",
+    "audio": "audio/words/w_554.mp3",
+    "wordIds": [
+      53,
+      374,
+      554,
+      555,
+      556,
+      557,
+      557
+    ]
+  },
+  {
+    "char": "年",
+    "hex": "5E74",
+    "level": 1,
+    "pinyin": "nián",
+    "fr": "année, récolte",
+    "audio": "audio/words/w_149.mp3",
+    "wordIds": [
+      93,
+      128,
+      149,
+      168,
+      349,
+      672,
+      783,
+      784,
+      805,
+      903
+    ]
+  },
+  {
+    "char": "床",
+    "hex": "5E8A",
+    "level": 1,
+    "pinyin": "chuáng",
+    "fr": "lit, couche",
+    "audio": "audio/words/w_321.mp3",
+    "wordIds": [
+      161,
+      321
+    ]
+  },
+  {
+    "char": "店",
+    "hex": "5E97",
+    "level": 1,
+    "pinyin": "diàn",
+    "fr": "boutique, magasin",
+    "audio": "audio/words/w_34.mp3",
+    "wordIds": [
+      34,
+      51,
+      174,
+      191,
+      375,
+      469
+    ]
+  },
+  {
+    "char": "开",
+    "hex": "5F00",
+    "level": 1,
+    "pinyin": "kāi",
+    "fr": "ouvrir, conduire, allumer",
+    "audio": "audio/words/w_97.mp3",
+    "wordIds": [
+      97,
+      98,
+      329,
+      378,
+      379,
+      628,
+      726,
+      727,
+      728,
+      729,
+      747
+    ]
+  },
+  {
+    "char": "弟",
+    "hex": "5F1F",
+    "level": 1,
+    "pinyin": "di4",
+    "fr": "petit frère",
+    "audio": "audio/chars/c_5F1F.mp3",
+    "wordIds": [
+      32,
+      32
+    ]
+  },
+  {
+    "char": "影",
+    "hex": "5F71",
+    "level": 1,
+    "pinyin": "ying3",
+    "fr": "ombre, image",
+    "audio": "audio/chars/c_5F71.mp3",
+    "wordIds": [
+      38,
+      39,
+      940
+    ]
+  },
+  {
+    "char": "很",
+    "hex": "5F88",
+    "level": 1,
+    "pinyin": "hěn",
+    "fr": "très",
+    "audio": "audio/words/w_79.mp3",
+    "wordIds": [
+      79
+    ]
+  },
+  {
+    "char": "得",
+    "hex": "5F97",
+    "level": 1,
+    "pinyin": "de",
+    "fr": "particule de degré/complément (de)",
+    "audio": "audio/words/w_332.mp3",
+    "wordIds": [
+      96,
+      332,
+      365,
+      583,
+      584,
+      585,
+      587,
+      602,
+      815
+    ]
+  },
+  {
+    "char": "忙",
+    "hex": "5FD9",
+    "level": 1,
+    "pinyin": "máng",
+    "fr": "se presser, occupé",
+    "audio": "audio/words/w_118.mp3",
+    "wordIds": [
+      118,
+      306
+    ]
+  },
+  {
+    "char": "怎",
+    "hex": "600E",
+    "level": 1,
+    "pinyin": "zen3",
+    "fr": "comment, pourquoi",
+    "audio": "audio/chars/c_600E.mp3",
+    "wordIds": [
+      276,
+      277,
+      964,
+      965
+    ]
+  },
+  {
+    "char": "息",
+    "hex": "606F",
+    "level": 1,
+    "pinyin": "xi1",
+    "fr": "souffle, repos",
+    "audio": "audio/chars/c_606F.mp3",
+    "wordIds": [
+      246
+    ]
+  },
+  {
+    "char": "您",
+    "hex": "60A8",
+    "level": 1,
+    "pinyin": "nín",
+    "fr": "vous (poli)",
+    "audio": "audio/words/w_150.mp3",
+    "wordIds": [
+      150
+    ]
+  },
+  {
+    "char": "想",
+    "hex": "60F3",
+    "level": 1,
+    "pinyin": "xiǎng",
+    "fr": "vouloir, penser, manquer",
+    "audio": "audio/words/w_233.mp3",
+    "wordIds": [
+      233
+    ]
+  },
+  {
+    "char": "我",
+    "hex": "6211",
+    "level": 1,
+    "pinyin": "wǒ",
+    "fr": "je, moi",
+    "audio": "audio/words/w_221.mp3",
+    "wordIds": [
+      221,
+      222
+    ]
+  },
+  {
+    "char": "房",
+    "hex": "623F",
+    "level": 1,
+    "pinyin": "fang2",
+    "fr": "maison, bâtiment",
+    "audio": "audio/chars/c_623F.mp3",
+    "wordIds": [
+      52,
+      623
+    ]
+  },
+  {
+    "char": "手",
+    "hex": "624B",
+    "level": 1,
+    "pinyin": "shǒu",
+    "fr": "main, ouvrier",
+    "audio": "audio/words/w_433.mp3",
+    "wordIds": [
+      189,
+      433,
+      434,
+      457
+    ]
+  },
+  {
+    "char": "打",
+    "hex": "6253",
+    "level": 1,
+    "pinyin": "dǎ",
+    "fr": "douzaine",
+    "audio": "audio/words/w_327.mp3",
+    "wordIds": [
+      24,
+      327,
+      328,
+      329,
+      571,
+      572
+    ]
+  },
+  {
+    "char": "找",
+    "hex": "627E",
+    "level": 1,
+    "pinyin": "zhǎo",
+    "fr": "chercher, rendre la monnaie",
+    "audio": "audio/words/w_278.mp3",
+    "wordIds": [
+      278
+    ]
+  },
+  {
+    "char": "文",
+    "hex": "6587",
+    "level": 1,
+    "pinyin": "wen2",
+    "fr": "caractère, écriture",
+    "audio": "audio/chars/c_6587.mp3",
+    "wordIds": [
+      290,
+      738,
+      878
+    ]
+  },
+  {
+    "char": "新",
+    "hex": "65B0",
+    "level": 1,
+    "pinyin": "xīn",
+    "fr": "nouveau, neuf",
+    "audio": "audio/words/w_242.mp3",
+    "wordIds": [
+      242,
+      903,
+      904,
+      905
+    ]
+  },
+  {
+    "char": "日",
+    "hex": "65E5",
+    "level": 1,
+    "pinyin": "rì",
+    "fr": "jour, (Soleil)",
+    "audio": "audio/words/w_172.mp3",
+    "wordIds": [
+      172,
+      244,
+      430,
+      649,
+      711
+    ]
+  },
+  {
+    "char": "早",
+    "hex": "65E9",
+    "level": 1,
+    "pinyin": "zǎo",
+    "fr": "matin, matinée",
+    "audio": "audio/words/w_273.mp3",
+    "wordIds": [
+      273,
+      274,
+      275
+    ]
+  },
+  {
+    "char": "时",
+    "hex": "65F6",
+    "level": 1,
+    "pinyin": "shí",
+    "fr": "temps, heure",
+    "audio": "audio/words/w_431.mp3",
+    "wordIds": [
+      185,
+      186,
+      236,
+      431,
+      462,
+      480,
+      795
+    ]
+  },
+  {
+    "char": "明",
+    "hex": "660E",
+    "level": 1,
+    "pinyin": "ming2",
+    "fr": "brillant, clair",
+    "audio": "audio/chars/c_660E.mp3",
+    "wordIds": [
+      128,
+      129,
+      570,
+      771
+    ]
+  },
+  {
+    "char": "星",
+    "hex": "661F",
+    "level": 1,
+    "pinyin": "xing1",
+    "fr": "étoile, corps céleste",
+    "audio": "audio/chars/c_661F.mp3",
+    "wordIds": [
+      243,
+      244,
+      245
+    ]
+  },
+  {
+    "char": "昨",
+    "hex": "6628",
+    "level": 1,
+    "pinyin": "zuo2",
+    "fr": "hier",
+    "audio": "audio/chars/c_6628.mp3",
+    "wordIds": [
+      297
+    ]
+  },
+  {
+    "char": "是",
+    "hex": "662F",
+    "level": 1,
+    "pinyin": "shì",
+    "fr": "être",
+    "audio": "audio/words/w_188.mp3",
+    "wordIds": [
+      188,
+      331,
+      352,
+      734,
+      978,
+      994
+    ]
+  },
+  {
+    "char": "晚",
+    "hex": "665A",
+    "level": 1,
+    "pinyin": "wǎn",
+    "fr": "tard, soir",
+    "audio": "audio/words/w_215.mp3",
+    "wordIds": [
+      215,
+      216,
+      217,
+      870,
+      871
+    ]
+  },
+  {
+    "char": "月",
+    "hex": "6708",
+    "level": 1,
+    "pinyin": "yuè",
+    "fr": "Lune, mois",
+    "audio": "audio/words/w_269.mp3",
+    "wordIds": [
+      269,
+      959
+    ]
+  },
+  {
+    "char": "有",
+    "hex": "6709",
+    "level": 1,
+    "pinyin": "yǒu",
+    "fr": "avoir, il y a",
+    "audio": "audio/words/w_263.mp3",
+    "wordIds": [
+      122,
+      263,
+      264,
+      265,
+      266,
+      479,
+      480,
+      946,
+      947,
+      948,
+      980
+    ]
+  },
+  {
+    "char": "朋",
+    "hex": "670B",
+    "level": 1,
+    "pinyin": "peng2",
+    "fr": "ami, compagnon",
+    "audio": "audio/chars/c_670B.mp3",
+    "wordIds": [
+      143,
+      154,
+      156,
+      235
+    ]
+  },
+  {
+    "char": "服",
+    "hex": "670D",
+    "level": 1,
+    "pinyin": "fu4",
+    "fr": "dose (médecine)",
+    "audio": "audio/chars/c_670D.mp3",
+    "wordIds": [
+      255,
+      436,
+      632
+    ]
+  },
+  {
+    "char": "期",
+    "hex": "671F",
+    "level": 1,
+    "pinyin": "qi1",
+    "fr": "espérer, phase",
+    "audio": "audio/chars/c_671F.mp3",
+    "wordIds": [
+      243,
+      244,
+      245,
+      696,
+      915
+    ]
+  },
+  {
+    "char": "本",
+    "hex": "672C",
+    "level": 1,
+    "pinyin": "běn",
+    "fr": "classificateur (livres, cahiers)",
+    "audio": "audio/words/w_10.mp3",
+    "wordIds": [
+      10,
+      308,
+      522,
+      736
+    ]
+  },
+  {
+    "char": "机",
+    "hex": "673A",
+    "level": 1,
+    "pinyin": "ji1",
+    "fr": "machine, avion",
+    "audio": "audio/chars/c_673A.mp3",
+    "wordIds": [
+      54,
+      189,
+      363,
+      364,
+      613,
+      653,
+      689,
+      728,
+      847,
+      887,
+      896
+    ]
+  },
+  {
+    "char": "条",
+    "hex": "6761",
+    "level": 1,
+    "pinyin": "tiáo",
+    "fr": "classificateur (objets longs, rivières, pantalons)",
+    "audio": "audio/words/w_443.mp3",
+    "wordIds": [
+      127,
+      443
+    ]
+  },
+  {
+    "char": "来",
+    "hex": "6765",
+    "level": 1,
+    "pinyin": "lái",
+    "fr": "venir, arriver",
+    "audio": "audio/words/w_106.mp3",
+    "wordIds": [
+      106,
+      318,
+      348,
+      361,
+      372,
+      418,
+      425,
+      458,
+      671,
+      730,
+      743
+    ]
+  },
+  {
+    "char": "杯",
+    "hex": "676F",
+    "level": 1,
+    "pinyin": "bei1",
+    "fr": "verre, tasse",
+    "audio": "audio/chars/c_676F.mp3",
+    "wordIds": [
+      9
+    ]
+  },
+  {
+    "char": "果",
+    "hex": "679C",
+    "level": 1,
+    "pinyin": "guo3",
+    "fr": "fruit, conséquence",
+    "audio": "audio/chars/c_679C.mp3",
+    "wordIds": [
+      159,
+      193,
+      819
+    ]
+  },
+  {
+    "char": "校",
+    "hex": "6821",
+    "level": 1,
+    "pinyin": "xiao4",
+    "fr": "école, officier supérieur",
+    "audio": "audio/chars/c_6821.mp3",
+    "wordIds": [
+      250,
+      899,
+      900
+    ]
+  },
+  {
+    "char": "样",
+    "hex": "6837",
+    "level": 1,
+    "pinyin": "yang4",
+    "fr": "forme, modèle",
+    "audio": "audio/chars/c_6837.mp3",
+    "wordIds": [
+      277,
+      407,
+      489,
+      925,
+      965
+    ]
+  },
+  {
+    "char": "桌",
+    "hex": "684C",
+    "level": 1,
+    "pinyin": "zhuo1",
+    "fr": "table",
+    "audio": "audio/chars/c_684C.mp3",
+    "wordIds": [
+      295
+    ]
+  },
+  {
+    "char": "椅",
+    "hex": "6905",
+    "level": 1,
+    "pinyin": "yi3",
+    "fr": "chaise",
+    "audio": "audio/chars/c_6905.mp3",
+    "wordIds": [
+      260
+    ]
+  },
+  {
+    "char": "欢",
+    "hex": "6B22",
+    "level": 1,
+    "pinyin": "huan1",
+    "fr": "joyeux, gai",
+    "audio": "audio/chars/c_6B22.mp3",
+    "wordIds": [
+      225,
+      677
+    ]
+  },
+  {
+    "char": "歌",
+    "hex": "6B4C",
+    "level": 1,
+    "pinyin": "gē",
+    "fr": "chanter, chant",
+    "audio": "audio/words/w_58.mp3",
+    "wordIds": [
+      58
+    ]
+  },
+  {
+    "char": "正",
+    "hex": "6B63",
+    "level": 1,
+    "pinyin": "zhèng",
+    "fr": "justement, en train de ; droit, exact",
+    "audio": "audio/words/w_491.mp3",
+    "wordIds": [
+      286,
+      491
+    ]
+  },
+  {
+    "char": "气",
+    "hex": "6C14",
+    "level": 1,
+    "pinyin": "qi4",
+    "fr": "gaz, air",
+    "audio": "audio/chars/c_6C14.mp3",
+    "wordIds": [
+      14,
+      208,
+      830
+    ]
+  },
+  {
+    "char": "水",
+    "hex": "6C34",
+    "level": 1,
+    "pinyin": "shuǐ",
+    "fr": "eau, liquide",
+    "audio": "audio/words/w_192.mp3",
+    "wordIds": [
+      192,
+      193,
+      742,
+      846
+    ]
+  },
+  {
+    "char": "汉",
+    "hex": "6C49",
+    "level": 1,
+    "pinyin": "han4",
+    "fr": "dynastie Han, Chinois Han",
+    "audio": "audio/chars/c_6C49.mp3",
+    "wordIds": [
+      69,
+      70
+    ]
+  },
+  {
+    "char": "没",
+    "hex": "6CA1",
+    "level": 1,
+    "pinyin": "mei2",
+    "fr": "ne pas (avoir)",
+    "audio": "audio/chars/c_6CA1.mp3",
+    "wordIds": [
+      120,
+      121,
+      122,
+      398
+    ]
+  },
+  {
+    "char": "漂",
+    "hex": "6F02",
+    "level": 1,
+    "pinyin": "piao1",
+    "fr": "joli (dans 漂亮), flotter",
+    "audio": "audio/chars/c_6F02.mp3",
+    "wordIds": [
+      158
+    ]
+  },
+  {
+    "char": "火",
+    "hex": "706B",
+    "level": 1,
+    "pinyin": "huo3",
+    "fr": "feu, bruler",
+    "audio": "audio/chars/c_706B.mp3",
+    "wordIds": [
+      83
+    ]
+  },
+  {
+    "char": "点",
+    "hex": "70B9",
+    "level": 1,
+    "pinyin": "diǎn",
+    "fr": "heure (o'clock), un peu, point",
+    "audio": "audio/words/w_33.mp3",
+    "wordIds": [
+      33,
+      261,
+      265,
+      336,
+      590,
+      870
+    ]
+  },
+  {
+    "char": "热",
+    "hex": "70ED",
+    "level": 1,
+    "pinyin": "rè",
+    "fr": "chaud, ardent",
+    "audio": "audio/words/w_169.mp3",
+    "wordIds": [
+      169,
+      814
+    ]
+  },
+  {
+    "char": "爱",
+    "hex": "7231",
+    "level": 1,
+    "pinyin": "ài",
+    "fr": "amour, aimer",
+    "audio": "audio/words/w_1.mp3",
+    "wordIds": [
+      1,
+      302,
+      503,
+      733,
+      886
+    ]
+  },
+  {
+    "char": "爸",
+    "hex": "7238",
+    "level": 1,
+    "pinyin": "ba4",
+    "fr": "papa",
+    "audio": "audio/chars/c_7238.mp3",
+    "wordIds": [
+      3,
+      3
+    ]
+  },
+  {
+    "char": "牛",
+    "hex": "725B",
+    "level": 1,
+    "pinyin": "niú",
+    "fr": "boeuf, buffle",
+    "audio": "audio/words/w_785.mp3",
+    "wordIds": [
+      151,
+      785
+    ]
+  },
+  {
+    "char": "狗",
+    "hex": "72D7",
+    "level": 1,
+    "pinyin": "gǒu",
+    "fr": "chien, maudit",
+    "audio": "audio/words/w_64.mp3",
+    "wordIds": [
+      64
+    ]
+  },
+  {
+    "char": "猫",
+    "hex": "732B",
+    "level": 1,
+    "pinyin": "māo",
+    "fr": "chat",
+    "audio": "audio/words/w_119.mp3",
+    "wordIds": [
+      119,
+      576
+    ]
+  },
+  {
+    "char": "玩",
+    "hex": "73A9",
+    "level": 1,
+    "pinyin": "wán",
+    "fr": "jouer, s'amuser",
+    "audio": "audio/words/w_214.mp3",
+    "wordIds": [
+      75,
+      214
+    ]
+  },
+  {
+    "char": "现",
+    "hex": "73B0",
+    "level": 1,
+    "pinyin": "xian4",
+    "fr": "apparaitre, présent",
+    "audio": "audio/chars/c_73B0.mp3",
+    "wordIds": [
+      232,
+      617
+    ]
+  },
+  {
+    "char": "班",
+    "hex": "73ED",
+    "level": 1,
+    "pinyin": "bān",
+    "fr": "classe, équipe",
+    "audio": "audio/words/w_304.mp3",
+    "wordIds": [
+      176,
+      228,
+      304,
+      508
+    ]
+  },
+  {
+    "char": "生",
+    "hex": "751F",
+    "level": 1,
+    "pinyin": "sheng1",
+    "fr": "être né, naitre",
+    "audio": "audio/chars/c_751F.mp3",
+    "wordIds": [
+      28,
+      183,
+      231,
+      238,
+      248,
+      256,
+      293,
+      430,
+      563,
+      616,
+      760,
+      780,
+      788,
+      829,
+      830,
+      877
+    ]
+  },
+  {
+    "char": "电",
+    "hex": "7535",
+    "level": 1,
+    "pinyin": "diàn",
+    "fr": "éclair, électricité",
+    "audio": "audio/words/w_593.mp3",
+    "wordIds": [
+      24,
+      35,
+      36,
+      37,
+      38,
+      39,
+      593,
+      594,
+      595
+    ]
+  },
+  {
+    "char": "男",
+    "hex": "7537",
+    "level": 1,
+    "pinyin": "nán",
+    "fr": "masculin, homme (en opposition à femme)",
+    "audio": "audio/words/w_142.mp3",
+    "wordIds": [
+      142,
+      143,
+      410,
+      779,
+      780
+    ]
+  },
+  {
+    "char": "病",
+    "hex": "75C5",
+    "level": 1,
+    "pinyin": "bìng",
+    "fr": "tomber malade, maladie",
+    "audio": "audio/words/w_12.mp3",
+    "wordIds": [
+      12,
+      100,
+      183,
+      537
+    ]
+  },
+  {
+    "char": "白",
+    "hex": "767D",
+    "level": 1,
+    "pinyin": "bai2",
+    "fr": "blanc, clair",
+    "audio": "audio/chars/c_767D.mp3",
+    "wordIds": [
+      5,
+      303,
+      771
+    ]
+  },
+  {
+    "char": "百",
+    "hex": "767E",
+    "level": 1,
+    "pinyin": "bǎi",
+    "fr": "cent, nombreux",
+    "audio": "audio/words/w_6.mp3",
+    "wordIds": [
+      6
+    ]
+  },
+  {
+    "char": "的",
+    "hex": "7684",
+    "level": 1,
+    "pinyin": "de",
+    "fr": "de (possession)",
+    "audio": "audio/words/w_30.mp3",
+    "wordIds": [
+      30,
+      264,
+      531,
+      586
+    ]
+  },
+  {
+    "char": "看",
+    "hex": "770B",
+    "level": 1,
+    "pinyin": "kàn",
+    "fr": "regarder, voir, lire",
+    "audio": "audio/words/w_99.mp3",
+    "wordIds": [
+      73,
+      99,
+      100,
+      101,
+      730,
+      778
+    ]
+  },
+  {
+    "char": "真",
+    "hex": "771F",
+    "level": 1,
+    "pinyin": "zhēn",
+    "fr": "vraiment, réellement",
+    "audio": "audio/words/w_285.mp3",
+    "wordIds": [
+      285,
+      817
+    ]
+  },
+  {
+    "char": "睡",
+    "hex": "7761",
+    "level": 1,
+    "pinyin": "shuì",
+    "fr": "dormir, se coucher",
+    "audio": "audio/words/w_194.mp3",
+    "wordIds": [
+      194,
+      195
+    ]
+  },
+  {
+    "char": "知",
+    "hex": "77E5",
+    "level": 1,
+    "pinyin": "zhi1",
+    "fr": "savoir, connaitre",
+    "audio": "audio/chars/c_77E5.mp3",
+    "wordIds": [
+      288
+    ]
+  },
+  {
+    "char": "租",
+    "hex": "79DF",
+    "level": 1,
+    "pinyin": "zu1",
+    "fr": "louer (qch), loyer",
+    "audio": "audio/chars/c_79DF.mp3",
+    "wordIds": [
+      22
+    ]
+  },
+  {
+    "char": "穿",
+    "hex": "7A7F",
+    "level": 1,
+    "pinyin": "chuān",
+    "fr": "porter, mettre (un vêtement)",
+    "audio": "audio/words/w_23.mp3",
+    "wordIds": [
+      23
+    ]
+  },
+  {
+    "char": "第",
+    "hex": "7B2C",
+    "level": 1,
+    "pinyin": "dì",
+    "fr": "(préfixe formant les nombres ordinaux), numéro...",
+    "audio": "audio/words/w_31.mp3",
+    "wordIds": [
+      31
+    ]
+  },
+  {
+    "char": "米",
+    "hex": "7C73",
+    "level": 1,
+    "pinyin": "mǐ",
+    "fr": "riz, grain",
+    "audio": "audio/words/w_769.mp3",
+    "wordIds": [
+      125,
+      769
+    ]
+  },
+  {
+    "char": "系",
+    "hex": "7CFB",
+    "level": 1,
+    "pinyin": "xi4",
+    "fr": "relation, relier",
+    "audio": "audio/chars/c_7CFB.mp3",
+    "wordIds": [
+      120,
+      654
+    ]
+  },
+  {
+    "char": "给",
+    "hex": "7ED9",
+    "level": 1,
+    "pinyin": "gěi",
+    "fr": "donner, pour, à",
+    "audio": "audio/words/w_61.mp3",
+    "wordIds": [
+      61
+    ]
+  },
+  {
+    "char": "老",
+    "hex": "8001",
+    "level": 1,
+    "pinyin": "lǎo",
+    "fr": "(préfixe utilisé devant le nom d'une personne indiquant l'ordre de naissanc...",
+    "audio": "audio/words/w_745.mp3",
+    "wordIds": [
+      107,
+      745,
+      746
+    ]
+  },
+  {
+    "char": "能",
+    "hex": "80FD",
+    "level": 1,
+    "pinyin": "néng",
+    "fr": "capacité, énergie",
+    "audio": "audio/words/w_145.mp3",
+    "wordIds": [
+      145,
+      382,
+      977
+    ]
+  },
+  {
+    "char": "脑",
+    "hex": "8111",
+    "level": 1,
+    "pinyin": "nao3",
+    "fr": "cerveau, cervelle",
+    "audio": "audio/chars/c_8111.mp3",
+    "wordIds": [
+      36
+    ]
+  },
+  {
+    "char": "苹",
+    "hex": "82F9",
+    "level": 1,
+    "pinyin": "ping2",
+    "fr": "pomme (dans 苹果)",
+    "audio": "audio/chars/c_82F9.mp3",
+    "wordIds": [
+      159
+    ]
+  },
+  {
+    "char": "茶",
+    "hex": "8336",
+    "level": 1,
+    "pinyin": "chá",
+    "fr": "thé, infusion de thé ou d'autre chose",
+    "audio": "audio/words/w_17.mp3",
+    "wordIds": [
+      17,
+      354,
+      395,
+      408
+    ]
+  },
+  {
+    "char": "菜",
+    "hex": "83DC",
+    "level": 1,
+    "pinyin": "cài",
+    "fr": "légume, plat (cuisiné)",
+    "audio": "audio/words/w_16.mp3",
+    "wordIds": [
+      16,
+      545
+    ]
+  },
+  {
+    "char": "蛋",
+    "hex": "86CB",
+    "level": 1,
+    "pinyin": "dan4",
+    "fr": "oeuf, coco",
+    "audio": "audio/chars/c_86CB.mp3",
+    "wordIds": [
+      84,
+      580
+    ]
+  },
+  {
+    "char": "衣",
+    "hex": "8863",
+    "level": 1,
+    "pinyin": "yi1",
+    "fr": "vêtements, peau",
+    "audio": "audio/chars/c_8863.mp3",
+    "wordIds": [
+      255,
+      577,
+      824,
+      887,
+      952
+    ]
+  },
+  {
+    "char": "西",
+    "hex": "897F",
+    "level": 1,
+    "pinyin": "xī",
+    "fr": "ouest, occidental",
+    "audio": "audio/words/w_880.mp3",
+    "wordIds": [
+      40,
+      880,
+      881,
+      882,
+      883,
+      884
+    ]
+  },
+  {
+    "char": "要",
+    "hex": "8981",
+    "level": 1,
+    "pinyin": "yào",
+    "fr": "demander, exiger",
+    "audio": "audio/words/w_252.mp3",
+    "wordIds": [
+      15,
+      252,
+      386,
+      912,
+      920,
+      979,
+      985,
+      987
+    ]
+  },
+  {
+    "char": "见",
+    "hex": "89C1",
+    "level": 1,
+    "pinyin": "jiàn",
+    "fr": "(se) voir, apercevoir",
+    "audio": "audio/words/w_88.mp3",
+    "wordIds": [
+      88,
+      101,
+      210,
+      272,
+      539,
+      555,
+      702,
+      954
+    ]
+  },
+  {
+    "char": "视",
+    "hex": "89C6",
+    "level": 1,
+    "pinyin": "shi4",
+    "fr": "vue, vision",
+    "audio": "audio/chars/c_89C6.mp3",
+    "wordIds": [
+      37
+    ]
+  },
+  {
+    "char": "觉",
+    "hex": "89C9",
+    "level": 1,
+    "pinyin": "jue2",
+    "fr": "éprouver, sentir",
+    "audio": "audio/chars/c_89C9.mp3",
+    "wordIds": [
+      96,
+      195
+    ]
+  },
+  {
+    "char": "认",
+    "hex": "8BA4",
+    "level": 1,
+    "pinyin": "ren4",
+    "fr": "reconnaitre, distinguer",
+    "audio": "audio/chars/c_8BA4.mp3",
+    "wordIds": [
+      171,
+      815,
+      816,
+      817
+    ]
+  },
+  {
+    "char": "识",
+    "hex": "8BC6",
+    "level": 1,
+    "pinyin": "shi2",
+    "fr": "connaitre, clairvoyance",
+    "audio": "audio/chars/c_8BC6.mp3",
+    "wordIds": [
+      171
+    ]
+  },
+  {
+    "char": "话",
+    "hex": "8BDD",
+    "level": 1,
+    "pinyin": "hua4",
+    "fr": "parole, parler",
+    "audio": "audio/chars/c_8BDD.mp3",
+    "wordIds": [
+      24,
+      35,
+      197,
+      586,
+      609
+    ]
+  },
+  {
+    "char": "语",
+    "hex": "8BED",
+    "level": 1,
+    "pinyin": "yu4",
+    "fr": "dire à",
+    "audio": "audio/chars/c_8BED.mp3",
+    "wordIds": [
+      69,
+      867,
+      951
+    ]
+  },
+  {
+    "char": "说",
+    "hex": "8BF4",
+    "level": 1,
+    "pinyin": "shuō",
+    "fr": "persuader",
+    "audio": "audio/words/w_196.mp3",
+    "wordIds": [
+      196,
+      197,
+      857
+    ]
+  },
+  {
+    "char": "请",
+    "hex": "8BF7",
+    "level": 1,
+    "pinyin": "qǐng",
+    "fr": "solliciter, inviter",
+    "audio": "audio/words/w_165.mp3",
+    "wordIds": [
+      165,
+      166,
+      808,
+      809
+    ]
+  },
+  {
+    "char": "读",
+    "hex": "8BFB",
+    "level": 1,
+    "pinyin": "dú",
+    "fr": "pause dans la lecture, virgule",
+    "audio": "audio/words/w_42.mp3",
+    "wordIds": [
+      42,
+      43
+    ]
+  },
+  {
+    "char": "课",
+    "hex": "8BFE",
+    "level": 1,
+    "pinyin": "kè",
+    "fr": "leçon, cours",
+    "audio": "audio/words/w_103.mp3",
+    "wordIds": [
+      103,
+      177,
+      229,
+      736,
+      738
+    ]
+  },
+  {
+    "char": "谁",
+    "hex": "8C01",
+    "level": 1,
+    "pinyin": "shéi/shuí",
+    "fr": "qui",
+    "audio": "audio/words/w_181.mp3",
+    "wordIds": [
+      181
+    ]
+  },
+  {
+    "char": "谢",
+    "hex": "8C22",
+    "level": 1,
+    "pinyin": "xie4",
+    "fr": "remercier, s'excuser",
+    "audio": "audio/chars/c_8C22.mp3",
+    "wordIds": [
+      241,
+      241
+    ]
+  },
+  {
+    "char": "贵",
+    "hex": "8D35",
+    "level": 1,
+    "pinyin": "guì",
+    "fr": "cher, couteux",
+    "audio": "audio/words/w_65.mp3",
+    "wordIds": [
+      65
+    ]
+  },
+  {
+    "char": "起",
+    "hex": "8D77",
+    "level": 1,
+    "pinyin": "qǐ",
+    "fr": "augmenter, soulever",
+    "audio": "audio/words/w_801.mp3",
+    "wordIds": [
+      45,
+      161,
+      418,
+      473,
+      801,
+      802
+    ]
+  },
+  {
+    "char": "超",
+    "hex": "8D85",
+    "level": 1,
+    "pinyin": "chao1",
+    "fr": "dépasser, devancer (préfixe) sur-",
+    "audio": "audio/chars/c_8D85.mp3",
+    "wordIds": [
+      19
+    ]
+  },
+  {
+    "char": "车",
+    "hex": "8F66",
+    "level": 1,
+    "pinyin": "chē",
+    "fr": "véhicule, voiture",
+    "audio": "audio/words/w_20.mp3",
+    "wordIds": [
+      20,
+      22,
+      83,
+      98,
+      315,
+      328,
+      346,
+      803,
+      991
+    ]
+  },
+  {
+    "char": "边",
+    "hex": "8FB9",
+    "level": 1,
+    "pinyin": "biān",
+    "fr": "côté, bord",
+    "audio": "audio/words/w_11.mp3",
+    "wordIds": [
+      11,
+      137,
+      213,
+      280,
+      413,
+      482,
+      500,
+      762,
+      826,
+      933
+    ]
+  },
+  {
+    "char": "还",
+    "hex": "8FD8",
+    "level": 1,
+    "pinyin": "hái",
+    "fr": "encore, aussi, en plus",
+    "audio": "audio/words/w_67.mp3",
+    "wordIds": [
+      67,
+      352,
+      678
+    ]
+  },
+  {
+    "char": "这",
+    "hex": "8FD9",
+    "level": 1,
+    "pinyin": "zhè",
+    "fr": "ce, ceci",
+    "audio": "audio/words/w_279.mp3",
+    "wordIds": [
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      488,
+      489
+    ]
+  },
+  {
+    "char": "道",
+    "hex": "9053",
+    "level": 1,
+    "pinyin": "dao4",
+    "fr": "doctrine, raison",
+    "audio": "audio/chars/c_9053.mp3",
+    "wordIds": [
+      288
+    ]
+  },
+  {
+    "char": "那",
+    "hex": "90A3",
+    "level": 1,
+    "pinyin": "nà",
+    "fr": "ce... là, cela",
+    "audio": "audio/words/w_136.mp3",
+    "wordIds": [
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      406,
+      407
+    ]
+  },
+  {
+    "char": "都",
+    "hex": "90FD",
+    "level": 1,
+    "pinyin": "dōu",
+    "fr": "tous, tout",
+    "audio": "audio/words/w_41.mp3",
+    "wordIds": [
+      41
+    ]
+  },
+  {
+    "char": "里",
+    "hex": "91CC",
+    "level": 1,
+    "pinyin": "lǐ",
+    "fr": "dans, intérieur",
+    "audio": "audio/words/w_110.mp3",
+    "wordIds": [
+      110,
+      133,
+      139,
+      282,
+      390,
+      902
+    ]
+  },
+  {
+    "char": "钟",
+    "hex": "949F",
+    "level": 1,
+    "pinyin": "zhong1",
+    "fr": "cloche, horloge",
+    "audio": "audio/chars/c_949F.mp3",
+    "wordIds": [
+      56
+    ]
+  },
+  {
+    "char": "钱",
+    "hex": "94B1",
+    "level": 1,
+    "pinyin": "qián",
+    "fr": "argent, monnaie",
+    "audio": "audio/words/w_164.mp3",
+    "wordIds": [
+      164
+    ]
+  },
+  {
+    "char": "问",
+    "hex": "95EE",
+    "level": 1,
+    "pinyin": "wèn",
+    "fr": "demander, se renseigner",
+    "audio": "audio/words/w_219.mp3",
+    "wordIds": [
+      166,
+      219,
+      220
+    ]
+  },
+  {
+    "char": "间",
+    "hex": "95F4",
+    "level": 1,
+    "pinyin": "jiān",
+    "fr": "intervalle, travée",
+    "audio": "audio/words/w_366.mp3",
+    "wordIds": [
+      52,
+      186,
+      366,
+      457,
+      877,
+      982
+    ]
+  },
+  {
+    "char": "院",
+    "hex": "9662",
+    "level": 1,
+    "pinyin": "yuan4",
+    "fr": "cour, institut",
+    "audio": "audio/chars/c_9662.mp3",
+    "wordIds": [
+      39,
+      257,
+      564,
+      989
+    ]
+  },
+  {
+    "char": "雨",
+    "hex": "96E8",
+    "level": 1,
+    "pinyin": "yǔ",
+    "fr": "pluie, (173e radical)",
+    "audio": "audio/words/w_267.mp3",
+    "wordIds": [
+      227,
+      267,
+      952
+    ]
+  },
+  {
+    "char": "雪",
+    "hex": "96EA",
+    "level": 1,
+    "pinyin": "xuě",
+    "fr": "neige, qui a l'apparence de la neige",
+    "audio": "audio/words/w_251.mp3",
+    "wordIds": [
+      251
+    ]
+  },
+  {
+    "char": "零",
+    "hex": "96F6",
+    "level": 1,
+    "pinyin": "líng",
+    "fr": "zéro, 0",
+    "audio": "audio/words/w_112.mp3",
+    "wordIds": [
+      112
+    ]
+  },
+  {
+    "char": "非",
+    "hex": "975E",
+    "level": 1,
+    "pinyin": "fei1",
+    "fr": "ne pas, faux",
+    "audio": "audio/chars/c_975E.mp3",
+    "wordIds": [
+      53
+    ]
+  },
+  {
+    "char": "面",
+    "hex": "9762",
+    "level": 1,
+    "pinyin": "miàn",
+    "fr": "face, surface",
+    "audio": "audio/words/w_403.mp3",
+    "wordIds": [
+      126,
+      127,
+      356,
+      390,
+      403,
+      419,
+      426,
+      447,
+      459,
+      620,
+      702,
+      770
+    ]
+  },
+  {
+    "char": "题",
+    "hex": "9898",
+    "level": 1,
+    "pinyin": "tí",
+    "fr": "sujet, titre",
+    "audio": "audio/words/w_442.mp3",
+    "wordIds": [
+      220,
+      442,
+      781
+    ]
+  },
+  {
+    "char": "飞",
+    "hex": "98DE",
+    "level": 1,
+    "pinyin": "fēi",
+    "fr": "voler (avec des ailes)",
+    "audio": "audio/words/w_340.mp3",
+    "wordIds": [
+      54,
+      340,
+      802
+    ]
+  },
+  {
+    "char": "饭",
+    "hex": "996D",
+    "level": 1,
+    "pinyin": "fàn",
+    "fr": "riz cuit, repas",
+    "audio": "audio/words/w_50.mp3",
+    "wordIds": [
+      50,
+      51,
+      125,
+      216,
+      224,
+      274,
+      300,
+      339
+    ]
+  },
+  {
+    "char": "饺",
+    "hex": "997A",
+    "level": 1,
+    "pinyin": "jiao3",
+    "fr": "ravioli",
+    "audio": "audio/chars/c_997A.mp3",
+    "wordIds": [
+      90
+    ]
+  },
+  {
+    "char": "高",
+    "hex": "9AD8",
+    "level": 1,
+    "pinyin": "gāo",
+    "fr": "haut, élevé",
+    "audio": "audio/words/w_341.mp3",
+    "wordIds": [
+      57,
+      341,
+      342,
+      644,
+      827,
+      852
+    ]
+  },
+  {
+    "char": "鸡",
+    "hex": "9E21",
+    "level": 1,
+    "pinyin": "jī",
+    "fr": "poule, coq",
+    "audio": "audio/words/w_687.mp3",
+    "wordIds": [
+      84,
+      687
+    ]
+  },
+  {
+    "char": "万",
+    "hex": "4E07",
+    "level": 2,
+    "pinyin": "wàn",
+    "fr": "dix mille, absolument",
+    "audio": "audio/words/w_449.mp3",
+    "wordIds": [
+      449
+    ]
+  },
+  {
+    "char": "丈",
+    "hex": "4E08",
+    "level": 2,
+    "pinyin": "zhang4",
+    "fr": "(unité de longueur ~3m), mesurer",
+    "audio": "audio/chars/c_4E08.mp3",
+    "wordIds": [
+      487
+    ]
+  },
+  {
+    "char": "为",
+    "hex": "4E3A",
+    "level": 2,
+    "pinyin": "wèi",
+    "fr": "faire, agir",
+    "audio": "audio/words/w_875.mp3",
+    "wordIds": [
+      454,
+      476,
+      816,
+      875,
+      876,
+      930
+    ]
+  },
+  {
+    "char": "乐",
+    "hex": "4E50",
+    "level": 2,
+    "pinyin": "le4",
+    "fr": "joyeux, gai",
+    "audio": "audio/chars/c_4E50.mp3",
+    "wordIds": [
+      385,
+      935
+    ]
+  },
+  {
+    "char": "交",
+    "hex": "4EA4",
+    "level": 2,
+    "pinyin": "jiao1",
+    "fr": "jonction, rencontre",
+    "audio": "audio/chars/c_4EA4.mp3",
+    "wordIds": [
+      346
+    ]
+  },
+  {
+    "char": "介",
+    "hex": "4ECB",
+    "level": 2,
+    "pinyin": "jie4",
+    "fr": "entre, introduire",
+    "audio": "audio/chars/c_4ECB.mp3",
+    "wordIds": [
+      369
+    ]
+  },
+  {
+    "char": "从",
+    "hex": "4ECE",
+    "level": 2,
+    "pinyin": "cóng",
+    "fr": "depuis, à partir de",
+    "audio": "audio/words/w_324.mp3",
+    "wordIds": [
+      324,
+      325
+    ]
+  },
+  {
+    "char": "但",
+    "hex": "4F46",
+    "level": 2,
+    "pinyin": "dàn",
+    "fr": "mais, cependant",
+    "audio": "audio/words/w_330.mp3",
+    "wordIds": [
+      330,
+      331,
+      538
+    ]
+  },
+  {
+    "char": "位",
+    "hex": "4F4D",
+    "level": 2,
+    "pinyin": "wèi",
+    "fr": "classificateur poli (personnes)",
+    "audio": "audio/words/w_453.mp3",
+    "wordIds": [
+      453
+    ]
+  },
+  {
+    "char": "体",
+    "hex": "4F53",
+    "level": 2,
+    "pinyin": "ti3",
+    "fr": "corps, forme",
+    "audio": "audio/chars/c_4F53.mp3",
+    "wordIds": [
+      429,
+      853,
+      854
+    ]
+  },
+  {
+    "char": "准",
+    "hex": "51C6",
+    "level": 2,
+    "pinyin": "zhun3",
+    "fr": "exact, précis",
+    "audio": "audio/chars/c_51C6.mp3",
+    "wordIds": [
+      493
+    ]
+  },
+  {
+    "char": "别",
+    "hex": "522B",
+    "level": 2,
+    "pinyin": "bié",
+    "fr": "ne pas..., défense de",
+    "audio": "audio/words/w_311.mp3",
+    "wordIds": [
+      311,
+      531,
+      532,
+      851
+    ]
+  },
+  {
+    "char": "动",
+    "hex": "52A8",
+    "level": 2,
+    "pinyin": "dòng",
+    "fr": "bouger, se mouvoir",
+    "audio": "audio/words/w_338.mp3",
+    "wordIds": [
+      338,
+      485,
+      603,
+      604,
+      960,
+      961
+    ]
+  },
+  {
+    "char": "右",
+    "hex": "53F3",
+    "level": 2,
+    "pinyin": "yòu",
+    "fr": "droite, côté droit",
+    "audio": "audio/words/w_481.mp3",
+    "wordIds": [
+      481,
+      482
+    ]
+  },
+  {
+    "char": "告",
+    "hex": "544A",
+    "level": 2,
+    "pinyin": "gao4",
+    "fr": "avertir, informer",
+    "audio": "audio/chars/c_544A.mp3",
+    "wordIds": [
+      343
+    ]
+  },
+  {
+    "char": "周",
+    "hex": "5468",
+    "level": 2,
+    "pinyin": "zhōu",
+    "fr": "semaine, cercle",
+    "audio": "audio/words/w_492.mp3",
+    "wordIds": [
+      492,
+      986
+    ]
+  },
+  {
+    "char": "咖",
+    "hex": "5496",
+    "level": 2,
+    "pinyin": "ka1",
+    "fr": "café (dans 咖啡)",
+    "audio": "audio/chars/c_5496.mp3",
+    "wordIds": [
+      377
+    ]
+  },
+  {
+    "char": "啊",
+    "hex": "554A",
+    "level": 2,
+    "pinyin": "a",
+    "fr": "ah ! / particule d'exclamation ou d'adoucissement",
+    "audio": "audio/words/w_301.mp3",
+    "wordIds": [
+      301
+    ]
+  },
+  {
+    "char": "啡",
+    "hex": "5561",
+    "level": 2,
+    "pinyin": "fei1",
+    "fr": "café (dans 咖啡)",
+    "audio": "audio/chars/c_5561.mp3",
+    "wordIds": [
+      377
+    ]
+  },
+  {
+    "char": "因",
+    "hex": "56E0",
+    "level": 2,
+    "pinyin": "yin1",
+    "fr": "cause, raison",
+    "audio": "audio/chars/c_56E0.mp3",
+    "wordIds": [
+      476
+    ]
+  },
+  {
+    "char": "地",
+    "hex": "5730",
+    "level": 2,
+    "pinyin": "de",
+    "fr": "particule adverbiale (-ment)",
+    "audio": "audio/words/w_333.mp3",
+    "wordIds": [
+      333,
+      335,
+      548,
+      589,
+      590,
+      591,
+      592,
+      865
+    ]
+  },
+  {
+    "char": "场",
+    "hex": "573A",
+    "level": 2,
+    "pinyin": "chang2",
+    "fr": "aire de battage, (classificateur pour des évènements)",
+    "audio": "audio/chars/c_573A.mp3",
+    "wordIds": [
+      363,
+      424,
+      811
+    ]
+  },
+  {
+    "char": "坏",
+    "hex": "574F",
+    "level": 2,
+    "pinyin": "huài",
+    "fr": "mauvais, méchant",
+    "audio": "audio/words/w_360.mp3",
+    "wordIds": [
+      360
+    ]
+  },
+  {
+    "char": "备",
+    "hex": "5907",
+    "level": 2,
+    "pinyin": "bei4",
+    "fr": "disposer de, se préparer",
+    "audio": "audio/chars/c_5907.mp3",
+    "wordIds": [
+      493
+    ]
+  },
+  {
+    "char": "夫",
+    "hex": "592B",
+    "level": 2,
+    "pinyin": "fu2",
+    "fr": "(classique) Ce, cet, il, elle, ils, elles",
+    "audio": "audio/chars/c_592B.mp3",
+    "wordIds": [
+      487,
+      631
+    ]
+  },
+  {
+    "char": "头",
+    "hex": "5934",
+    "level": 2,
+    "pinyin": "tóu",
+    "fr": "tête, caboche",
+    "audio": "audio/words/w_445.mp3",
+    "wordIds": [
+      445,
+      861
+    ]
+  },
+  {
+    "char": "妻",
+    "hex": "59BB",
+    "level": 2,
+    "pinyin": "qi4",
+    "fr": "à marier (fille)",
+    "audio": "audio/chars/c_59BB.mp3",
+    "wordIds": [
+      417,
+      631
+    ]
+  },
+  {
+    "char": "始",
+    "hex": "59CB",
+    "level": 2,
+    "pinyin": "shi3",
+    "fr": "début, origine",
+    "audio": "audio/chars/c_59CB.mp3",
+    "wordIds": [
+      378
+    ]
+  },
+  {
+    "char": "姓",
+    "hex": "59D3",
+    "level": 2,
+    "pinyin": "xìng",
+    "fr": "nom de famille",
+    "audio": "audio/words/w_464.mp3",
+    "wordIds": [
+      464,
+      465
+    ]
+  },
+  {
+    "char": "完",
+    "hex": "5B8C",
+    "level": 2,
+    "pinyin": "wán",
+    "fr": "terminer, finir",
+    "audio": "audio/words/w_448.mp3",
+    "wordIds": [
+      448,
+      868
+    ]
+  },
+  {
+    "char": "室",
+    "hex": "5BA4",
+    "level": 2,
+    "pinyin": "shì",
+    "fr": "salle, pièce",
+    "audio": "audio/words/w_834.mp3",
+    "wordIds": [
+      368,
+      512,
+      834
+    ]
+  },
+  {
+    "char": "就",
+    "hex": "5C31",
+    "level": 2,
+    "pinyin": "jiù",
+    "fr": "alors, tout de suite, justement",
+    "audio": "audio/words/w_376.mp3",
+    "wordIds": [
+      376
+    ]
+  },
+  {
+    "char": "左",
+    "hex": "5DE6",
+    "level": 2,
+    "pinyin": "zuǒ",
+    "fr": "gauche, opposé",
+    "audio": "audio/words/w_499.mp3",
+    "wordIds": [
+      499,
+      500
+    ]
+  },
+  {
+    "char": "己",
+    "hex": "5DF1",
+    "level": 2,
+    "pinyin": "ji3",
+    "fr": "soi-même, personnel",
+    "audio": "audio/chars/c_5DF1.mp3",
+    "wordIds": [
+      494
+    ]
+  },
+  {
+    "char": "已",
+    "hex": "5DF2",
+    "level": 2,
+    "pinyin": "yi3",
+    "fr": "cesser, finir",
+    "audio": "audio/chars/c_5DF2.mp3",
+    "wordIds": [
+      472
+    ]
+  },
+  {
+    "char": "希",
+    "hex": "5E0C",
+    "level": 2,
+    "pinyin": "xi1",
+    "fr": "espérer, désirer",
+    "audio": "audio/chars/c_5E0C.mp3",
+    "wordIds": [
+      455
+    ]
+  },
+  {
+    "char": "帮",
+    "hex": "5E2E",
+    "level": 2,
+    "pinyin": "bāng",
+    "fr": "aider, assister",
+    "audio": "audio/words/w_305.mp3",
+    "wordIds": [
+      305,
+      306,
+      514
+    ]
+  },
+  {
+    "char": "往",
+    "hex": "5F80",
+    "level": 2,
+    "pinyin": "wǎng",
+    "fr": "ancien, passé",
+    "audio": "audio/words/w_450.mp3",
+    "wordIds": [
+      450
+    ]
+  },
+  {
+    "char": "忘",
+    "hex": "5FD8",
+    "level": 2,
+    "pinyin": "wàng",
+    "fr": "oublier",
+    "audio": "audio/words/w_452.mp3",
+    "wordIds": [
+      452,
+      874
+    ]
+  },
+  {
+    "char": "快",
+    "hex": "5FEB",
+    "level": 2,
+    "pinyin": "kuài",
+    "fr": "rapide, vite",
+    "audio": "audio/words/w_384.mp3",
+    "wordIds": [
+      384,
+      385,
+      386,
+      753
+    ]
+  },
+  {
+    "char": "思",
+    "hex": "601D",
+    "level": 2,
+    "pinyin": "si1",
+    "fr": "penser, réfléchir",
+    "audio": "audio/chars/c_601D.mp3",
+    "wordIds": [
+      313,
+      398,
+      474,
+      479
+    ]
+  },
+  {
+    "char": "情",
+    "hex": "60C5",
+    "level": 2,
+    "pinyin": "qing2",
+    "fr": "sentiment, émotion",
+    "audio": "audio/chars/c_60C5.mp3",
+    "wordIds": [
+      432,
+      814
+    ]
+  },
+  {
+    "char": "意",
+    "hex": "610F",
+    "level": 2,
+    "pinyin": "yi4",
+    "fr": "sens, intention",
+    "audio": "audio/chars/c_610F.mp3",
+    "wordIds": [
+      313,
+      398,
+      474,
+      479,
+      767,
+      860,
+      957,
+      988
+    ]
+  },
+  {
+    "char": "慢",
+    "hex": "6162",
+    "level": 2,
+    "pinyin": "màn",
+    "fr": "lent, lentement",
+    "audio": "audio/words/w_397.mp3",
+    "wordIds": [
+      397
+    ]
+  },
+  {
+    "char": "懂",
+    "hex": "61C2",
+    "level": 2,
+    "pinyin": "dǒng",
+    "fr": "comprendre, savoir",
+    "audio": "audio/words/w_337.mp3",
+    "wordIds": [
+      337,
+      602
+    ]
+  },
+  {
+    "char": "所",
+    "hex": "6240",
+    "level": 2,
+    "pinyin": "suo3",
+    "fr": "place, endroit",
+    "audio": "audio/chars/c_6240.mp3",
+    "wordIds": [
+      439
+    ]
+  },
+  {
+    "char": "拿",
+    "hex": "62FF",
+    "level": 2,
+    "pinyin": "ná",
+    "fr": "prendre, tenir",
+    "audio": "audio/words/w_405.mp3",
+    "wordIds": [
+      405
+    ]
+  },
+  {
+    "char": "教",
+    "hex": "6559",
+    "level": 2,
+    "pinyin": "jiāo",
+    "fr": "religion, enseignement",
+    "audio": "audio/words/w_367.mp3",
+    "wordIds": [
+      367,
+      368
+    ]
+  },
+  {
+    "char": "旁",
+    "hex": "65C1",
+    "level": 2,
+    "pinyin": "pang2",
+    "fr": "côté, bord",
+    "audio": "audio/chars/c_65C1.mp3",
+    "wordIds": [
+      413
+    ]
+  },
+  {
+    "char": "旅",
+    "hex": "65C5",
+    "level": 2,
+    "pinyin": "lu:3",
+    "fr": "voyager, voyage",
+    "audio": "audio/chars/c_65C5.mp3",
+    "wordIds": [
+      394
+    ]
+  },
+  {
+    "char": "晴",
+    "hex": "6674",
+    "level": 2,
+    "pinyin": "qíng",
+    "fr": "clair, beau temps",
+    "audio": "audio/words/w_420.mp3",
+    "wordIds": [
+      420
+    ]
+  },
+  {
+    "char": "最",
+    "hex": "6700",
+    "level": 2,
+    "pinyin": "zuì",
+    "fr": "le plus",
+    "audio": "audio/words/w_498.mp3",
+    "wordIds": [
+      498,
+      996,
+      997,
+      998
+    ]
+  },
+  {
+    "char": "望",
+    "hex": "671B",
+    "level": 2,
+    "pinyin": "wang4",
+    "fr": "espérer, souhaiter",
+    "audio": "audio/chars/c_671B.mp3",
+    "wordIds": [
+      455
+    ]
+  },
+  {
+    "char": "楼",
+    "hex": "697C",
+    "level": 2,
+    "pinyin": "lóu",
+    "fr": "bâtiment, étage",
+    "audio": "audio/words/w_391.mp3",
+    "wordIds": [
+      391,
+      761
+    ]
+  },
+  {
+    "char": "次",
+    "hex": "6B21",
+    "level": 2,
+    "pinyin": "cì",
+    "fr": "fois, (classificateur pour les événements)",
+    "audio": "audio/words/w_323.mp3",
+    "wordIds": [
+      323
+    ]
+  },
+  {
+    "char": "步",
+    "hex": "6B65",
+    "level": 2,
+    "pinyin": "bu4",
+    "fr": "pas (n.), étape",
+    "audio": "audio/chars/c_6B65.mp3",
+    "wordIds": [
+      415
+    ]
+  },
+  {
+    "char": "每",
+    "hex": "6BCF",
+    "level": 2,
+    "pinyin": "měi",
+    "fr": "chaque, chacun",
+    "audio": "audio/words/w_399.mp3",
+    "wordIds": [
+      399
+    ]
+  },
+  {
+    "char": "比",
+    "hex": "6BD4",
+    "level": 2,
+    "pinyin": "bǐ",
+    "fr": "comparé à, plus... que",
+    "audio": "audio/words/w_309.mp3",
+    "wordIds": [
+      309,
+      521,
+      523,
+      524
+    ]
+  },
+  {
+    "char": "泳",
+    "hex": "6CF3",
+    "level": 2,
+    "pinyin": "yong3",
+    "fr": "nager",
+    "audio": "audio/chars/c_6CF3.mp3",
+    "wordIds": [
+      478
+    ]
+  },
+  {
+    "char": "洗",
+    "hex": "6D17",
+    "level": 2,
+    "pinyin": "xǐ",
+    "fr": "laver, nettoyer",
+    "audio": "audio/words/w_456.mp3",
+    "wordIds": [
+      456,
+      457,
+      887,
+      888
+    ]
+  },
+  {
+    "char": "游",
+    "hex": "6E38",
+    "level": 2,
+    "pinyin": "yóu",
+    "fr": "nager, visiter",
+    "audio": "audio/words/w_477.mp3",
+    "wordIds": [
+      394,
+      477,
+      478,
+      943,
+      944
+    ]
+  },
+  {
+    "char": "然",
+    "hex": "7136",
+    "level": 2,
+    "pinyin": "ran2",
+    "fr": "mais, cependant",
+    "audio": "audio/chars/c_7136.mp3",
+    "wordIds": [
+      438,
+      581,
+      813,
+      862
+    ]
+  },
+  {
+    "char": "爷",
+    "hex": "7237",
+    "level": 2,
+    "pinyin": "ye2",
+    "fr": "grand-père",
+    "audio": "audio/chars/c_7237.mp3",
+    "wordIds": [
+      470,
+      470
+    ]
+  },
+  {
+    "char": "球",
+    "hex": "7403",
+    "level": 2,
+    "pinyin": "qiú",
+    "fr": "globe, balle",
+    "audio": "audio/words/w_421.mp3",
+    "wordIds": [
+      387,
+      421,
+      497,
+      811,
+      872,
+      950
+    ]
+  },
+  {
+    "char": "画",
+    "hex": "753B",
+    "level": 2,
+    "pinyin": "huà",
+    "fr": "dessin, peinture",
+    "audio": "audio/words/w_359.mp3",
+    "wordIds": [
+      359,
+      676
+    ]
+  },
+  {
+    "char": "疼",
+    "hex": "75BC",
+    "level": 2,
+    "pinyin": "téng",
+    "fr": "avoir mal, (qch) faire mal",
+    "audio": "audio/words/w_440.mp3",
+    "wordIds": [
+      440
+    ]
+  },
+  {
+    "char": "眼",
+    "hex": "773C",
+    "level": 2,
+    "pinyin": "yan3",
+    "fr": "oeil, regard",
+    "audio": "audio/chars/c_773C.mp3",
+    "wordIds": [
+      467
+    ]
+  },
+  {
+    "char": "着",
+    "hex": "7740",
+    "level": 2,
+    "pinyin": "zhe",
+    "fr": "en cours (particule)",
+    "audio": "audio/words/w_490.mp3",
+    "wordIds": [
+      490,
+      969
+    ]
+  },
+  {
+    "char": "睛",
+    "hex": "775B",
+    "level": 2,
+    "pinyin": "jing1",
+    "fr": "oeil, globe oculaire",
+    "audio": "audio/chars/c_775B.mp3",
+    "wordIds": [
+      467
+    ]
+  },
+  {
+    "char": "票",
+    "hex": "7968",
+    "level": 2,
+    "pinyin": "piào",
+    "fr": "ticket, billet",
+    "audio": "audio/words/w_416.mp3",
+    "wordIds": [
+      364,
+      402,
+      416,
+      700
+    ]
+  },
+  {
+    "char": "离",
+    "hex": "79BB",
+    "level": 2,
+    "pinyin": "lí",
+    "fr": "(bête mythique)",
+    "audio": "audio/words/w_389.mp3",
+    "wordIds": [
+      389,
+      747
+    ]
+  },
+  {
+    "char": "站",
+    "hex": "7AD9",
+    "level": 2,
+    "pinyin": "zhàn",
+    "fr": "station, arrêt, gare",
+    "audio": "audio/words/w_486.mp3",
+    "wordIds": [
+      315,
+      486,
+      873,
+      966
+    ]
+  },
+  {
+    "char": "笑",
+    "hex": "7B11",
+    "level": 2,
+    "pinyin": "xiào",
+    "fr": "rire, sourire",
+    "audio": "audio/words/w_463.mp3",
+    "wordIds": [
+      463
+    ]
+  },
+  {
+    "char": "笔",
+    "hex": "7B14",
+    "level": 2,
+    "pinyin": "bǐ",
+    "fr": "stylo, crayon",
+    "audio": "audio/words/w_310.mp3",
+    "wordIds": [
+      310,
+      520,
+      522,
+      804
+    ]
+  },
+  {
+    "char": "等",
+    "hex": "7B49",
+    "level": 2,
+    "pinyin": "děng",
+    "fr": "classe, échelon",
+    "audio": "audio/words/w_334.mp3",
+    "wordIds": [
+      334
+    ]
+  },
+  {
+    "char": "篮",
+    "hex": "7BEE",
+    "level": 2,
+    "pinyin": "lan2",
+    "fr": "panier, corbeille",
+    "audio": "audio/chars/c_7BEE.mp3",
+    "wordIds": [
+      387
+    ]
+  },
+  {
+    "char": "累",
+    "hex": "7D2F",
+    "level": 2,
+    "pinyin": "lèi",
+    "fr": "lier, grimper",
+    "audio": "audio/words/w_388.mp3",
+    "wordIds": [
+      388
+    ]
+  },
+  {
+    "char": "红",
+    "hex": "7EA2",
+    "level": 2,
+    "pinyin": "hong2",
+    "fr": "rouge, succès",
+    "audio": "audio/chars/c_7EA2.mp3",
+    "wordIds": [
+      354,
+      355,
+      670
+    ]
+  },
+  {
+    "char": "绍",
+    "hex": "7ECD",
+    "level": 2,
+    "pinyin": "shao4",
+    "fr": "continuer, (abr.) Shaoxing",
+    "audio": "audio/chars/c_7ECD.mp3",
+    "wordIds": [
+      369
+    ]
+  },
+  {
+    "char": "经",
+    "hex": "7ECF",
+    "level": 2,
+    "pinyin": "jing1",
+    "fr": "livre canonique, classique (livre)",
+    "audio": "audio/chars/c_7ECF.mp3",
+    "wordIds": [
+      374,
+      472,
+      717,
+      718
+    ]
+  },
+  {
+    "char": "绿",
+    "hex": "7EFF",
+    "level": 2,
+    "pinyin": "lu:4",
+    "fr": "vert",
+    "audio": "audio/chars/c_7EFF.mp3",
+    "wordIds": [
+      395,
+      396,
+      670
+    ]
+  },
+  {
+    "char": "网",
+    "hex": "7F51",
+    "level": 2,
+    "pinyin": "wang3",
+    "fr": "filet, réseau",
+    "audio": "audio/chars/c_7F51.mp3",
+    "wordIds": [
+      428,
+      451,
+      872,
+      873
+    ]
+  },
+  {
+    "char": "考",
+    "hex": "8003",
+    "level": 2,
+    "pinyin": "kǎo",
+    "fr": "examiner, interroger",
+    "audio": "audio/words/w_380.mp3",
+    "wordIds": [
+      380,
+      381
+    ]
+  },
+  {
+    "char": "肉",
+    "hex": "8089",
+    "level": 2,
+    "pinyin": "ròu",
+    "fr": "viande, chair",
+    "audio": "audio/words/w_423.mp3",
+    "wordIds": [
+      423
+    ]
+  },
+  {
+    "char": "自",
+    "hex": "81EA",
+    "level": 2,
+    "pinyin": "zi4",
+    "fr": "depuis, à partir de",
+    "audio": "audio/chars/c_81EA.mp3",
+    "wordIds": [
+      494,
+      743,
+      991
+    ]
+  },
+  {
+    "char": "舒",
+    "hex": "8212",
+    "level": 2,
+    "pinyin": "shu1",
+    "fr": "confortable, détendu",
+    "audio": "audio/chars/c_8212.mp3",
+    "wordIds": [
+      436
+    ]
+  },
+  {
+    "char": "舞",
+    "hex": "821E",
+    "level": 2,
+    "pinyin": "wu3",
+    "fr": "danser, brandir",
+    "audio": "audio/chars/c_821E.mp3",
+    "wordIds": [
+      444
+    ]
+  },
+  {
+    "char": "色",
+    "hex": "8272",
+    "level": 2,
+    "pinyin": "se4",
+    "fr": "couleur, expression du visage",
+    "audio": "audio/chars/c_8272.mp3",
+    "wordIds": [
+      303,
+      353,
+      355,
+      396,
+      466,
+      681
+    ]
+  },
+  {
+    "char": "花",
+    "hex": "82B1",
+    "level": 2,
+    "pinyin": "huā",
+    "fr": "dépenser (argent, temps)",
+    "audio": "audio/words/w_357.mp3",
+    "wordIds": [
+      357,
+      358,
+      675,
+      726
+    ]
+  },
+  {
+    "char": "药",
+    "hex": "836F",
+    "level": 2,
+    "pinyin": "yào",
+    "fr": "médicament, remède",
+    "audio": "audio/words/w_468.mp3",
+    "wordIds": [
+      468,
+      469
+    ]
+  },
+  {
+    "char": "虽",
+    "hex": "867D",
+    "level": 2,
+    "pinyin": "sui1",
+    "fr": "bien que, malgré que",
+    "audio": "audio/chars/c_867D.mp3",
+    "wordIds": [
+      438
+    ]
+  },
+  {
+    "char": "表",
+    "hex": "8868",
+    "level": 2,
+    "pinyin": "biao3",
+    "fr": "montre-bracelet, montre de poche",
+    "audio": "audio/chars/c_8868.mp3",
+    "wordIds": [
+      434,
+      530
+    ]
+  },
+  {
+    "char": "裤",
+    "hex": "88E4",
+    "level": 2,
+    "pinyin": "ku4",
+    "fr": "culotte, caleçon",
+    "audio": "audio/chars/c_88E4.mp3",
+    "wordIds": [
+      383,
+      606
+    ]
+  },
+  {
+    "char": "让",
+    "hex": "8BA9",
+    "level": 2,
+    "pinyin": "ràng",
+    "fr": "laisser, permettre",
+    "audio": "audio/words/w_422.mp3",
+    "wordIds": [
+      422
+    ]
+  },
+  {
+    "char": "记",
+    "hex": "8BB0",
+    "level": 2,
+    "pinyin": "jì",
+    "fr": "se souvenir de, noter",
+    "audio": "audio/words/w_692.mp3",
+    "wordIds": [
+      365,
+      520,
+      522,
+      692,
+      874
+    ]
+  },
+  {
+    "char": "诉",
+    "hex": "8BC9",
+    "level": 2,
+    "pinyin": "su4",
+    "fr": "raconter, accuser",
+    "audio": "audio/chars/c_8BC9.mp3",
+    "wordIds": [
+      343
+    ]
+  },
+  {
+    "char": "词",
+    "hex": "8BCD",
+    "level": 2,
+    "pinyin": "cí",
+    "fr": "mot, terme",
+    "audio": "audio/words/w_322.mp3",
+    "wordIds": [
+      322,
+      569
+    ]
+  },
+  {
+    "char": "试",
+    "hex": "8BD5",
+    "level": 2,
+    "pinyin": "shì",
+    "fr": "essayer, éprouver",
+    "audio": "audio/words/w_833.mp3",
+    "wordIds": [
+      381,
+      833
+    ]
+  },
+  {
+    "char": "走",
+    "hex": "8D70",
+    "level": 2,
+    "pinyin": "zǒu",
+    "fr": "marcher, partir",
+    "audio": "audio/words/w_495.mp3",
+    "wordIds": [
+      495,
+      496
+    ]
+  },
+  {
+    "char": "足",
+    "hex": "8DB3",
+    "level": 2,
+    "pinyin": "ju4",
+    "fr": "excessif",
+    "audio": "audio/chars/c_8DB3.mp3",
+    "wordIds": [
+      497
+    ]
+  },
+  {
+    "char": "跑",
+    "hex": "8DD1",
+    "level": 2,
+    "pinyin": "pǎo",
+    "fr": "gratter le sol (pour un animal)",
+    "audio": "audio/words/w_414.mp3",
+    "wordIds": [
+      414,
+      415
+    ]
+  },
+  {
+    "char": "跟",
+    "hex": "8DDF",
+    "level": 2,
+    "pinyin": "gēn",
+    "fr": "suivre, talon",
+    "audio": "audio/words/w_345.mp3",
+    "wordIds": [
+      345
+    ]
+  },
+  {
+    "char": "路",
+    "hex": "8DEF",
+    "level": 2,
+    "pinyin": "lù",
+    "fr": "chemin, route",
+    "audio": "audio/words/w_392.mp3",
+    "wordIds": [
+      392,
+      393,
+      496,
+      762,
+      763,
+      765
+    ]
+  },
+  {
+    "char": "跳",
+    "hex": "8DF3",
+    "level": 2,
+    "pinyin": "tiào",
+    "fr": "sauter, bondir",
+    "audio": "audio/words/w_856.mp3",
+    "wordIds": [
+      444,
+      856
+    ]
+  },
+  {
+    "char": "踢",
+    "hex": "8E22",
+    "level": 2,
+    "pinyin": "tī",
+    "fr": "donner un coup de pied, jouer (avec une balle au pied)",
+    "audio": "audio/words/w_441.mp3",
+    "wordIds": [
+      441
+    ]
+  },
+  {
+    "char": "身",
+    "hex": "8EAB",
+    "level": 2,
+    "pinyin": "shen1",
+    "fr": "corps, corporel",
+    "audio": "audio/chars/c_8EAB.mp3",
+    "wordIds": [
+      429,
+      826,
+      827
+    ]
+  },
+  {
+    "char": "过",
+    "hex": "8FC7",
+    "level": 2,
+    "pinyin": "guò",
+    "fr": "passer (du temps), traverser, fêter",
+    "audio": "audio/words/w_347.mp3",
+    "wordIds": [
+      347,
+      348,
+      349,
+      350,
+      351,
+      659,
+      660,
+      717,
+      777
+    ]
+  },
+  {
+    "char": "运",
+    "hex": "8FD0",
+    "level": 2,
+    "pinyin": "yun4",
+    "fr": "transporter, déplacer",
+    "audio": "audio/chars/c_8FD0.mp3",
+    "wordIds": [
+      485,
+      960,
+      961
+    ]
+  },
+  {
+    "char": "近",
+    "hex": "8FD1",
+    "level": 2,
+    "pinyin": "jìn",
+    "fr": "proche, approximativement",
+    "audio": "audio/words/w_371.mp3",
+    "wordIds": [
+      371,
+      633,
+      998
+    ]
+  },
+  {
+    "char": "进",
+    "hex": "8FDB",
+    "level": 2,
+    "pinyin": "jìn",
+    "fr": "entrer, progresser",
+    "audio": "audio/words/w_370.mp3",
+    "wordIds": [
+      370,
+      372,
+      373
+    ]
+  },
+  {
+    "char": "远",
+    "hex": "8FDC",
+    "level": 2,
+    "pinyin": "yuǎn",
+    "fr": "éloigné, loin",
+    "audio": "audio/words/w_484.mp3",
+    "wordIds": [
+      484
+    ]
+  },
+  {
+    "char": "送",
+    "hex": "9001",
+    "level": 2,
+    "pinyin": "sòng",
+    "fr": "envoyer, apporter (à qqn)",
+    "audio": "audio/words/w_437.mp3",
+    "wordIds": [
+      437
+    ]
+  },
+  {
+    "char": "酒",
+    "hex": "9152",
+    "level": 2,
+    "pinyin": "jiǔ",
+    "fr": "vin, toute boisson fermentée",
+    "audio": "audio/words/w_720.mp3",
+    "wordIds": [
+      375,
+      720,
+      794
+    ]
+  },
+  {
+    "char": "铁",
+    "hex": "94C1",
+    "level": 2,
+    "pinyin": "tie3",
+    "fr": "fer, objet en fer",
+    "audio": "audio/chars/c_94C1.mp3",
+    "wordIds": [
+      335,
+      644
+    ]
+  },
+  {
+    "char": "错",
+    "hex": "9519",
+    "level": 2,
+    "pinyin": "cuò",
+    "fr": "erreur, faux",
+    "audio": "audio/words/w_326.mp3",
+    "wordIds": [
+      312,
+      326
+    ]
+  },
+  {
+    "char": "长",
+    "hex": "957F",
+    "level": 2,
+    "pinyin": "cháng",
+    "fr": "long",
+    "audio": "audio/words/w_314.mp3",
+    "wordIds": [
+      314,
+      900,
+      968
+    ]
+  },
+  {
+    "char": "门",
+    "hex": "95E8",
+    "level": 2,
+    "pinyin": "mén",
+    "fr": "porte, entrée",
+    "audio": "audio/words/w_400.mp3",
+    "wordIds": [
+      319,
+      400,
+      401,
+      402
+    ]
+  },
+  {
+    "char": "阴",
+    "hex": "9634",
+    "level": 2,
+    "pinyin": "yīn",
+    "fr": "Yin (principe féminin, opposé du Yang), ombre",
+    "audio": "audio/words/w_475.mp3",
+    "wordIds": [
+      475
+    ]
+  },
+  {
+    "char": "颜",
+    "hex": "989C",
+    "level": 2,
+    "pinyin": "yan2",
+    "fr": "air, mine",
+    "audio": "audio/chars/c_989C.mp3",
+    "wordIds": [
+      466
+    ]
+  },
+  {
+    "char": "馆",
+    "hex": "9986",
+    "level": 2,
+    "pinyin": "guan3",
+    "fr": "hôtel, palais",
+    "audio": "audio/chars/c_9986.mp3",
+    "wordIds": [
+      339,
+      533,
+      854,
+      863
+    ]
+  },
+  {
+    "char": "鱼",
+    "hex": "9C7C",
+    "level": 2,
+    "pinyin": "yú",
+    "fr": "poisson, (195e radical)",
+    "audio": "audio/words/w_483.mp3",
+    "wordIds": [
+      483
+    ]
+  },
+  {
+    "char": "鸟",
+    "hex": "9E1F",
+    "level": 2,
+    "pinyin": "niǎo",
+    "fr": "pénis",
+    "audio": "audio/words/w_411.mp3",
+    "wordIds": [
+      411
+    ]
+  },
+  {
+    "char": "黑",
+    "hex": "9ED1",
+    "level": 2,
+    "pinyin": "hei1",
+    "fr": "noir, sombre",
+    "audio": "audio/chars/c_9ED1.mp3",
+    "wordIds": [
+      353,
+      669
+    ]
+  },
+  {
+    "char": "且",
+    "hex": "4E14",
+    "level": 3,
+    "pinyin": "qie3",
+    "fr": "à la fois, pour le moment",
+    "audio": "audio/chars/c_4E14.mp3",
+    "wordIds": [
+      611
+    ]
+  },
+  {
+    "char": "世",
+    "hex": "4E16",
+    "level": 3,
+    "pinyin": "shi4",
+    "fr": "vie, génération",
+    "audio": "audio/chars/c_4E16.mp3",
+    "wordIds": [
+      835
+    ]
+  },
+  {
+    "char": "业",
+    "hex": "4E1A",
+    "level": 3,
+    "pinyin": "ye4",
+    "fr": "occupation, profession",
+    "audio": "audio/chars/c_4E1A.mp3",
+    "wordIds": [
+      1000
+    ]
+  },
+  {
+    "char": "丢",
+    "hex": "4E22",
+    "level": 3,
+    "pinyin": "diū",
+    "fr": "perdre, lancer",
+    "audio": "audio/words/w_596.mp3",
+    "wordIds": [
+      596
+    ]
+  },
+  {
+    "char": "主",
+    "hex": "4E3B",
+    "level": 3,
+    "pinyin": "zhu3",
+    "fr": "hôte, propriétaire",
+    "audio": "audio/chars/c_4E3B.mp3",
+    "wordIds": [
+      987
+    ]
+  },
+  {
+    "char": "久",
+    "hex": "4E45",
+    "level": 3,
+    "pinyin": "jiǔ",
+    "fr": "longtemps, de longue date",
+    "audio": "audio/words/w_719.mp3",
+    "wordIds": [
+      542,
+      664,
+      719
+    ]
+  },
+  {
+    "char": "乎",
+    "hex": "4E4E",
+    "level": 3,
+    "pinyin": "hu1",
+    "fr": "à, dans",
+    "audio": "audio/chars/c_4E4E.mp3",
+    "wordIds": [
+      688
+    ]
+  },
+  {
+    "char": "于",
+    "hex": "4E8E",
+    "level": 3,
+    "pinyin": "yu2",
+    "fr": "dans, à",
+    "audio": "audio/chars/c_4E8E.mp3",
+    "wordIds": [
+      656,
+      983
+    ]
+  },
+  {
+    "char": "伞",
+    "hex": "4F1E",
+    "level": 3,
+    "pinyin": "sǎn",
+    "fr": "parapluie, parasol",
+    "audio": "audio/words/w_820.mp3",
+    "wordIds": [
+      820
+    ]
+  },
+  {
+    "char": "信",
+    "hex": "4FE1",
+    "level": 3,
+    "pinyin": "xìn",
+    "fr": "avoir confiance, croire",
+    "audio": "audio/words/w_906.mp3",
+    "wordIds": [
+      892,
+      906,
+      907
+    ]
+  },
+  {
+    "char": "借",
+    "hex": "501F",
+    "level": 3,
+    "pinyin": "jiè",
+    "fr": "emprunter de l'argent, prêter",
+    "audio": "audio/words/w_715.mp3",
+    "wordIds": [
+      715
+    ]
+  },
+  {
+    "char": "假",
+    "hex": "5047",
+    "level": 3,
+    "pinyin": "jia3",
+    "fr": "faux, simulé",
+    "audio": "audio/chars/c_5047.mp3",
+    "wordIds": [
+      625,
+      696,
+      808,
+      911
+    ]
+  },
+  {
+    "char": "健",
+    "hex": "5065",
+    "level": 3,
+    "pinyin": "jian4",
+    "fr": "bien portant, robuste",
+    "audio": "audio/chars/c_5065.mp3",
+    "wordIds": [
+      701
+    ]
+  },
+  {
+    "char": "像",
+    "hex": "50CF",
+    "level": 3,
+    "pinyin": "xiàng",
+    "fr": "sembler, ressembler",
+    "audio": "audio/words/w_895.mp3",
+    "wordIds": [
+      665,
+      895
+    ]
+  },
+  {
+    "char": "全",
+    "hex": "5168",
+    "level": 3,
+    "pinyin": "quan2",
+    "fr": "complètement, tout",
+    "audio": "audio/chars/c_5168.mp3",
+    "wordIds": [
+      505
+    ]
+  },
+  {
+    "char": "共",
+    "hex": "5171",
+    "level": 3,
+    "pinyin": "gong4",
+    "fr": "commun, général",
+    "audio": "audio/chars/c_5171.mp3",
+    "wordIds": [
+      923
+    ]
+  },
+  {
+    "char": "其",
+    "hex": "5176",
+    "level": 3,
+    "pinyin": "qi2",
+    "fr": "son, sa",
+    "audio": "audio/chars/c_5176.mp3",
+    "wordIds": [
+      799,
+      800
+    ]
+  },
+  {
+    "char": "典",
+    "hex": "5178",
+    "level": 3,
+    "pinyin": "dian3",
+    "fr": "mettre en gage, gage",
+    "audio": "audio/chars/c_5178.mp3",
+    "wordIds": [
+      569,
+      990
+    ]
+  },
+  {
+    "char": "养",
+    "hex": "517B",
+    "level": 3,
+    "pinyin": "yǎng",
+    "fr": "nourrir, entretenir",
+    "audio": "audio/words/w_919.mp3",
+    "wordIds": [
+      919
+    ]
+  },
+  {
+    "char": "冒",
+    "hex": "5192",
+    "level": 3,
+    "pinyin": "mao4",
+    "fr": "dégager, émettre",
+    "audio": "audio/chars/c_5192.mp3",
+    "wordIds": [
+      639
+    ]
+  },
+  {
+    "char": "冬",
+    "hex": "51AC",
+    "level": 3,
+    "pinyin": "dong1",
+    "fr": "hiver (abr.)",
+    "audio": "audio/chars/c_51AC.mp3",
+    "wordIds": [
+      601
+    ]
+  },
+  {
+    "char": "冰",
+    "hex": "51B0",
+    "level": 3,
+    "pinyin": "bīng",
+    "fr": "glace",
+    "audio": "audio/words/w_534.mp3",
+    "wordIds": [
+      534,
+      535,
+      536
+    ]
+  },
+  {
+    "char": "决",
+    "hex": "51B3",
+    "level": 3,
+    "pinyin": "jue2",
+    "fr": "absolument, décider",
+    "audio": "audio/chars/c_51B3.mp3",
+    "wordIds": [
+      713,
+      724
+    ]
+  },
+  {
+    "char": "净",
+    "hex": "51C0",
+    "level": 3,
+    "pinyin": "jing4",
+    "fr": "seulement, simplement",
+    "audio": "audio/chars/c_51C0.mp3",
+    "wordIds": [
+      636
+    ]
+  },
+  {
+    "char": "凉",
+    "hex": "51C9",
+    "level": 3,
+    "pinyin": "liang4",
+    "fr": "laisser refroidir qch, Liang (royaume)",
+    "audio": "audio/chars/c_51C9.mp3",
+    "wordIds": [
+      753
+    ]
+  },
+  {
+    "char": "凌",
+    "hex": "51CC",
+    "level": 3,
+    "pinyin": "ling2",
+    "fr": "glace (dans 冰激凌), aube",
+    "audio": "audio/chars/c_51CC.mp3",
+    "wordIds": [
+      535
+    ]
+  },
+  {
+    "char": "刚",
+    "hex": "521A",
+    "level": 3,
+    "pinyin": "gāng",
+    "fr": "à l'instant, tout à l'heure",
+    "audio": "audio/words/w_641.mp3",
+    "wordIds": [
+      641,
+      642,
+      643,
+      643
+    ]
+  },
+  {
+    "char": "初",
+    "hex": "521D",
+    "level": 3,
+    "pinyin": "chu1",
+    "fr": "début, commencement",
+    "audio": "audio/chars/c_521D.mp3",
+    "wordIds": [
+      565
+    ]
+  },
+  {
+    "char": "刮",
+    "hex": "522E",
+    "level": 3,
+    "pinyin": "guā",
+    "fr": "souffler (le vent), gratter",
+    "audio": "audio/words/w_651.mp3",
+    "wordIds": [
+      651
+    ]
+  },
+  {
+    "char": "刷",
+    "hex": "5237",
+    "level": 3,
+    "pinyin": "shuā",
+    "fr": "brosser, peindre",
+    "audio": "audio/words/w_844.mp3",
+    "wordIds": [
+      844,
+      917
+    ]
+  },
+  {
+    "char": "刻",
+    "hex": "523B",
+    "level": 3,
+    "pinyin": "kè",
+    "fr": "quart d'heure (15 min), instant",
+    "audio": "audio/words/w_735.mp3",
+    "wordIds": [
+      735
+    ]
+  },
+  {
+    "char": "力",
+    "hex": "529B",
+    "level": 3,
+    "pinyin": "li4",
+    "fr": "force, vigueur",
+    "audio": "audio/chars/c_529B.mp3",
+    "wordIds": [
+      786
+    ]
+  },
+  {
+    "char": "办",
+    "hex": "529E",
+    "level": 3,
+    "pinyin": "bàn",
+    "fr": "régler, s'occuper de",
+    "audio": "audio/words/w_510.mp3",
+    "wordIds": [
+      510,
+      511,
+      512,
+      964
+    ]
+  },
+  {
+    "char": "加",
+    "hex": "52A0",
+    "level": 3,
+    "pinyin": "jiā",
+    "fr": "additionner, augmenter",
+    "audio": "audio/words/w_695.mp3",
+    "wordIds": [
+      546,
+      695
+    ]
+  },
+  {
+    "char": "务",
+    "hex": "52A1",
+    "level": 3,
+    "pinyin": "wu4",
+    "fr": "affaire, s'occuper",
+    "audio": "audio/chars/c_52A1.mp3",
+    "wordIds": [
+      632
+    ]
+  },
+  {
+    "char": "助",
+    "hex": "52A9",
+    "level": 3,
+    "pinyin": "zhu4",
+    "fr": "aider, assister",
+    "audio": "audio/chars/c_52A9.mp3",
+    "wordIds": [
+      514
+    ]
+  },
+  {
+    "char": "努",
+    "hex": "52AA",
+    "level": 3,
+    "pinyin": "nu3",
+    "fr": "faire des efforts, s'efforcer",
+    "audio": "audio/chars/c_52AA.mp3",
+    "wordIds": [
+      786
+    ]
+  },
+  {
+    "char": "勺",
+    "hex": "52FA",
+    "level": 3,
+    "pinyin": "shao2",
+    "fr": "cuillère",
+    "audio": "audio/chars/c_52FA.mp3",
+    "wordIds": [
+      825
+    ]
+  },
+  {
+    "char": "化",
+    "hex": "5316",
+    "level": 3,
+    "pinyin": "hua4",
+    "fr": "changer, transformer",
+    "audio": "audio/chars/c_5316.mp3",
+    "wordIds": [
+      529,
+      878
+    ]
+  },
+  {
+    "char": "北",
+    "hex": "5317",
+    "level": 3,
+    "pinyin": "běi",
+    "fr": "nord",
+    "audio": "audio/words/w_517.mp3",
+    "wordIds": [
+      517,
+      518,
+      598,
+      881
+    ]
+  },
+  {
+    "char": "区",
+    "hex": "533A",
+    "level": 3,
+    "pinyin": "qu1",
+    "fr": "zone, région",
+    "audio": "audio/chars/c_533A.mp3",
+    "wordIds": [
+      897
+    ]
+  },
+  {
+    "char": "单",
+    "hex": "5355",
+    "level": 3,
+    "pinyin": "dan1",
+    "fr": "liste, formulaire",
+    "audio": "audio/chars/c_5355.mp3",
+    "wordIds": [
+      545,
+      699,
+      772
+    ]
+  },
+  {
+    "char": "南",
+    "hex": "5357",
+    "level": 3,
+    "pinyin": "nán",
+    "fr": "sud",
+    "audio": "audio/words/w_774.mp3",
+    "wordIds": [
+      600,
+      774,
+      776,
+      884
+    ]
+  },
+  {
+    "char": "卡",
+    "hex": "5361",
+    "level": 3,
+    "pinyin": "kǎ",
+    "fr": "carte, coincer",
+    "audio": "audio/words/w_725.mp3",
+    "wordIds": [
+      725,
+      907,
+      937
+    ]
+  },
+  {
+    "char": "卫",
+    "hex": "536B",
+    "level": 3,
+    "pinyin": "wei4",
+    "fr": "défendre, garder",
+    "audio": "audio/chars/c_536B.mp3",
+    "wordIds": [
+      877
+    ]
+  },
+  {
+    "char": "历",
+    "hex": "5386",
+    "level": 3,
+    "pinyin": "li4",
+    "fr": "passé, histoire",
+    "audio": "audio/chars/c_5386.mp3",
+    "wordIds": [
+      749
+    ]
+  },
+  {
+    "char": "参",
+    "hex": "53C2",
+    "level": 3,
+    "pinyin": "shen1",
+    "fr": "ginseng, 21e constellation zodiacale",
+    "audio": "audio/chars/c_53C2.mp3",
+    "wordIds": [
+      546
+    ]
+  },
+  {
+    "char": "又",
+    "hex": "53C8",
+    "level": 3,
+    "pinyin": "yòu",
+    "fr": "encore, une fois de plus",
+    "audio": "audio/words/w_949.mp3",
+    "wordIds": [
+      949
+    ]
+  },
+  {
+    "char": "双",
+    "hex": "53CC",
+    "level": 3,
+    "pinyin": "shuāng",
+    "fr": "paire, couple",
+    "audio": "audio/words/w_845.mp3",
+    "wordIds": [
+      845
+    ]
+  },
+  {
+    "char": "发",
+    "hex": "53D1",
+    "level": 3,
+    "pinyin": "fā",
+    "fr": "envoyer, livrer",
+    "audio": "audio/words/w_614.mp3",
+    "wordIds": [
+      562,
+      614,
+      615,
+      616,
+      617,
+      618,
+      822,
+      861
+    ]
+  },
+  {
+    "char": "叔",
+    "hex": "53D4",
+    "level": 3,
+    "pinyin": "shu1",
+    "fr": "oncle, frère cadet du père",
+    "audio": "audio/chars/c_53D4.mp3",
+    "wordIds": [
+      841,
+      841
+    ]
+  },
+  {
+    "char": "受",
+    "hex": "53D7",
+    "level": 3,
+    "pinyin": "shòu",
+    "fr": "recevoir, subir",
+    "audio": "audio/words/w_838.mp3",
+    "wordIds": [
+      838,
+      840
+    ]
+  },
+  {
+    "char": "变",
+    "hex": "53D8",
+    "level": 3,
+    "pinyin": "biàn",
+    "fr": "changer, devenir",
+    "audio": "audio/words/w_526.mp3",
+    "wordIds": [
+      526,
+      528,
+      529
+    ]
+  },
+  {
+    "char": "句",
+    "hex": "53E5",
+    "level": 3,
+    "pinyin": "jù",
+    "fr": "phrase, proposition",
+    "audio": "audio/words/w_722.mp3",
+    "wordIds": [
+      722,
+      723
+    ]
+  },
+  {
+    "char": "史",
+    "hex": "53F2",
+    "level": 3,
+    "pinyin": "shi3",
+    "fr": "histoire, annales",
+    "audio": "audio/chars/c_53F2.mp3",
+    "wordIds": [
+      749
+    ]
+  },
+  {
+    "char": "合",
+    "hex": "5408",
+    "level": 3,
+    "pinyin": "he2",
+    "fr": "fermer, unir",
+    "audio": "audio/chars/c_5408.mp3",
+    "wordIds": [
+      668
+    ]
+  },
+  {
+    "char": "向",
+    "hex": "5411",
+    "level": 3,
+    "pinyin": "xiàng",
+    "fr": "direction, orientation",
+    "audio": "audio/words/w_894.mp3",
+    "wordIds": [
+      622,
+      894
+    ]
+  },
+  {
+    "char": "员",
+    "hex": "5458",
+    "level": 3,
+    "pinyin": "yuán",
+    "fr": "(indique une personne), employé",
+    "audio": "audio/words/w_956.mp3",
+    "wordIds": [
+      956,
+      961
+    ]
+  },
+  {
+    "char": "咱",
+    "hex": "54B1",
+    "level": 3,
+    "pinyin": "zan2",
+    "fr": "nous (incluant la personne à qui l'on s'adresse)",
+    "audio": "audio/chars/c_54B1.mp3",
+    "wordIds": [
+      962
+    ]
+  },
+  {
+    "char": "响",
+    "hex": "54CD",
+    "level": 3,
+    "pinyin": "xiang3",
+    "fr": "sonner, retentir",
+    "audio": "audio/chars/c_54CD.mp3",
+    "wordIds": [
+      940
+    ]
+  },
+  {
+    "char": "哭",
+    "hex": "54ED",
+    "level": 3,
+    "pinyin": "kū",
+    "fr": "pleurer, gémir",
+    "audio": "audio/words/w_740.mp3",
+    "wordIds": [
+      740
+    ]
+  },
+  {
+    "char": "啤",
+    "hex": "5564",
+    "level": 3,
+    "pinyin": "pi2",
+    "fr": "bière (dans 啤酒)",
+    "audio": "audio/chars/c_5564.mp3",
+    "wordIds": [
+      794
+    ]
+  },
+  {
+    "char": "嘴",
+    "hex": "5634",
+    "level": 3,
+    "pinyin": "zuǐ",
+    "fr": "bouche, bec (d'oiseau, de théière)",
+    "audio": "audio/words/w_995.mp3",
+    "wordIds": [
+      995
+    ]
+  },
+  {
+    "char": "园",
+    "hex": "56ED",
+    "level": 3,
+    "pinyin": "yuán",
+    "fr": "jardin, parc",
+    "audio": "audio/words/w_955.mp3",
+    "wordIds": [
+      604,
+      648,
+      675,
+      899,
+      955
+    ]
+  },
+  {
+    "char": "图",
+    "hex": "56FE",
+    "level": 3,
+    "pinyin": "tu2",
+    "fr": "carte (géographie), dessin",
+    "audio": "audio/chars/c_56FE.mp3",
+    "wordIds": [
+      592,
+      863
+    ]
+  },
+  {
+    "char": "坚",
+    "hex": "575A",
+    "level": 3,
+    "pinyin": "jian1",
+    "fr": "ferme, dur",
+    "audio": "audio/chars/c_575A.mp3",
+    "wordIds": [
+      697
+    ]
+  },
+  {
+    "char": "城",
+    "hex": "57CE",
+    "level": 3,
+    "pinyin": "cheng2",
+    "fr": "muraille, ville",
+    "audio": "audio/chars/c_57CE.mp3",
+    "wordIds": [
+      560
+    ]
+  },
+  {
+    "char": "境",
+    "hex": "5883",
+    "level": 3,
+    "pinyin": "jing4",
+    "fr": "frontière, limite",
+    "audio": "audio/chars/c_5883.mp3",
+    "wordIds": [
+      679
+    ]
+  },
+  {
+    "char": "声",
+    "hex": "58F0",
+    "level": 3,
+    "pinyin": "shēng",
+    "fr": "son, bruit",
+    "audio": "audio/words/w_828.mp3",
+    "wordIds": [
+      828,
+      831
+    ]
+  },
+  {
+    "char": "处",
+    "hex": "5904",
+    "level": 3,
+    "pinyin": "chu3",
+    "fr": "bien s'entendre avec qqn, faire bon ménage avec qqn",
+    "audio": "audio/chars/c_5904.mp3",
+    "wordIds": [
+      582
+    ]
+  },
+  {
+    "char": "复",
+    "hex": "590D",
+    "level": 3,
+    "pinyin": "fu4",
+    "fr": "répondre, recommencer",
+    "audio": "audio/chars/c_590D.mp3",
+    "wordIds": [
+      634
+    ]
+  },
+  {
+    "char": "夏",
+    "hex": "590F",
+    "level": 3,
+    "pinyin": "xia4",
+    "fr": "été (abr.)",
+    "audio": "audio/chars/c_590F.mp3",
+    "wordIds": [
+      889
+    ]
+  },
+  {
+    "char": "奇",
+    "hex": "5947",
+    "level": 3,
+    "pinyin": "ji1",
+    "fr": "impair, seul",
+    "audio": "audio/chars/c_5947.mp3",
+    "wordIds": [
+      798
+    ]
+  },
+  {
+    "char": "如",
+    "hex": "5982",
+    "level": 3,
+    "pinyin": "ru2",
+    "fr": "si, conformément à",
+    "audio": "audio/chars/c_5982.mp3",
+    "wordIds": [
+      523,
+      819
+    ]
+  },
+  {
+    "char": "姨",
+    "hex": "59E8",
+    "level": 3,
+    "pinyin": "yi2",
+    "fr": "tante maternelle",
+    "audio": "audio/chars/c_59E8.mp3",
+    "wordIds": [
+      501
+    ]
+  },
+  {
+    "char": "婚",
+    "hex": "5A5A",
+    "level": 3,
+    "pinyin": "hun1",
+    "fr": "se marier, mariage",
+    "audio": "audio/chars/c_5A5A.mp3",
+    "wordIds": [
+      709
+    ]
+  },
+  {
+    "char": "季",
+    "hex": "5B63",
+    "level": 3,
+    "pinyin": "jì",
+    "fr": "saison, dernier mois de la saison",
+    "audio": "audio/words/w_693.mp3",
+    "wordIds": [
+      693,
+      694,
+      848
+    ]
+  },
+  {
+    "char": "安",
+    "hex": "5B89",
+    "level": 3,
+    "pinyin": "an1",
+    "fr": "paix, calme",
+    "audio": "audio/chars/c_5B89.mp3",
+    "wordIds": [
+      504,
+      505
+    ]
+  },
+  {
+    "char": "定",
+    "hex": "5B9A",
+    "level": 3,
+    "pinyin": "ding4",
+    "fr": "décider, fixer",
+    "audio": "audio/chars/c_5B9A.mp3",
+    "wordIds": [
+      724,
+      922
+    ]
+  },
+  {
+    "char": "实",
+    "hex": "5B9E",
+    "level": 3,
+    "pinyin": "shi2",
+    "fr": "réalité, fait",
+    "audio": "audio/chars/c_5B9E.mp3",
+    "wordIds": [
+      799
+    ]
+  },
+  {
+    "char": "害",
+    "hex": "5BB3",
+    "level": 3,
+    "pinyin": "hai4",
+    "fr": "nuisible, mal",
+    "audio": "audio/chars/c_5BB3.mp3",
+    "wordIds": [
+      662
+    ]
+  },
+  {
+    "char": "容",
+    "hex": "5BB9",
+    "level": 3,
+    "pinyin": "rong2",
+    "fr": "expression, mine (visage)",
+    "audio": "audio/chars/c_5BB9.mp3",
+    "wordIds": [
+      818
+    ]
+  },
+  {
+    "char": "宾",
+    "hex": "5BBE",
+    "level": 3,
+    "pinyin": "bin1",
+    "fr": "invité, hôte",
+    "audio": "audio/chars/c_5BBE.mp3",
+    "wordIds": [
+      533
+    ]
+  },
+  {
+    "char": "封",
+    "hex": "5C01",
+    "level": 3,
+    "pinyin": "fēng",
+    "fr": "fermer, boucher",
+    "audio": "audio/words/w_630.mp3",
+    "wordIds": [
+      630
+    ]
+  },
+  {
+    "char": "尝",
+    "hex": "5C1D",
+    "level": 3,
+    "pinyin": "cháng",
+    "fr": "essayer, gouter",
+    "audio": "audio/words/w_553.mp3",
+    "wordIds": [
+      553
+    ]
+  },
+  {
+    "char": "层",
+    "hex": "5C42",
+    "level": 3,
+    "pinyin": "céng",
+    "fr": "couche, étage",
+    "audio": "audio/words/w_549.mp3",
+    "wordIds": [
+      549
+    ]
+  },
+  {
+    "char": "居",
+    "hex": "5C45",
+    "level": 3,
+    "pinyin": "ju1",
+    "fr": "résidence, habitation",
+    "audio": "audio/chars/c_5C45.mp3",
+    "wordIds": [
+      758
+    ]
+  },
+  {
+    "char": "屋",
+    "hex": "5C4B",
+    "level": 3,
+    "pinyin": "wu1",
+    "fr": "maison, chambre",
+    "audio": "audio/chars/c_5C4B.mp3",
+    "wordIds": [
+      879
+    ]
+  },
+  {
+    "char": "展",
+    "hex": "5C55",
+    "level": 3,
+    "pinyin": "zhan3",
+    "fr": "déployer, déplier",
+    "audio": "audio/chars/c_5C55.mp3",
+    "wordIds": [
+      618
+    ]
+  },
+  {
+    "char": "山",
+    "hex": "5C71",
+    "level": 3,
+    "pinyin": "shān",
+    "fr": "montagne, colline",
+    "audio": "audio/words/w_823.mp3",
+    "wordIds": [
+      823
+    ]
+  },
+  {
+    "char": "差",
+    "hex": "5DEE",
+    "level": 3,
+    "pinyin": "chà",
+    "fr": "manquer de, différence, moins (heure)",
+    "audio": "audio/words/w_551.mp3",
+    "wordIds": [
+      551,
+      552
+    ]
+  },
+  {
+    "char": "带",
+    "hex": "5E26",
+    "level": 3,
+    "pinyin": "dài",
+    "fr": "emmener, apporter, porter (accessoire)",
+    "audio": "audio/words/w_578.mp3",
+    "wordIds": [
+      578
+    ]
+  },
+  {
+    "char": "干",
+    "hex": "5E72",
+    "level": 3,
+    "pinyin": "gàn",
+    "fr": "bouclier, berge",
+    "audio": "audio/words/w_640.mp3",
+    "wordIds": [
+      636,
+      640
+    ]
+  },
+  {
+    "char": "平",
+    "hex": "5E73",
+    "level": 3,
+    "pinyin": "ping2",
+    "fr": "plat, égal",
+    "audio": "audio/chars/c_5E73.mp3",
+    "wordIds": [
+      795,
+      846
+    ]
+  },
+  {
+    "char": "应",
+    "hex": "5E94",
+    "level": 3,
+    "pinyin": "ying1",
+    "fr": "falloir, devoir",
+    "audio": "audio/chars/c_5E94.mp3",
+    "wordIds": [
+      939
+    ]
+  },
+  {
+    "char": "康",
+    "hex": "5EB7",
+    "level": 3,
+    "pinyin": "kang1",
+    "fr": "bonne santé",
+    "audio": "audio/chars/c_5EB7.mp3",
+    "wordIds": [
+      701
+    ]
+  },
+  {
+    "char": "张",
+    "hex": "5F20",
+    "level": 3,
+    "pinyin": "zhāng",
+    "fr": "classificateur (tables, billets, feuilles)",
+    "audio": "audio/words/w_967.mp3",
+    "wordIds": [
+      967
+    ]
+  },
+  {
+    "char": "当",
+    "hex": "5F53",
+    "level": 3,
+    "pinyin": "dang4",
+    "fr": "convenable, juste",
+    "audio": "audio/chars/c_5F53.mp3",
+    "wordIds": [
+      581
+    ]
+  },
+  {
+    "char": "心",
+    "hex": "5FC3",
+    "level": 3,
+    "pinyin": "xin1",
+    "fr": "coeur, pensée",
+    "audio": "audio/chars/c_5FC3.mp3",
+    "wordIds": [
+      579,
+      626,
+      655,
+      729,
+      898,
+      902
+    ]
+  },
+  {
+    "char": "必",
+    "hex": "5FC5",
+    "level": 3,
+    "pinyin": "bi4",
+    "fr": "nécessairement, certainement",
+    "audio": "audio/chars/c_5FC5.mp3",
+    "wordIds": [
+      525
+    ]
+  },
+  {
+    "char": "怕",
+    "hex": "6015",
+    "level": 3,
+    "pinyin": "pà",
+    "fr": "craindre, avoir peur",
+    "audio": "audio/words/w_790.mp3",
+    "wordIds": [
+      662,
+      790
+    ]
+  },
+  {
+    "char": "急",
+    "hex": "6025",
+    "level": 3,
+    "pinyin": "jí",
+    "fr": "impatient, pressé",
+    "audio": "audio/words/w_691.mp3",
+    "wordIds": [
+      691,
+      969
+    ]
+  },
+  {
+    "char": "怪",
+    "hex": "602A",
+    "level": 3,
+    "pinyin": "guai4",
+    "fr": "étrange, bizarre",
+    "audio": "audio/chars/c_602A.mp3",
+    "wordIds": [
+      798
+    ]
+  },
+  {
+    "char": "总",
+    "hex": "603B",
+    "level": 3,
+    "pinyin": "zǒng",
+    "fr": "général, chef",
+    "audio": "audio/words/w_993.mp3",
+    "wordIds": [
+      993,
+      994
+    ]
+  },
+  {
+    "char": "惯",
+    "hex": "60EF",
+    "level": 3,
+    "pinyin": "guan4",
+    "fr": "avoir l'habitude de, s'habituer à",
+    "audio": "audio/chars/c_60EF.mp3",
+    "wordIds": [
+      885
+    ]
+  },
+  {
+    "char": "感",
+    "hex": "611F",
+    "level": 3,
+    "pinyin": "gan3",
+    "fr": "sentiment, sens",
+    "audio": "audio/chars/c_611F.mp3",
+    "wordIds": [
+      637,
+      638,
+      639
+    ]
+  },
+  {
+    "char": "愿",
+    "hex": "613F",
+    "level": 3,
+    "pinyin": "yuan4",
+    "fr": "désir, voeu",
+    "audio": "audio/chars/c_613F.mp3",
+    "wordIds": [
+      957
+    ]
+  },
+  {
+    "char": "戏",
+    "hex": "620F",
+    "level": 3,
+    "pinyin": "xi4",
+    "fr": "pièce de théâtre, spectacle",
+    "audio": "audio/chars/c_620F.mp3",
+    "wordIds": [
+      944
+    ]
+  },
+  {
+    "char": "成",
+    "hex": "6210",
+    "level": 3,
+    "pinyin": "cheng2",
+    "fr": "réussir, accomplir",
+    "audio": "audio/chars/c_6210.mp3",
+    "wordIds": [
+      528,
+      559,
+      868
+    ]
+  },
+  {
+    "char": "或",
+    "hex": "6216",
+    "level": 3,
+    "pinyin": "huò",
+    "fr": "ou, soit...soit...",
+    "audio": "audio/words/w_685.mp3",
+    "wordIds": [
+      685,
+      686
+    ]
+  },
+  {
+    "char": "才",
+    "hex": "624D",
+    "level": 3,
+    "pinyin": "cái",
+    "fr": "seulement alors, ne... que (tard)",
+    "audio": "audio/words/w_544.mp3",
+    "wordIds": [
+      544,
+      642
+    ]
+  },
+  {
+    "char": "扫",
+    "hex": "626B",
+    "level": 3,
+    "pinyin": "sǎo",
+    "fr": "balayer, scanner (un code QR ou un code-barres)",
+    "audio": "audio/words/w_821.mp3",
+    "wordIds": [
+      571,
+      821
+    ]
+  },
+  {
+    "char": "把",
+    "hex": "628A",
+    "level": 3,
+    "pinyin": "bǎ",
+    "fr": "particule d'objet antéposé (manipulation)",
+    "audio": "audio/words/w_506.mp3",
+    "wordIds": [
+      506
+    ]
+  },
+  {
+    "char": "护",
+    "hex": "62A4",
+    "level": 3,
+    "pinyin": "hu4",
+    "fr": "protéger, garder",
+    "audio": "audio/chars/c_62A4.mp3",
+    "wordIds": [
+      674
+    ]
+  },
+  {
+    "char": "报",
+    "hex": "62A5",
+    "level": 3,
+    "pinyin": "bao4",
+    "fr": "journal, périodique",
+    "audio": "audio/chars/c_62A5.mp3",
+    "wordIds": [
+      516
+    ]
+  },
+  {
+    "char": "担",
+    "hex": "62C5",
+    "level": 3,
+    "pinyin": "dan1",
+    "fr": "porter sur l'épaule, porter à la palanche",
+    "audio": "audio/chars/c_62C5.mp3",
+    "wordIds": [
+      579
+    ]
+  },
+  {
+    "char": "拍",
+    "hex": "62CD",
+    "level": 3,
+    "pinyin": "pai1",
+    "fr": "raquette, tapette",
+    "audio": "audio/chars/c_62CD.mp3",
+    "wordIds": [
+      791
+    ]
+  },
+  {
+    "char": "择",
+    "hex": "62E9",
+    "level": 3,
+    "pinyin": "ze2",
+    "fr": "choisir, sélectionner",
+    "audio": "audio/chars/c_62E9.mp3",
+    "wordIds": [
+      914
+    ]
+  },
+  {
+    "char": "持",
+    "hex": "6301",
+    "level": 3,
+    "pinyin": "chi2",
+    "fr": "tenir, saisir",
+    "audio": "audio/chars/c_6301.mp3",
+    "wordIds": [
+      697
+    ]
+  },
+  {
+    "char": "挺",
+    "hex": "633A",
+    "level": 3,
+    "pinyin": "tǐng",
+    "fr": "droit, raide",
+    "audio": "audio/words/w_858.mp3",
+    "wordIds": [
+      858
+    ]
+  },
+  {
+    "char": "换",
+    "hex": "6362",
+    "level": 3,
+    "pinyin": "huàn",
+    "fr": "échanger, troquer",
+    "audio": "audio/words/w_680.mp3",
+    "wordIds": [
+      680
+    ]
+  },
+  {
+    "char": "据",
+    "hex": "636E",
+    "level": 3,
+    "pinyin": "ju4",
+    "fr": "preuve, d'après",
+    "audio": "audio/chars/c_636E.mp3",
+    "wordIds": [
+      645
+    ]
+  },
+  {
+    "char": "接",
+    "hex": "63A5",
+    "level": 3,
+    "pinyin": "jiē",
+    "fr": "être proche de, joindre",
+    "audio": "audio/words/w_706.mp3",
+    "wordIds": [
+      706
+    ]
+  },
+  {
+    "char": "提",
+    "hex": "63D0",
+    "level": 3,
+    "pinyin": "ti2",
+    "fr": "porter qch à la main, lever",
+    "audio": "audio/chars/c_63D0.mp3",
+    "wordIds": [
+      852
+    ]
+  },
+  {
+    "char": "搬",
+    "hex": "642C",
+    "level": 3,
+    "pinyin": "bān",
+    "fr": "déplacer, remuer",
+    "audio": "audio/words/w_507.mp3",
+    "wordIds": [
+      507,
+      509
+    ]
+  },
+  {
+    "char": "收",
+    "hex": "6536",
+    "level": 3,
+    "pinyin": "shōu",
+    "fr": "recevoir, rassembler",
+    "audio": "audio/words/w_836.mp3",
+    "wordIds": [
+      836,
+      837
+    ]
+  },
+  {
+    "char": "放",
+    "hex": "653E",
+    "level": 3,
+    "pinyin": "fàng",
+    "fr": "poser, mettre",
+    "audio": "audio/words/w_624.mp3",
+    "wordIds": [
+      624,
+      625,
+      626,
+      627
+    ]
+  },
+  {
+    "char": "故",
+    "hex": "6545",
+    "level": 3,
+    "pinyin": "gu4",
+    "fr": "incident, cause",
+    "audio": "audio/chars/c_6545.mp3",
+    "wordIds": [
+      650
+    ]
+  },
+  {
+    "char": "数",
+    "hex": "6570",
+    "level": 3,
+    "pinyin": "shuo4",
+    "fr": "nombre",
+    "audio": "audio/chars/c_6570.mp3",
+    "wordIds": [
+      843
+    ]
+  },
+  {
+    "char": "料",
+    "hex": "6599",
+    "level": 3,
+    "pinyin": "liao4",
+    "fr": "prévoir, matériaux",
+    "audio": "audio/chars/c_6599.mp3",
+    "wordIds": [
+      938
+    ]
+  },
+  {
+    "char": "斤",
+    "hex": "65A4",
+    "level": 3,
+    "pinyin": "jīn",
+    "fr": "unité de poids chinoise égale à 500g, 0,5kg",
+    "audio": "audio/words/w_716.mp3",
+    "wordIds": [
+      647,
+      716
+    ]
+  },
+  {
+    "char": "方",
+    "hex": "65B9",
+    "level": 3,
+    "pinyin": "fang1",
+    "fr": "direction, côté",
+    "audio": "audio/chars/c_65B9.mp3",
+    "wordIds": [
+      518,
+      591,
+      599,
+      619,
+      620,
+      621,
+      622,
+      776,
+      882
+    ]
+  },
+  {
+    "char": "旧",
+    "hex": "65E7",
+    "level": 3,
+    "pinyin": "jiù",
+    "fr": "vieux, ancien",
+    "audio": "audio/words/w_721.mp3",
+    "wordIds": [
+      721
+    ]
+  },
+  {
+    "char": "易",
+    "hex": "6613",
+    "level": 3,
+    "pinyin": "yi4",
+    "fr": "changer, échanger",
+    "audio": "audio/chars/c_6613.mp3",
+    "wordIds": [
+      818
+    ]
+  },
+  {
+    "char": "春",
+    "hex": "6625",
+    "level": 3,
+    "pinyin": "chun1",
+    "fr": "printemps, amour",
+    "audio": "audio/chars/c_6625.mp3",
+    "wordIds": [
+      568
+    ]
+  },
+  {
+    "char": "更",
+    "hex": "66F4",
+    "level": 3,
+    "pinyin": "gèng",
+    "fr": "changer, modifier",
+    "audio": "audio/words/w_646.mp3",
+    "wordIds": [
+      646
+    ]
+  },
+  {
+    "char": "末",
+    "hex": "672B",
+    "level": 3,
+    "pinyin": "mo4",
+    "fr": "extrémité, fin",
+    "audio": "audio/chars/c_672B.mp3",
+    "wordIds": [
+      986
+    ]
+  },
+  {
+    "char": "朵",
+    "hex": "6735",
+    "level": 3,
+    "pinyin": "duo3",
+    "fr": "grappe, bouton (fleur)",
+    "audio": "audio/chars/c_6735.mp3",
+    "wordIds": [
+      612
+    ]
+  },
+  {
+    "char": "李",
+    "hex": "674E",
+    "level": 3,
+    "pinyin": "li3",
+    "fr": "prune, prêt à voyager",
+    "audio": "audio/chars/c_674E.mp3",
+    "wordIds": [
+      909
+    ]
+  },
+  {
+    "char": "束",
+    "hex": "675F",
+    "level": 3,
+    "pinyin": "shu4",
+    "fr": "lier, réprimer",
+    "audio": "audio/chars/c_675F.mp3",
+    "wordIds": [
+      712
+    ]
+  },
+  {
+    "char": "板",
+    "hex": "677F",
+    "level": 3,
+    "pinyin": "ban3",
+    "fr": "planche, plaque",
+    "audio": "audio/chars/c_677F.mp3",
+    "wordIds": [
+      669
+    ]
+  },
+  {
+    "char": "极",
+    "hex": "6781",
+    "level": 3,
+    "pinyin": "jí",
+    "fr": "sommet, extrémité",
+    "audio": "audio/words/w_690.mp3",
+    "wordIds": [
+      690
+    ]
+  },
+  {
+    "char": "查",
+    "hex": "67E5",
+    "level": 3,
+    "pinyin": "chá",
+    "fr": "examiner, vérifier",
+    "audio": "audio/words/w_550.mp3",
+    "wordIds": [
+      550,
+      698
+    ]
+  },
+  {
+    "char": "树",
+    "hex": "6811",
+    "level": 3,
+    "pinyin": "shù",
+    "fr": "arbre, ériger",
+    "audio": "audio/words/w_842.mp3",
+    "wordIds": [
+      842
+    ]
+  },
+  {
+    "char": "根",
+    "hex": "6839",
+    "level": 3,
+    "pinyin": "gen1",
+    "fr": "racine (botanique), racine (math.)",
+    "audio": "audio/chars/c_6839.mp3",
+    "wordIds": [
+      645
+    ]
+  },
+  {
+    "char": "梯",
+    "hex": "68AF",
+    "level": 3,
+    "pinyin": "ti1",
+    "fr": "échelle",
+    "audio": "audio/chars/c_68AF.mp3",
+    "wordIds": [
+      594,
+      761
+    ]
+  },
+  {
+    "char": "检",
+    "hex": "68C0",
+    "level": 3,
+    "pinyin": "jian3",
+    "fr": "examiner, vérifier",
+    "audio": "audio/chars/c_68C0.mp3",
+    "wordIds": [
+      698,
+      700
+    ]
+  },
+  {
+    "char": "楚",
+    "hex": "695A",
+    "level": 3,
+    "pinyin": "chu3",
+    "fr": "propre, soigné",
+    "audio": "audio/chars/c_695A.mp3",
+    "wordIds": [
+      807
+    ]
+  },
+  {
+    "char": "概",
+    "hex": "6982",
+    "level": 3,
+    "pinyin": "gai4",
+    "fr": "général, approximatif",
+    "audio": "audio/chars/c_6982.mp3",
+    "wordIds": [
+      573
+    ]
+  },
+  {
+    "char": "段",
+    "hex": "6BB5",
+    "level": 3,
+    "pinyin": "duàn",
+    "fr": "section, tronçon",
+    "audio": "audio/words/w_607.mp3",
+    "wordIds": [
+      607
+    ]
+  },
+  {
+    "char": "毛",
+    "hex": "6BDB",
+    "level": 3,
+    "pinyin": "máo",
+    "fr": "poil, plume",
+    "audio": "audio/words/w_768.mp3",
+    "wordIds": [
+      768,
+      950
+    ]
+  },
+  {
+    "char": "求",
+    "hex": "6C42",
+    "level": 3,
+    "pinyin": "qiu2",
+    "fr": "demander, implorer",
+    "audio": "audio/chars/c_6C42.mp3",
+    "wordIds": [
+      920
+    ]
+  },
+  {
+    "char": "汽",
+    "hex": "6C7D",
+    "level": 3,
+    "pinyin": "qi4",
+    "fr": "vapeur",
+    "audio": "audio/chars/c_6C7D.mp3",
+    "wordIds": [
+      803
+    ]
+  },
+  {
+    "char": "沙",
+    "hex": "6C99",
+    "level": 3,
+    "pinyin": "sha1",
+    "fr": "sable, poudre",
+    "audio": "audio/chars/c_6C99.mp3",
+    "wordIds": [
+      822
+    ]
+  },
+  {
+    "char": "河",
+    "hex": "6CB3",
+    "level": 3,
+    "pinyin": "hé",
+    "fr": "rivière, fleuve",
+    "audio": "audio/words/w_667.mp3",
+    "wordIds": [
+      667
+    ]
+  },
+  {
+    "char": "泉",
+    "hex": "6CC9",
+    "level": 3,
+    "pinyin": "quan2",
+    "fr": "source",
+    "audio": "audio/chars/c_6CC9.mp3",
+    "wordIds": [
+      742
+    ]
+  },
+  {
+    "char": "法",
+    "hex": "6CD5",
+    "level": 3,
+    "pinyin": "fa3",
+    "fr": "loi, droit",
+    "audio": "audio/chars/c_6CD5.mp3",
+    "wordIds": [
+      511,
+      621
+    ]
+  },
+  {
+    "char": "注",
+    "hex": "6CE8",
+    "level": 3,
+    "pinyin": "zhu4",
+    "fr": "note, commentaire",
+    "audio": "audio/chars/c_6CE8.mp3",
+    "wordIds": [
+      657,
+      988
+    ]
+  },
+  {
+    "char": "活",
+    "hex": "6D3B",
+    "level": 3,
+    "pinyin": "huo2",
+    "fr": "vivre, vivant",
+    "audio": "audio/chars/c_6D3B.mp3",
+    "wordIds": [
+      829
+    ]
+  },
+  {
+    "char": "海",
+    "hex": "6D77",
+    "level": 3,
+    "pinyin": "hǎi",
+    "fr": "mer, océan",
+    "audio": "audio/words/w_661.mp3",
+    "wordIds": [
+      661
+    ]
+  },
+  {
+    "char": "清",
+    "hex": "6E05",
+    "level": 3,
+    "pinyin": "qing1",
+    "fr": "clair, pur",
+    "audio": "audio/chars/c_6E05.mp3",
+    "wordIds": [
+      807
+    ]
+  },
+  {
+    "char": "渴",
+    "hex": "6E34",
+    "level": 3,
+    "pinyin": "kě",
+    "fr": "avoir soif, être assoiffé",
+    "audio": "audio/words/w_732.mp3",
+    "wordIds": [
+      732
+    ]
+  },
+  {
+    "char": "满",
+    "hex": "6EE1",
+    "level": 3,
+    "pinyin": "man3",
+    "fr": "plein, rempli",
+    "audio": "audio/chars/c_6EE1.mp3",
+    "wordIds": [
+      767
+    ]
+  },
+  {
+    "char": "演",
+    "hex": "6F14",
+    "level": 3,
+    "pinyin": "yan3",
+    "fr": "évoluer, se développer",
+    "audio": "audio/chars/c_6F14.mp3",
+    "wordIds": [
+      530
+    ]
+  },
+  {
+    "char": "澡",
+    "hex": "6FA1",
+    "level": 3,
+    "pinyin": "zao3",
+    "fr": "bain",
+    "audio": "audio/chars/c_6FA1.mp3",
+    "wordIds": [
+      888
+    ]
+  },
+  {
+    "char": "激",
+    "hex": "6FC0",
+    "level": 3,
+    "pinyin": "ji1",
+    "fr": "exciter, stimuler",
+    "audio": "audio/chars/c_6FC0.mp3",
+    "wordIds": [
+      535
+    ]
+  },
+  {
+    "char": "灯",
+    "hex": "706F",
+    "level": 3,
+    "pinyin": "dēng",
+    "fr": "lampe, lanterne",
+    "audio": "audio/words/w_588.mp3",
+    "wordIds": [
+      588,
+      670
+    ]
+  },
+  {
+    "char": "炼",
+    "hex": "70BC",
+    "level": 3,
+    "pinyin": "lian4",
+    "fr": "raffiner, s'entraîner",
+    "audio": "audio/chars/c_70BC.mp3",
+    "wordIds": [
+      608
+    ]
+  },
+  {
+    "char": "烧",
+    "hex": "70E7",
+    "level": 3,
+    "pinyin": "shao1",
+    "fr": "bruler, cuire",
+    "audio": "audio/chars/c_70E7.mp3",
+    "wordIds": [
+      615
+    ]
+  },
+  {
+    "char": "照",
+    "hex": "7167",
+    "level": 3,
+    "pinyin": "zhào",
+    "fr": "selon, suivant",
+    "audio": "audio/words/w_970.mp3",
+    "wordIds": [
+      674,
+      791,
+      970,
+      971,
+      972,
+      973
+    ]
+  },
+  {
+    "char": "熊",
+    "hex": "718A",
+    "level": 3,
+    "pinyin": "xiong2",
+    "fr": "ours, ourse",
+    "audio": "audio/chars/c_718A.mp3",
+    "wordIds": [
+      576
+    ]
+  },
+  {
+    "char": "爬",
+    "hex": "722C",
+    "level": 3,
+    "pinyin": "pá",
+    "fr": "avancer en s'aidant des mains, ramper",
+    "audio": "audio/words/w_789.mp3",
+    "wordIds": [
+      789
+    ]
+  },
+  {
+    "char": "片",
+    "hex": "7247",
+    "level": 3,
+    "pinyin": "pian1",
+    "fr": "disque, feuille",
+    "audio": "audio/chars/c_7247.mp3",
+    "wordIds": [
+      972
+    ]
+  },
+  {
+    "char": "牙",
+    "hex": "7259",
+    "level": 3,
+    "pinyin": "yá",
+    "fr": "dent",
+    "audio": "audio/words/w_916.mp3",
+    "wordIds": [
+      916,
+      917
+    ]
+  },
+  {
+    "char": "物",
+    "hex": "7269",
+    "level": 3,
+    "pinyin": "wu4",
+    "fr": "objet, chose",
+    "audio": "audio/chars/c_7269.mp3",
+    "wordIds": [
+      603,
+      604,
+      748
+    ]
+  },
+  {
+    "char": "特",
+    "hex": "7279",
+    "level": 3,
+    "pinyin": "te2",
+    "fr": "spécial, unique",
+    "audio": "audio/chars/c_7279.mp3",
+    "wordIds": [
+      851
+    ]
+  },
+  {
+    "char": "环",
+    "hex": "73AF",
+    "level": 3,
+    "pinyin": "huan2",
+    "fr": "anneau, cercle",
+    "audio": "audio/chars/c_73AF.mp3",
+    "wordIds": [
+      679
+    ]
+  },
+  {
+    "char": "理",
+    "hex": "7406",
+    "level": 3,
+    "pinyin": "li3",
+    "fr": "gérer, mettre en ordre",
+    "audio": "audio/chars/c_7406.mp3",
+    "wordIds": [
+      718
+    ]
+  },
+  {
+    "char": "瓜",
+    "hex": "74DC",
+    "level": 3,
+    "pinyin": "gua1",
+    "fr": "melon, courge",
+    "audio": "audio/chars/c_74DC.mp3",
+    "wordIds": [
+      883
+    ]
+  },
+  {
+    "char": "瓶",
+    "hex": "74F6",
+    "level": 3,
+    "pinyin": "ping2",
+    "fr": "bouteille, flacon",
+    "audio": "audio/chars/c_74F6.mp3",
+    "wordIds": [
+      796
+    ]
+  },
+  {
+    "char": "甜",
+    "hex": "751C",
+    "level": 3,
+    "pinyin": "tián",
+    "fr": "sucré, doux",
+    "audio": "audio/words/w_855.mp3",
+    "wordIds": [
+      855
+    ]
+  },
+  {
+    "char": "用",
+    "hex": "7528",
+    "level": 3,
+    "pinyin": "yòng",
+    "fr": "utiliser, employer (qch)",
+    "audio": "audio/words/w_941.mp3",
+    "wordIds": [
+      540,
+      556,
+      907,
+      941,
+      948
+    ]
+  },
+  {
+    "char": "界",
+    "hex": "754C",
+    "level": 3,
+    "pinyin": "jie4",
+    "fr": "frontière, étendue",
+    "audio": "audio/chars/c_754C.mp3",
+    "wordIds": [
+      835
+    ]
+  },
+  {
+    "char": "留",
+    "hex": "7559",
+    "level": 3,
+    "pinyin": "liu2",
+    "fr": "rester, séjourner",
+    "audio": "audio/chars/c_7559.mp3",
+    "wordIds": [
+      759,
+      760
+    ]
+  },
+  {
+    "char": "瘦",
+    "hex": "7626",
+    "level": 3,
+    "pinyin": "shòu",
+    "fr": "maigre, mince",
+    "audio": "audio/words/w_839.mp3",
+    "wordIds": [
+      839
+    ]
+  },
+  {
+    "char": "盘",
+    "hex": "76D8",
+    "level": 3,
+    "pinyin": "pan2",
+    "fr": "assiette, plateau",
+    "audio": "audio/chars/c_76D8.mp3",
+    "wordIds": [
+      792
+    ]
+  },
+  {
+    "char": "目",
+    "hex": "76EE",
+    "level": 3,
+    "pinyin": "mu4",
+    "fr": "oeil, index",
+    "audio": "audio/chars/c_76EE.mp3",
+    "wordIds": [
+      710
+    ]
+  },
+  {
+    "char": "直",
+    "hex": "76F4",
+    "level": 3,
+    "pinyin": "zhi2",
+    "fr": "directement, sans cesse",
+    "audio": "audio/chars/c_76F4.mp3",
+    "wordIds": [
+      934,
+      974
+    ]
+  },
+  {
+    "char": "相",
+    "hex": "76F8",
+    "level": 3,
+    "pinyin": "xiang1",
+    "fr": "mutuellement, l'un l'autre",
+    "audio": "audio/chars/c_76F8.mp3",
+    "wordIds": [
+      892,
+      896,
+      973
+    ]
+  },
+  {
+    "char": "短",
+    "hex": "77ED",
+    "level": 3,
+    "pinyin": "duǎn",
+    "fr": "court, bref",
+    "audio": "audio/words/w_605.mp3",
+    "wordIds": [
+      605,
+      606
+    ]
+  },
+  {
+    "char": "矮",
+    "hex": "77EE",
+    "level": 3,
+    "pinyin": "ǎi",
+    "fr": "petit (taille), peu élevé",
+    "audio": "audio/words/w_502.mp3",
+    "wordIds": [
+      502
+    ]
+  },
+  {
+    "char": "矿",
+    "hex": "77FF",
+    "level": 3,
+    "pinyin": "kuang4",
+    "fr": "mine, gisement",
+    "audio": "audio/chars/c_77FF.mp3",
+    "wordIds": [
+      742
+    ]
+  },
+  {
+    "char": "码",
+    "hex": "7801",
+    "level": 3,
+    "pinyin": "ma3",
+    "fr": "numéro, nombre",
+    "audio": "audio/chars/c_7801.mp3",
+    "wordIds": [
+      666
+    ]
+  },
+  {
+    "char": "碗",
+    "hex": "7897",
+    "level": 3,
+    "pinyin": "wǎn",
+    "fr": "bol",
+    "audio": "audio/words/w_869.mp3",
+    "wordIds": [
+      869
+    ]
+  },
+  {
+    "char": "礼",
+    "hex": "793C",
+    "level": 3,
+    "pinyin": "li3",
+    "fr": "rite, cérémonie",
+    "audio": "audio/chars/c_793C.mp3",
+    "wordIds": [
+      748
+    ]
+  },
+  {
+    "char": "秋",
+    "hex": "79CB",
+    "level": 3,
+    "pinyin": "qiu1",
+    "fr": "automne",
+    "audio": "audio/chars/c_79CB.mp3",
+    "wordIds": [
+      810
+    ]
+  },
+  {
+    "char": "种",
+    "hex": "79CD",
+    "level": 3,
+    "pinyin": "zhǒng",
+    "fr": "sorte, type",
+    "audio": "audio/words/w_984.mp3",
+    "wordIds": [
+      984
+    ]
+  },
+  {
+    "char": "空",
+    "hex": "7A7A",
+    "level": 3,
+    "pinyin": "kong1",
+    "fr": "vide, air",
+    "audio": "audio/chars/c_7A7A.mp3",
+    "wordIds": [
+      739
+    ]
+  },
+  {
+    "char": "突",
+    "hex": "7A81",
+    "level": 3,
+    "pinyin": "tu1",
+    "fr": "soudain, tout à coup",
+    "audio": "audio/chars/c_7A81.mp3",
+    "wordIds": [
+      862
+    ]
+  },
+  {
+    "char": "答",
+    "hex": "7B54",
+    "level": 3,
+    "pinyin": "da1",
+    "fr": "adresser la parole, répondre à un salut",
+    "audio": "audio/chars/c_7B54.mp3",
+    "wordIds": [
+      682
+    ]
+  },
+  {
+    "char": "筷",
+    "hex": "7B77",
+    "level": 3,
+    "pinyin": "kuai4",
+    "fr": "baguettes (dans 筷子)",
+    "audio": "audio/chars/c_7B77.mp3",
+    "wordIds": [
+      741
+    ]
+  },
+  {
+    "char": "简",
+    "hex": "7B80",
+    "level": 3,
+    "pinyin": "jian3",
+    "fr": "simple, simplifié",
+    "audio": "audio/chars/c_7B80.mp3",
+    "wordIds": [
+      699
+    ]
+  },
+  {
+    "char": "算",
+    "hex": "7B97",
+    "level": 3,
+    "pinyin": "suan4",
+    "fr": "compter, calculer",
+    "audio": "audio/chars/c_7B97.mp3",
+    "wordIds": [
+      572
+    ]
+  },
+  {
+    "char": "箱",
+    "hex": "7BB1",
+    "level": 3,
+    "pinyin": "xiang1",
+    "fr": "caisse, malle",
+    "audio": "audio/chars/c_7BB1.mp3",
+    "wordIds": [
+      536,
+      893,
+      945
+    ]
+  },
+  {
+    "char": "糕",
+    "hex": "7CD5",
+    "level": 3,
+    "pinyin": "gao1",
+    "fr": "gâteau",
+    "audio": "audio/chars/c_7CD5.mp3",
+    "wordIds": [
+      580
+    ]
+  },
+  {
+    "char": "糖",
+    "hex": "7CD6",
+    "level": 3,
+    "pinyin": "táng",
+    "fr": "sucre, fraindise",
+    "audio": "audio/words/w_850.mp3",
+    "wordIds": [
+      850
+    ]
+  },
+  {
+    "char": "级",
+    "hex": "7EA7",
+    "level": 3,
+    "pinyin": "ji2",
+    "fr": "marche, étage",
+    "audio": "audio/chars/c_7EA7.mp3",
+    "wordIds": [
+      508,
+      783
+    ]
+  },
+  {
+    "char": "纸",
+    "hex": "7EB8",
+    "level": 3,
+    "pinyin": "zhǐ",
+    "fr": "papier, document",
+    "audio": "audio/words/w_976.mp3",
+    "wordIds": [
+      516,
+      976
+    ]
+  },
+  {
+    "char": "练",
+    "hex": "7EC3",
+    "level": 3,
+    "pinyin": "liàn",
+    "fr": "s'exercer, s'entrainer",
+    "audio": "audio/words/w_751.mp3",
+    "wordIds": [
+      751,
+      752
+    ]
+  },
+  {
+    "char": "终",
+    "hex": "7EC8",
+    "level": 3,
+    "pinyin": "zhong1",
+    "fr": "finalement, en fin de compte",
+    "audio": "audio/chars/c_7EC8.mp3",
+    "wordIds": [
+      983
+    ]
+  },
+  {
+    "char": "结",
+    "hex": "7ED3",
+    "level": 3,
+    "pinyin": "jie1",
+    "fr": "robuste, solide",
+    "audio": "audio/chars/c_7ED3.mp3",
+    "wordIds": [
+      709,
+      712
+    ]
+  },
+  {
+    "char": "绩",
+    "hex": "7EE9",
+    "level": 3,
+    "pinyin": "ji4",
+    "fr": "mérite, exploit",
+    "audio": "audio/chars/c_7EE9.mp3",
+    "wordIds": [
+      559
+    ]
+  },
+  {
+    "char": "羊",
+    "hex": "7F8A",
+    "level": 3,
+    "pinyin": "yáng",
+    "fr": "mouton, chèvre",
+    "audio": "audio/words/w_918.mp3",
+    "wordIds": [
+      918
+    ]
+  },
+  {
+    "char": "羽",
+    "hex": "7FBD",
+    "level": 3,
+    "pinyin": "yu3",
+    "fr": "plume",
+    "audio": "audio/chars/c_7FBD.mp3",
+    "wordIds": [
+      950
+    ]
+  },
+  {
+    "char": "者",
+    "hex": "8005",
+    "level": 3,
+    "pinyin": "zhe3",
+    "fr": "(placé après un adjectif ou un verbe est utilisé comme substantif pour dési...",
+    "audio": "audio/chars/c_8005.mp3",
+    "wordIds": [
+      686
+    ]
+  },
+  {
+    "char": "而",
+    "hex": "800C",
+    "level": 3,
+    "pinyin": "er2",
+    "fr": "et, mais",
+    "audio": "audio/chars/c_800C.mp3",
+    "wordIds": [
+      611
+    ]
+  },
+  {
+    "char": "耳",
+    "hex": "8033",
+    "level": 3,
+    "pinyin": "er3",
+    "fr": "oreille, anse",
+    "audio": "audio/chars/c_8033.mp3",
+    "wordIds": [
+      612,
+      613
+    ]
+  },
+  {
+    "char": "聊",
+    "hex": "804A",
+    "level": 3,
+    "pinyin": "liáo",
+    "fr": "bavarder, discuter",
+    "audio": "audio/words/w_755.mp3",
+    "wordIds": [
+      755,
+      756
+    ]
+  },
+  {
+    "char": "聪",
+    "hex": "806A",
+    "level": 3,
+    "pinyin": "cong1",
+    "fr": "intelligent (dans 聪明)",
+    "audio": "audio/chars/c_806A.mp3",
+    "wordIds": [
+      570
+    ]
+  },
+  {
+    "char": "育",
+    "hex": "80B2",
+    "level": 3,
+    "pinyin": "yu4",
+    "fr": "éducation, procréer",
+    "audio": "audio/chars/c_80B2.mp3",
+    "wordIds": [
+      853,
+      854
+    ]
+  },
+  {
+    "char": "胖",
+    "hex": "80D6",
+    "level": 3,
+    "pinyin": "pàng",
+    "fr": "gros, gras",
+    "audio": "audio/words/w_793.mp3",
+    "wordIds": [
+      793
+    ]
+  },
+  {
+    "char": "脏",
+    "hex": "810F",
+    "level": 3,
+    "pinyin": "zāng",
+    "fr": "viscères, entrailles",
+    "audio": "audio/words/w_963.mp3",
+    "wordIds": [
+      963
+    ]
+  },
+  {
+    "char": "脚",
+    "hex": "811A",
+    "level": 3,
+    "pinyin": "jiǎo",
+    "fr": "pied (porteur), base",
+    "audio": "audio/words/w_705.mp3",
+    "wordIds": [
+      705
+    ]
+  },
+  {
+    "char": "脸",
+    "hex": "8138",
+    "level": 3,
+    "pinyin": "liǎn",
+    "fr": "visage, face",
+    "audio": "audio/words/w_750.mp3",
+    "wordIds": [
+      750
+    ]
+  },
+  {
+    "char": "腿",
+    "hex": "817F",
+    "level": 3,
+    "pinyin": "tuǐ",
+    "fr": "jambe, cuisse",
+    "audio": "audio/words/w_864.mp3",
+    "wordIds": [
+      864
+    ]
+  },
+  {
+    "char": "般",
+    "hex": "822C",
+    "level": 3,
+    "pinyin": "ban1",
+    "fr": "sorte, genre",
+    "audio": "audio/chars/c_822C.mp3",
+    "wordIds": [
+      932
+    ]
+  },
+  {
+    "char": "船",
+    "hex": "8239",
+    "level": 3,
+    "pinyin": "chuán",
+    "fr": "bateau, navire",
+    "audio": "audio/words/w_567.mp3",
+    "wordIds": [
+      567
+    ]
+  },
+  {
+    "char": "节",
+    "hex": "8282",
+    "level": 3,
+    "pinyin": "jié",
+    "fr": "raccourcir, épargner",
+    "audio": "audio/words/w_708.mp3",
+    "wordIds": [
+      659,
+      694,
+      708,
+      710,
+      711
+    ]
+  },
+  {
+    "char": "草",
+    "hex": "8349",
+    "level": 3,
+    "pinyin": "cǎo",
+    "fr": "herbe, paille",
+    "audio": "audio/words/w_547.mp3",
+    "wordIds": [
+      547,
+      548
+    ]
+  },
+  {
+    "char": "蓝",
+    "hex": "84DD",
+    "level": 3,
+    "pinyin": "lán",
+    "fr": "bleu",
+    "audio": "audio/words/w_744.mp3",
+    "wordIds": [
+      744
+    ]
+  },
+  {
+    "char": "蕉",
+    "hex": "8549",
+    "level": 3,
+    "pinyin": "jiao1",
+    "fr": "palmier, bananier",
+    "audio": "audio/chars/c_8549.mp3",
+    "wordIds": [
+      891
+    ]
+  },
+  {
+    "char": "行",
+    "hex": "884C",
+    "level": 3,
+    "pinyin": "xíng",
+    "fr": "classe, sorte",
+    "audio": "audio/words/w_908.mp3",
+    "wordIds": [
+      543,
+      908,
+      909,
+      936,
+      937,
+      991
+    ]
+  },
+  {
+    "char": "街",
+    "hex": "8857",
+    "level": 3,
+    "pinyin": "jiē",
+    "fr": "rue",
+    "audio": "audio/words/w_707.mp3",
+    "wordIds": [
+      707
+    ]
+  },
+  {
+    "char": "衫",
+    "hex": "886B",
+    "level": 3,
+    "pinyin": "shan1",
+    "fr": "chemise, vêtement",
+    "audio": "audio/chars/c_886B.mp3",
+    "wordIds": [
+      558
+    ]
+  },
+  {
+    "char": "衬",
+    "hex": "886C",
+    "level": 3,
+    "pinyin": "chen4",
+    "fr": "chemise (dans 衬衫)",
+    "audio": "audio/chars/c_886C.mp3",
+    "wordIds": [
+      558
+    ]
+  },
+  {
+    "char": "被",
+    "hex": "88AB",
+    "level": 3,
+    "pinyin": "bèi",
+    "fr": "marqueur du passif (par)",
+    "audio": "audio/words/w_519.mp3",
+    "wordIds": [
+      519
+    ]
+  },
+  {
+    "char": "裙",
+    "hex": "88D9",
+    "level": 3,
+    "pinyin": "qun2",
+    "fr": "jupe",
+    "audio": "audio/chars/c_88D9.mp3",
+    "wordIds": [
+      812
+    ]
+  },
+  {
+    "char": "角",
+    "hex": "89D2",
+    "level": 3,
+    "pinyin": "jiǎo",
+    "fr": "rôle, acteur",
+    "audio": "audio/words/w_704.mp3",
+    "wordIds": [
+      704
+    ]
+  },
+  {
+    "char": "解",
+    "hex": "89E3",
+    "level": 3,
+    "pinyin": "xie4",
+    "fr": "représentation acrobatique (arch.)",
+    "audio": "audio/chars/c_89E3.mp3",
+    "wordIds": [
+      713,
+      757
+    ]
+  },
+  {
+    "char": "言",
+    "hex": "8A00",
+    "level": 3,
+    "pinyin": "yan2",
+    "fr": "dire, mot",
+    "audio": "audio/chars/c_8A00.mp3",
+    "wordIds": [
+      951
+    ]
+  },
+  {
+    "char": "议",
+    "hex": "8BAE",
+    "level": 3,
+    "pinyin": "yi4",
+    "fr": "discuter, débattre",
+    "audio": "audio/chars/c_8BAE.mp3",
+    "wordIds": [
+      684
+    ]
+  },
+  {
+    "char": "讲",
+    "hex": "8BB2",
+    "level": 3,
+    "pinyin": "jiǎng",
+    "fr": "parler, dire",
+    "audio": "audio/words/w_703.mp3",
+    "wordIds": [
+      703
+    ]
+  },
+  {
+    "char": "该",
+    "hex": "8BE5",
+    "level": 3,
+    "pinyin": "gāi",
+    "fr": "devoir, falloir",
+    "audio": "audio/words/w_635.mp3",
+    "wordIds": [
+      635,
+      939
+    ]
+  },
+  {
+    "char": "调",
+    "hex": "8C03",
+    "level": 3,
+    "pinyin": "tiao2",
+    "fr": "régler, accorder",
+    "audio": "audio/chars/c_8C03.mp3",
+    "wordIds": [
+      739
+    ]
+  },
+  {
+    "char": "赛",
+    "hex": "8D5B",
+    "level": 3,
+    "pinyin": "sai4",
+    "fr": "concourir, rivaliser",
+    "audio": "audio/chars/c_8D5B.mp3",
+    "wordIds": [
+      524
+    ]
+  },
+  {
+    "char": "越",
+    "hex": "8D8A",
+    "level": 3,
+    "pinyin": "yuè",
+    "fr": "excéder, passer par-dessus",
+    "audio": "audio/words/w_958.mp3",
+    "wordIds": [
+      958
+    ]
+  },
+  {
+    "char": "趣",
+    "hex": "8DA3",
+    "level": 3,
+    "pinyin": "qu4",
+    "fr": "intérêt, amusant",
+    "audio": "audio/chars/c_8DA3.mp3",
+    "wordIds": [
+      637,
+      910
+    ]
+  },
+  {
+    "char": "轻",
+    "hex": "8F7B",
+    "level": 3,
+    "pinyin": "qing1",
+    "fr": "léger, jeune",
+    "audio": "audio/chars/c_8F7B.mp3",
+    "wordIds": [
+      784
+    ]
+  },
+  {
+    "char": "较",
+    "hex": "8F83",
+    "level": 3,
+    "pinyin": "jiao4",
+    "fr": "relativement, plus",
+    "audio": "audio/chars/c_8F83.mp3",
+    "wordIds": [
+      521
+    ]
+  },
+  {
+    "char": "辆",
+    "hex": "8F86",
+    "level": 3,
+    "pinyin": "liàng",
+    "fr": "classificateur (véhicules)",
+    "audio": "audio/words/w_754.mp3",
+    "wordIds": [
+      754
+    ]
+  },
+  {
+    "char": "迎",
+    "hex": "8FCE",
+    "level": 3,
+    "pinyin": "ying2",
+    "fr": "accueillir, aller à la rencontre de",
+    "audio": "audio/chars/c_8FCE.mp3",
+    "wordIds": [
+      677
+    ]
+  },
+  {
+    "char": "迟",
+    "hex": "8FDF",
+    "level": 3,
+    "pinyin": "chi2",
+    "fr": "tard, en retard",
+    "audio": "audio/chars/c_8FDF.mp3",
+    "wordIds": [
+      561
+    ]
+  },
+  {
+    "char": "适",
+    "hex": "9002",
+    "level": 3,
+    "pinyin": "shi4",
+    "fr": "convenable, approprié",
+    "audio": "audio/chars/c_9002.mp3",
+    "wordIds": [
+      668
+    ]
+  },
+  {
+    "char": "选",
+    "hex": "9009",
+    "level": 3,
+    "pinyin": "xuǎn",
+    "fr": "choisir, sélectionner",
+    "audio": "audio/words/w_913.mp3",
+    "wordIds": [
+      913,
+      914
+    ]
+  },
+  {
+    "char": "遇",
+    "hex": "9047",
+    "level": 3,
+    "pinyin": "yu4",
+    "fr": "rencontrer, traiter",
+    "audio": "audio/chars/c_9047.mp3",
+    "wordIds": [
+      953,
+      954
+    ]
+  },
+  {
+    "char": "遍",
+    "hex": "904D",
+    "level": 3,
+    "pinyin": "biàn",
+    "fr": "fois, partout",
+    "audio": "audio/words/w_527.mp3",
+    "wordIds": [
+      527
+    ]
+  },
+  {
+    "char": "邮",
+    "hex": "90AE",
+    "level": 3,
+    "pinyin": "you2",
+    "fr": "envoyer par la poste, postal",
+    "audio": "audio/chars/c_90AE.mp3",
+    "wordIds": [
+      942,
+      945
+    ]
+  },
+  {
+    "char": "邻",
+    "hex": "90BB",
+    "level": 3,
+    "pinyin": "lin2",
+    "fr": "voisin, avoisinant",
+    "audio": "audio/chars/c_90BB.mp3",
+    "wordIds": [
+      758
+    ]
+  },
+  {
+    "char": "重",
+    "hex": "91CD",
+    "level": 3,
+    "pinyin": "chong2",
+    "fr": "répéter, à nouveau",
+    "audio": "audio/chars/c_91CD.mp3",
+    "wordIds": [
+      985
+    ]
+  },
+  {
+    "char": "铅",
+    "hex": "94C5",
+    "level": 3,
+    "pinyin": "qian1",
+    "fr": "plomb",
+    "audio": "audio/chars/c_94C5.mp3",
+    "wordIds": [
+      804
+    ]
+  },
+  {
+    "char": "银",
+    "hex": "94F6",
+    "level": 3,
+    "pinyin": "yin2",
+    "fr": "argent, monnaie",
+    "audio": "audio/chars/c_94F6.mp3",
+    "wordIds": [
+      936,
+      937
+    ]
+  },
+  {
+    "char": "锻",
+    "hex": "953B",
+    "level": 3,
+    "pinyin": "duan4",
+    "fr": "forger, s'exercer (dans 锻炼)",
+    "audio": "audio/chars/c_953B.mp3",
+    "wordIds": [
+      608
+    ]
+  },
+  {
+    "char": "闻",
+    "hex": "95FB",
+    "level": 3,
+    "pinyin": "wen2",
+    "fr": "entendre, sentir (une odeur)",
+    "audio": "audio/chars/c_95FB.mp3",
+    "wordIds": [
+      904
+    ]
+  },
+  {
+    "char": "阳",
+    "hex": "9633",
+    "level": 3,
+    "pinyin": "yang2",
+    "fr": "Yang (principe mâle opposé au Yin), Soleil",
+    "audio": "audio/chars/c_9633.mp3",
+    "wordIds": [
+      849
+    ]
+  },
+  {
+    "char": "阿",
+    "hex": "963F",
+    "level": 3,
+    "pinyin": "a1",
+    "fr": "(préfixe ou suffixe informel)",
+    "audio": "audio/chars/c_963F.mp3",
+    "wordIds": [
+      501
+    ]
+  },
+  {
+    "char": "附",
+    "hex": "9644",
+    "level": 3,
+    "pinyin": "fu4",
+    "fr": "joindre à, être près de",
+    "audio": "audio/chars/c_9644.mp3",
+    "wordIds": [
+      633
+    ]
+  },
+  {
+    "char": "除",
+    "hex": "9664",
+    "level": 3,
+    "pinyin": "chu2",
+    "fr": "excepté, à part",
+    "audio": "audio/chars/c_9664.mp3",
+    "wordIds": [
+      566
+    ]
+  },
+  {
+    "char": "难",
+    "hex": "96BE",
+    "level": 3,
+    "pinyin": "nán",
+    "fr": "difficile, ennuyeux",
+    "audio": "audio/words/w_775.mp3",
+    "wordIds": [
+      775,
+      777,
+      778,
+      781,
+      782
+    ]
+  },
+  {
+    "char": "需",
+    "hex": "9700",
+    "level": 3,
+    "pinyin": "xu1",
+    "fr": "besoin, demande",
+    "audio": "audio/chars/c_9700.mp3",
+    "wordIds": [
+      912
+    ]
+  },
+  {
+    "char": "静",
+    "hex": "9759",
+    "level": 3,
+    "pinyin": "jing4",
+    "fr": "calme, silencieux",
+    "audio": "audio/chars/c_9759.mp3",
+    "wordIds": [
+      504
+    ]
+  },
+  {
+    "char": "鞋",
+    "hex": "978B",
+    "level": 3,
+    "pinyin": "xié",
+    "fr": "chaussure, soulier",
+    "audio": "audio/words/w_901.mp3",
+    "wordIds": [
+      901
+    ]
+  },
+  {
+    "char": "音",
+    "hex": "97F3",
+    "level": 3,
+    "pinyin": "yin1",
+    "fr": "son, bruit",
+    "audio": "audio/chars/c_97F3.mp3",
+    "wordIds": [
+      831,
+      935
+    ]
+  },
+  {
+    "char": "页",
+    "hex": "9875",
+    "level": 3,
+    "pinyin": "yè",
+    "fr": "page, feuille",
+    "audio": "audio/words/w_921.mp3",
+    "wordIds": [
+      921
+    ]
+  },
+  {
+    "char": "须",
+    "hex": "987B",
+    "level": 3,
+    "pinyin": "xu1",
+    "fr": "barbe, moustache",
+    "audio": "audio/chars/c_987B.mp3",
+    "wordIds": [
+      525
+    ]
+  },
+  {
+    "char": "顾",
+    "hex": "987E",
+    "level": 3,
+    "pinyin": "gu4",
+    "fr": "regarder, prendre soin de",
+    "audio": "audio/chars/c_987E.mp3",
+    "wordIds": [
+      971
+    ]
+  },
+  {
+    "char": "风",
+    "hex": "98CE",
+    "level": 3,
+    "pinyin": "fēng",
+    "fr": "vent, rumeur",
+    "audio": "audio/words/w_629.mp3",
+    "wordIds": [
+      629
+    ]
+  },
+  {
+    "char": "饮",
+    "hex": "996E",
+    "level": 3,
+    "pinyin": "yin3",
+    "fr": "boire",
+    "audio": "audio/chars/c_996E.mp3",
+    "wordIds": [
+      938
+    ]
+  },
+  {
+    "char": "饱",
+    "hex": "9971",
+    "level": 3,
+    "pinyin": "bǎo",
+    "fr": "rassasié, assouvi",
+    "audio": "audio/words/w_515.mp3",
+    "wordIds": [
+      515
+    ]
+  },
+  {
+    "char": "饿",
+    "hex": "997F",
+    "level": 3,
+    "pinyin": "è",
+    "fr": "avoir faim, être affamé",
+    "audio": "audio/words/w_610.mp3",
+    "wordIds": [
+      610
+    ]
+  },
+  {
+    "char": "香",
+    "hex": "9999",
+    "level": 3,
+    "pinyin": "xiang1",
+    "fr": "épice, aromate",
+    "audio": "audio/chars/c_9999.mp3",
+    "wordIds": [
+      891
+    ]
+  },
+  {
+    "char": "马",
+    "hex": "9A6C",
+    "level": 3,
+    "pinyin": "mǎ",
+    "fr": "cheval, cavalier (échecs)",
+    "audio": "audio/words/w_764.mp3",
+    "wordIds": [
+      764,
+      765,
+      766
+    ]
+  },
+  {
+    "char": "骑",
+    "hex": "9A91",
+    "level": 3,
+    "pinyin": "qí",
+    "fr": "chevaucher, monter à califourchon",
+    "audio": "audio/words/w_797.mp3",
+    "wordIds": [
+      797
+    ]
+  },
+  {
+    "char": "鲜",
+    "hex": "9C9C",
+    "level": 3,
+    "pinyin": "xian3",
+    "fr": "rare",
+    "audio": "audio/chars/c_9C9C.mp3",
+    "wordIds": [
+      905
+    ]
+  },
+  {
+    "char": "黄",
+    "hex": "9EC4",
+    "level": 3,
+    "pinyin": "huang2",
+    "fr": "jaune, pornographique",
+    "audio": "audio/chars/c_9EC4.mp3",
+    "wordIds": [
+      681
+    ]
+  }
+]

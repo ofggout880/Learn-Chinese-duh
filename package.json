@@ -1,0 +1,33 @@
+{
+  "name": "learn-chinese-hsk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Application web de suivi et d'apprentissage du chinois HSK 3.0 (niveaux 1 à 3) avec fiches audio MP3, illustrations, exercices et map interactive.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "hsk-sentences-audio": "^1.2.2",
+    "jsdom": "^26.0.0",
+    "openmoji": "^17.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}

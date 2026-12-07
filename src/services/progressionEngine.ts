@@ -1,0 +1,366 @@
+import type {
+  CharOverride,
+  HskChar,
+  HskWord,
+  MasteryStatus,
+  ProfileId,
+  ProfileProgressState,
+  WordProgress,
+} from '../types/learning';
+
+export function createEmptyProfileState(profileId: ProfileId): ProfileProgressState {
+  return {
+    profileId,
+    words: {},
+    charOverrides: {},
+    sessionsCompleted: 0,
+    totalAnswers: 0,
+    totalCorrect: 0,
+    lastActiveAt: 0,
+  };
+}
+
+export function getWordProgress(state: ProfileProgressState, wordId: number): WordProgress {
+  return (
+    state.words[String(wordId)] || {
+      status: 0,
+      streak: 0,
+      correct: 0,
+      wrong: 0,
+      updatedAt: 0,
+    }
+  );
+}
+
+export function getWordStatus(state: ProfileProgressState, wordId: number): MasteryStatus {
+  return state.words[String(wordId)]?.status ?? 0;
+}
+
+/**
+ * Statut d'un caractère unique sur la Map :
+ * - Si l'utilisateur a cliqué/marqué manuellement ce caractère, utilise charOverrides[char].
+ * - Sinon, dérive le statut à partir des mots HSK qui contiennent ce caractère :
+ *   - Si le caractère existe en tant que mot à 1 caractère, prend son statut s'il est > 0.
+ *   - Sinon, prend le statut le plus avancé parmi les mots contenant ce caractère.
+ */
+export function getCharStatus(
+  state: ProfileProgressState,
+  charEntry: HskChar,
+  wordsById: Map<number, HskWord>
+): MasteryStatus {
+  const override = state.charOverrides[charEntry.char];
+  if (override) {
+    return override.status;
+  }
+
+  let singleWordStatus: MasteryStatus | null = null;
+  let maxDerived: MasteryStatus = 0;
+
+  for (const wid of charEntry.wordIds) {
+    const w = wordsById.get(wid);
+    const st = getWordStatus(state, wid);
+    if (w && w.hanzi === charEntry.char) {
+      singleWordStatus = st;
+    }
+    if (st > maxDerived) {
+      maxDerived = st;
+    }
+  }
+
+  if (singleWordStatus !== null && singleWordStatus > 0) {
+    return singleWordStatus;
+  }
+  return maxDerived;
+}
+
+/**
+ * Découverte d'une fiche (ex. dans le Parcours) :
+ * Blanc (0) -> Rouge (1). Si déjà >= 1, ne régresse pas.
+ */
+export function markWordDiscovered(
+  state: ProfileProgressState,
+  wordId: number,
+  now = Date.now()
+): ProfileProgressState {
+  const key = String(wordId);
+  const prev = getWordProgress(state, wordId);
+  if (prev.status >= 1) {
+    return state;
+  }
+  return {
+    ...state,
+    lastActiveAt: now,
+    words: {
+      ...state.words,
+      [key]: {
+        ...prev,
+        status: 1,
+        updatedAt: now,
+        manual: false,
+      },
+    },
+  };
+}
+
+/**
+ * Marquage manuel depuis la Map interactive ou la Fiche du mot :
+ * Applique directement 0 (Blanc), 1 (Rouge), 2 (Orange) ou 3 (Vert).
+ */
+export function setWordStatusManual(
+  state: ProfileProgressState,
+  wordId: number,
+  status: MasteryStatus,
+  now = Date.now()
+): ProfileProgressState {
+  const key = String(wordId);
+  const prev = getWordProgress(state, wordId);
+  const nextWord: WordProgress =
+    status === 0
+      ? {
+          status: 0,
+          streak: 0,
+          correct: 0,
+          wrong: 0,
+          updatedAt: now,
+          manual: true,
+        }
+      : {
+          ...prev,
+          status,
+          streak: status === 3 ? Math.max(prev.streak, 4) : status === 2 ? Math.max(prev.streak, 2) : Math.max(prev.streak, 0),
+          updatedAt: now,
+          manual: true,
+        };
+
+  return {
+    ...state,
+    lastActiveAt: now,
+    words: {
+      ...state.words,
+      [key]: nextWord,
+    },
+  };
+}
+
+/**
+ * Marquage manuel en lot sur la Map (ex. tout un filtre ou tout un palier).
+ */
+export function setWordsStatusBatch(
+  state: ProfileProgressState,
+  wordIds: number[],
+  status: MasteryStatus,
+  now = Date.now()
+): ProfileProgressState {
+  const nextWords = { ...state.words };
+  for (const wid of wordIds) {
+    const key = String(wid);
+    const prev = getWordProgress(state, wid);
+    nextWords[key] =
+      status === 0
+        ? { status: 0, streak: 0, correct: 0, wrong: 0, updatedAt: now, manual: true }
+        : {
+            ...prev,
+            status,
+            streak: status === 3 ? Math.max(prev.streak, 4) : status === 2 ? Math.max(prev.streak, 2) : prev.streak,
+            updatedAt: now,
+            manual: true,
+          };
+  }
+  return {
+    ...state,
+    lastActiveAt: now,
+    words: nextWords,
+  };
+}
+
+/**
+ * Marquage manuel d'un caractère unique en vue Caractères sur la Map.
+ * Met également à jour le mot à 1 caractère correspondant s'il existe dans le HSK.
+ */
+export function setCharStatusManual(
+  state: ProfileProgressState,
+  charEntry: HskChar,
+  status: MasteryStatus,
+  wordsById: Map<number, HskWord>,
+  now = Date.now()
+): ProfileProgressState {
+  let next: ProfileProgressState = {
+    ...state,
+    lastActiveAt: now,
+    charOverrides: {
+      ...state.charOverrides,
+      [charEntry.char]: { status, updatedAt: now } satisfies CharOverride,
+    },
+  };
+
+  for (const wid of charEntry.wordIds) {
+    const w = wordsById.get(wid);
+    if (w && w.hanzi === charEntry.char) {
+      next = setWordStatusManual(next, wid, status, now);
+    }
+  }
+  return next;
+}
+
+/**
+ * Enregistre le résultat d'un exercice sur un mot :
+ * - Bonne réponse :
+ *   - streak + 1, correct + 1
+ *   - streak >= 4 -> Vert (3)
+ *   - streak >= 2 -> Orange (2)
+ *   - sinon -> Rouge (1)
+ *   - Si le mot avait une erreur récente, 2 bonnes réponses consécutives le résolvent.
+ * - Mauvaise réponse :
+ *   - streak = 0, wrong + 1, lastErrorAt = now
+ *   - Vert (3) redescend doucement en Orange (2)
+ *   - Blanc (0) passe en Rouge (1)
+ *   - Rouge (1) ou Orange (2) reste à son palier actuel
+ */
+export function recordExerciseAnswer(
+  state: ProfileProgressState,
+  wordId: number,
+  isCorrect: boolean,
+  now = Date.now()
+): { nextState: ProfileProgressState; prevStatus: MasteryStatus; nextStatus: MasteryStatus } {
+  const key = String(wordId);
+  const prev = getWordProgress(state, wordId);
+  const prevStatus = prev.status;
+
+  let nextWord: WordProgress;
+
+  if (isCorrect) {
+    const nextStreak = prev.streak + 1;
+    const nextCorrect = prev.correct + 1;
+    let nextStatus: MasteryStatus = prevStatus;
+
+    if (prevStatus === 3) {
+      nextStatus = 3;
+    } else if (nextStreak >= 4) {
+      nextStatus = 3;
+    } else if (nextStreak >= 2) {
+      nextStatus = Math.max(prevStatus, 2) as MasteryStatus;
+    } else {
+      nextStatus = Math.max(prevStatus, 1) as MasteryStatus;
+    }
+
+    const resolvedErrorAt =
+      prev.lastErrorAt && nextStreak >= 2 && (!prev.resolvedErrorAt || prev.resolvedErrorAt < prev.lastErrorAt)
+        ? now
+        : prev.resolvedErrorAt;
+
+    nextWord = {
+      ...prev,
+      status: nextStatus,
+      streak: nextStreak,
+      correct: nextCorrect,
+      updatedAt: now,
+      resolvedErrorAt,
+      manual: false,
+    };
+  } else {
+    const nextStatus: MasteryStatus =
+      prevStatus === 3 ? 2 : prevStatus === 0 ? 1 : prevStatus;
+
+    nextWord = {
+      ...prev,
+      status: nextStatus,
+      streak: 0,
+      wrong: prev.wrong + 1,
+      lastErrorAt: now,
+      updatedAt: now,
+      manual: false,
+    };
+  }
+
+  return {
+    prevStatus,
+    nextStatus: nextWord.status,
+    nextState: {
+      ...state,
+      totalAnswers: state.totalAnswers + 1,
+      totalCorrect: state.totalCorrect + (isCorrect ? 1 : 0),
+      lastActiveAt: now,
+      words: {
+        ...state.words,
+        [key]: nextWord,
+      },
+    },
+  };
+}
+
+export function incrementCompletedSessions(
+  state: ProfileProgressState,
+  now = Date.now()
+): ProfileProgressState {
+  return {
+    ...state,
+    sessionsCompleted: state.sessionsCompleted + 1,
+    lastActiveAt: now,
+  };
+}
+
+/**
+ * Retourne les IDs des mots ayant une erreur non encore résolue par 2 bonnes réponses consécutives.
+ */
+export function getActiveErrorWordIds(state: ProfileProgressState): number[] {
+  const result: Array<{ id: number; ts: number }> = [];
+  for (const [idStr, wp] of Object.entries(state.words)) {
+    if (wp.lastErrorAt && (!wp.resolvedErrorAt || wp.resolvedErrorAt < wp.lastErrorAt)) {
+      result.push({ id: Number(idStr), ts: wp.lastErrorAt });
+    }
+  }
+  result.sort((a, b) => b.ts - a.ts);
+  return result.map((r) => r.id);
+}
+
+/**
+ * Fusion Offline-First / Cloud :
+ * Pour chaque mot et chaque caractère surchargé, garde l'entrée ayant le updatedAt le plus récent.
+ */
+export function mergeProfileStates(
+  local: ProfileProgressState,
+  remote: ProfileProgressState
+): ProfileProgressState {
+  const mergedWords: Record<string, WordProgress> = { ...remote.words };
+  for (const [wid, lWord] of Object.entries(local.words)) {
+    const rWord = mergedWords[wid];
+    if (!rWord || lWord.updatedAt >= rWord.updatedAt) {
+      mergedWords[wid] = lWord;
+    }
+  }
+
+  const mergedChars: Record<string, CharOverride> = { ...remote.charOverrides };
+  for (const [ch, lChar] of Object.entries(local.charOverrides)) {
+    const rChar = mergedChars[ch];
+    if (!rChar || lChar.updatedAt >= rChar.updatedAt) {
+      mergedChars[ch] = lChar;
+    }
+  }
+
+  return {
+    profileId: local.profileId,
+    words: mergedWords,
+    charOverrides: mergedChars,
+    sessionsCompleted: Math.max(local.sessionsCompleted, remote.sessionsCompleted),
+    totalAnswers: Math.max(local.totalAnswers, remote.totalAnswers),
+    totalCorrect: Math.max(local.totalCorrect, remote.totalCorrect),
+    lastActiveAt: Math.max(local.lastActiveAt, remote.lastActiveAt),
+  };
+}
+
+export interface StatusCounts {
+  0: number;
+  1: number;
+  2: number;
+  3: number;
+  total: number;
+}
+
+export function countWordStatuses(words: HskWord[], state: ProfileProgressState): StatusCounts {
+  const counts: StatusCounts = { 0: 0, 1: 0, 2: 0, 3: 0, total: words.length };
+  for (const w of words) {
+    const st = getWordStatus(state, w.id);
+    counts[st] += 1;
+  }
+  return counts;
+}

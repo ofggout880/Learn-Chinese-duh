@@ -1,0 +1,90 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Papier & Bambou (by request) · scope: app · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S5 R5 V4 · weakest: P, dashboard counters stay strictly functional with zero decorative telemetry; signature is the 1,000-word color-coded HSK map */
+
+:root {
+  /* Papier & Bambou — surfaces & encre */
+  --color-paper-bg: #f5f0e6;
+  --color-paper-surface: #fcfbf8;
+  --color-paper-subtle: #ece5d5;
+  --color-paper-hover: #e5ddc9;
+  --color-tile-unlearned: #fffdf9;
+  --color-ink: #1d1c19;
+  --color-ink-secondary: #545047;
+  --color-ink-muted: #706a5e;
+  --color-border: #d6cebd;
+  --color-border-strong: #b2a78f;
+  --color-backdrop: rgba(29, 28, 25, 0.55);
+
+  /* Accent principal Bambou */
+  --color-accent: #1f6f4a;
+  --color-accent-hover: #17573a;
+  --color-accent-soft: #e4f2ea;
+  --color-accent-ink: #fffdf9;
+  --color-accent-strong: #10422b;
+  --color-focus: #1d4ed8;
+
+  /* Accent secondaire Profil Agathe / Sceau */
+  --color-seal: #b34232;
+  --color-seal-soft: #fbeae7;
+  --color-seal-ink: #7a2317;
+
+  /* 4 statuts stricts de maîtrise (Blanc / Rouge / Orange / Vert) */
+  --color-status-white-bg: #fffdf9;
+  --color-status-white-border: #bfb6a1;
+  --color-status-white-ink: #1d1c19;
+
+  --color-status-red-bg: #fdeceb;
+  --color-status-red: #c8372d;
+  --color-status-red-border: #d96b63;
+  --color-status-red-ink: #7f1d18;
+
+  --color-status-orange-bg: #fef3dc;
+  --color-status-orange: #c96a08;
+  --color-status-orange-border: #e0983c;
+  --color-status-orange-ink: #783b05;
+
+  --color-status-green-bg: #e6f5ec;
+  --color-status-green: #1f7a4c;
+  --color-status-green-border: #4ea578;
+  --color-status-green-ink: #10492c;
+
+  /* Typographie */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-hanzi: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Songti SC", "Microsoft YaHei", sans-serif;
+
+  /* Échelle typographique */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.125rem;
+  --text-hanzi-lg: 3.25rem;
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Rayons & Ombres */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(29, 28, 25, 0.06);
+  --shadow-md: 0 8px 24px rgba(29, 28, 25, 0.1);
+
+  /* Animation */
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Géométrie */
+  --container-max: 1320px;
+  --header-height: 60px;
+}
