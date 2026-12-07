@@ -83,11 +83,11 @@ export function DashboardView({
       <div className="page-head">
         <div>
           <h1 className="page-title">Tableau de bord de {profileName}</h1>
-          <p className="page-desc">
+          <p className="page-desc desktop-only">
             Suivi personnel HSK 3.0 (1 000 mots officiels répartis sur les niveaux 1, 2 et 3).
           </p>
         </div>
-        <div className="toolbar-row">
+        <div className="toolbar-row dashboard-cta-row">
           <button type="button" className="btn btn-primary" onClick={() => onNavigateTab('parcours')}>
             <BookOpen size={16} />
             <span>Continuer le parcours</span>
@@ -104,7 +104,46 @@ export function DashboardView({
         </div>
       </div>
 
-      <section className="stats-strip" aria-label="Compteurs globaux">
+      <section className="mobile-only mobile-essential-wrap" aria-label="Essentiel mobile">
+        <div className="surface-panel mobile-essential-panel">
+          <div className="level-row-head">
+            <strong className="tabular-num">{globalCounts[3]} / 1 000 mots connus</strong>
+            <span className="tabular-num page-desc">
+              {accuracy}% précision ({progress.sessionsCompleted} sessions)
+            </span>
+          </div>
+          <div
+            className="meter-track"
+            role="progressbar"
+            aria-valuenow={Math.round((globalCounts[3] / 1000) * 100)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div className="meter-fill" style={{ transform: `scaleX(${globalCounts[3] / 1000})` }} />
+          </div>
+        </div>
+
+        <div className="mobile-status-quad" aria-label="Résumé des statuts">
+          <div className="mobile-quad-cell status-3">
+            <span className="mobile-quad-val">{globalCounts[3]}</span>
+            <span className="mobile-quad-lbl">Connus</span>
+          </div>
+          <div className="mobile-quad-cell status-2">
+            <span className="mobile-quad-val">{globalCounts[2]}</span>
+            <span className="mobile-quad-lbl">En cours</span>
+          </div>
+          <div className="mobile-quad-cell status-1">
+            <span className="mobile-quad-val">{globalCounts[1]}</span>
+            <span className="mobile-quad-lbl">Découverts</span>
+          </div>
+          <div className="mobile-quad-cell status-0">
+            <span className="mobile-quad-val">{globalCounts[0]}</span>
+            <span className="mobile-quad-lbl">À voir</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-strip desktop-only" aria-label="Compteurs globaux">
         <div className="stat-cell status-3">
           <div className="stat-value">{globalCounts[3]}</div>
           <div className="stat-label">{STATUS_LABELS[3]}</div>
@@ -145,13 +184,14 @@ export function DashboardView({
                 <div className="level-row-head">
                   <span className="level-name">HSK {st.level}</span>
                   <span className="tabular-num page-desc">
-                    {st.known} / {st.words.length} connus (cumulé {cumulKnown} / {cumulTarget})
+                    {st.known} / {st.words.length} connus
+                    <span className="desktop-only"> (cumulé {cumulKnown} / {cumulTarget})</span>
                   </span>
                 </div>
                 <div className="meter-track" role="progressbar" aria-valuenow={Math.round(st.pctKnown * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <div className="meter-fill" style={{ transform: `scaleX(${st.pctKnown})` }} />
                 </div>
-                <div className="toolbar-row section-gap">
+                <div className="toolbar-row level-actions-row">
                   <button
                     type="button"
                     className="btn btn-sm"
@@ -162,7 +202,7 @@ export function DashboardView({
                   </button>
                   <button
                     type="button"
-                    className="btn btn-sm"
+                    className="btn btn-sm desktop-only"
                     onClick={() => onNavigateTab('map')}
                   >
                     <Grid3X3 size={14} />
@@ -183,7 +223,34 @@ export function DashboardView({
             <ArrowRight size={14} />
           </button>
         </div>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="mobile-cat-list mobile-only">
+          {categoryRows.map(({ cat, counts, ratio }) => (
+            <div key={cat.id} className="mobile-cat-row">
+              <div className="mobile-cat-info">
+                <div className="mobile-cat-top">
+                  <strong>{cat.short}</strong>
+                  <span className="tabular-num page-desc">
+                    {counts[3]} / {counts.total} connus
+                  </span>
+                </div>
+                <div className="meter-track">
+                  <div className="meter-fill" style={{ transform: `scaleX(${ratio})` }} />
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() =>
+                  onLaunchQuiz({ type: 'category', categoryId: cat.id, level: 'all' }, 'mix')
+                }
+              >
+                Quiz
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="desktop-only" style={{ overflowX: 'auto' }}>
           <table className="category-table">
             <thead>
               <tr>
@@ -229,10 +296,10 @@ export function DashboardView({
       </section>
 
       <section className="surface-panel section-gap" aria-label="Liste des mots appris">
-        <div className="level-row-head">
+        <div className="level-row-head mobile-stack-head">
           <h2 className="section-heading">Mes mots par statut</h2>
-          <div className="toolbar-row">
-            <div className="seg-group" role="group" aria-label="Filtrer par statut">
+          <div className="toolbar-row mobile-full-toolbar">
+            <div className="seg-group mobile-seg-3" role="group" aria-label="Filtrer par statut">
               <button
                 type="button"
                 className={`seg-btn ${wordFilter === 'learned' ? 'is-active' : ''}`}
@@ -257,7 +324,7 @@ export function DashboardView({
             </div>
             <input
               type="search"
-              className="input-control"
+              className="input-control mobile-search-full"
               placeholder="Filtrer (hanzi, pinyin, français)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}

@@ -15,6 +15,11 @@ import { countWordStatuses, getActiveStudyNotes, getWordStatus } from '../servic
 import type { QuizFormatFilter, QuizSource } from '../services/quizGenerator';
 import type { HskLevel, HskUnit, MasteryStatus, ProfileProgressState } from '../types/learning';
 
+export function getUnitPalierCode(unit: HskUnit): string {
+  const match = unit.id.match(/-(\d+)$/);
+  return `P${match ? match[1] : '1'}`;
+}
+
 interface ParcoursViewProps {
   progress: ProfileProgressState;
   onDiscoverWord: (wordId: number) => void;
@@ -111,13 +116,19 @@ export function ParcoursView({
 
     return (
       <div className="flashcard-stage">
-        <div className="toolbar-row">
+        <div className="toolbar-row flashcard-topbar">
           <button type="button" className="btn btn-sm" onClick={() => setActiveUnit(null)}>
             <ArrowLeft size={15} />
-            <span>Retour aux paliers</span>
+            <span>
+              Retour<span className="desktop-only"> aux paliers</span>
+            </span>
           </button>
-          <span className="page-desc">
-            HSK {activeUnit.level} / {activeUnit.title} ({cardIndex + 1} sur {unitWords.length})
+          <span className="page-desc flashcard-progress-text tabular-num">
+            <span className="desktop-only">
+              HSK {activeUnit.level} / {activeUnit.title} (
+            </span>
+            {cardIndex + 1} sur {unitWords.length}
+            <span className="desktop-only">)</span>
           </span>
           <button type="button" className="btn btn-sm" onClick={() => onOpenNotes()}>
             <BookMarked size={14} />
@@ -129,7 +140,9 @@ export function ParcoursView({
             onClick={() => onLaunchQuiz({ type: 'unit', unitId: activeUnit.id }, 'mix')}
           >
             <Play size={14} />
-            <span>Tester ce palier</span>
+            <span>
+              Tester<span className="desktop-only"> ce palier</span>
+            </span>
           </button>
         </div>
 
@@ -227,7 +240,7 @@ export function ParcoursView({
             </div>
           )}
 
-          <div className="divider-band level-row-head">
+          <div className="divider-band level-row-head flashcard-nav-row">
             <button
               type="button"
               className="btn"
@@ -285,7 +298,7 @@ export function ParcoursView({
       <div className="page-head">
         <div>
           <h1 className="page-title">Parcours & Fiches thématiques</h1>
-          <p className="page-desc">
+          <p className="page-desc desktop-only">
             Découvre les mots HSK 1, 2 et 3 palier par palier avec leur image, piste MP3, décomposition et phrase d’exemple avant de passer aux exercices.
           </p>
         </div>
@@ -295,8 +308,8 @@ export function ParcoursView({
         </button>
       </div>
 
-      <div className="toolbar-row">
-        <div className="seg-group" role="group" aria-label="Niveau HSK">
+      <div className="toolbar-row parcours-filter-row">
+        <div className="seg-group parcours-level-seg" role="group" aria-label="Niveau HSK">
           {([1, 2, 3] as HskLevel[]).map((lvl) => (
             <button
               key={lvl}
@@ -304,7 +317,10 @@ export function ParcoursView({
               className={`seg-btn ${selectedLevel === lvl ? 'is-active' : ''}`}
               onClick={() => setSelectedLevel(lvl)}
             >
-              HSK {lvl} ({lvl === 1 ? '300' : lvl === 2 ? '+200' : '+500'} mots)
+              HSK {lvl}
+              <span className="desktop-only">
+                {' '}({lvl === 1 ? '300' : lvl === 2 ? '+200' : '+500'} mots)
+              </span>
             </button>
           ))}
         </div>
@@ -324,7 +340,46 @@ export function ParcoursView({
         </select>
       </div>
 
-      <div className="units-grid">
+      <div className="units-tiles-mobile mobile-only" aria-label="Grille rapide des paliers">
+        {units.map((unit) => {
+          const words = getWordsForUnit(unit.id);
+          const counts = countWordStatuses(words, progress);
+          const ratio = words.length ? counts[3] / words.length : 0;
+          const cat = categoriesById.get(unit.categoryId);
+          const palierCode = getUnitPalierCode(unit);
+          const isMastered = words.length > 0 && counts[3] === words.length;
+          const isStarted = counts[1] + counts[2] + counts[3] > 0;
+
+          return (
+            <button
+              key={unit.id}
+              type="button"
+              className={`unit-tile-btn ${isMastered ? 'is-mastered' : isStarted ? 'is-started' : ''}`}
+              aria-label={`HSK ${unit.level} ${cat ? cat.short : unit.title} ${palierCode} (${counts[3]} sur ${words.length} connus)`}
+              onClick={() => {
+                setActiveUnit(unit);
+                setCardIndex(0);
+              }}
+            >
+              <span className="unit-tile-top">
+                <span className="unit-tile-lvl">HSK {unit.level}</span>
+                <span className="unit-tile-code">{palierCode}</span>
+              </span>
+              <strong className="unit-tile-cat">{cat ? cat.short : unit.title}</strong>
+              <span className="unit-tile-bottom">
+                <span className="unit-tile-ratio tabular-num">
+                  {counts[3]}/{words.length}
+                </span>
+                <span className="meter-track unit-tile-meter">
+                  <span className="meter-fill" style={{ transform: `scaleX(${ratio})` }} />
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="units-grid desktop-only">
         {units.map((unit) => {
           const words = getWordsForUnit(unit.id);
           const counts = countWordStatuses(words, progress);

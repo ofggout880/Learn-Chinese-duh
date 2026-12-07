@@ -1,4 +1,4 @@
-import { BookOpen, Cloud, CloudOff, Compass, Grid3X3, LayoutDashboard, RefreshCw, Target, User } from 'lucide-react';
+import { BookMarked, BookOpen, Cloud, CloudOff, Compass, Grid3X3, LayoutDashboard, RefreshCw, Target, User } from 'lucide-react';
 import type { SyncStateStatus } from '../services/syncService';
 import type { AppTab, ProfileId } from '../types/learning';
 
@@ -9,13 +9,15 @@ interface AppHeaderProps {
   onProfileChange: (profile: ProfileId) => void;
   syncStatus: SyncStateStatus;
   onOpenSyncModal: () => void;
+  notesCount: number;
+  onOpenNotes: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof LayoutDashboard }> = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'parcours', label: 'Parcours & Fiches', icon: BookOpen },
-  { id: 'exercices', label: 'Exercices', icon: Target },
-  { id: 'map', label: 'Map HSK', icon: Grid3X3 },
+const NAV_ITEMS: Array<{ id: AppTab; label: string; mobileLabel: string; icon: typeof LayoutDashboard }> = [
+  { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Dashboard', icon: LayoutDashboard },
+  { id: 'parcours', label: 'Parcours & Fiches', mobileLabel: 'Parcours', icon: BookOpen },
+  { id: 'exercices', label: 'Exercices', mobileLabel: 'Exercices', icon: Target },
+  { id: 'map', label: 'Map HSK', mobileLabel: 'Map', icon: Grid3X3 },
 ];
 
 export function AppHeader({
@@ -25,6 +27,8 @@ export function AppHeader({
   onProfileChange,
   syncStatus,
   onOpenSyncModal,
+  notesCount,
+  onOpenNotes,
 }: AppHeaderProps) {
   const syncLabel =
     syncStatus === 'synced'
@@ -82,7 +86,7 @@ export function AppHeader({
                 onClick={() => onProfileChange('matthieu')}
                 aria-pressed={activeProfile === 'matthieu'}
               >
-                <User size={14} aria-hidden="true" />
+                <User size={14} className="profile-btn-icon" aria-hidden="true" />
                 <span>Matthieu</span>
               </button>
               <button
@@ -91,15 +95,27 @@ export function AppHeader({
                 onClick={() => onProfileChange('agathe')}
                 aria-pressed={activeProfile === 'agathe'}
               >
-                <Compass size={14} aria-hidden="true" />
+                <Compass size={14} className="profile-btn-icon" aria-hidden="true" />
                 <span>Agathe</span>
               </button>
             </div>
 
             <button
               type="button"
+              className="sync-btn mobile-only-inline"
+              onClick={onOpenNotes}
+              aria-label={`Ouvrir mes fiches de notes (${notesCount})`}
+              title="Ouvrir mes petites fiches de notes"
+            >
+              <BookMarked size={15} aria-hidden="true" />
+              <span className="tabular-num">{notesCount}</span>
+            </button>
+
+            <button
+              type="button"
               className={syncClass}
               onClick={onOpenSyncModal}
+              aria-label={syncLabel}
               title="Configurer ou vérifier la synchronisation Supabase"
             >
               {syncStatus === 'syncing' ? (
@@ -109,7 +125,7 @@ export function AppHeader({
               ) : (
                 <Cloud size={15} aria-hidden="true" />
               )}
-              <span>{syncLabel}</span>
+              <span className="sync-btn-text">{syncLabel}</span>
             </button>
           </div>
         </div>
@@ -127,7 +143,7 @@ export function AppHeader({
               aria-current={activeTab === item.id ? 'page' : undefined}
             >
               <Icon size={18} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span className="mobile-nav-label">{item.mobileLabel}</span>
             </button>
           );
         })}

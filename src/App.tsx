@@ -196,6 +196,8 @@ export function App() {
       : getCharStatus(currentProgress, detailTarget.charEntry, wordsById)
     : 0;
 
+  const activeNotes = getActiveStudyNotes(currentProgress);
+
   return (
     <div className="app-shell">
       <AppHeader
@@ -205,6 +207,8 @@ export function App() {
         onProfileChange={handleProfileChange}
         syncStatus={syncStatus}
         onOpenSyncModal={() => setSyncModalOpen(true)}
+        notesCount={activeNotes.length}
+        onOpenNotes={() => handleOpenNotesDrawer()}
       />
 
       <main className="app-main">
@@ -310,7 +314,7 @@ export function App() {
       />
 
       <StudyNotesDrawer
-        notes={getActiveStudyNotes(currentProgress)}
+        notes={activeNotes}
         open={notesDrawerOpen}
         selectedNoteId={selectedNoteId}
         onOpenChange={setNotesDrawerOpen}

@@ -200,6 +200,10 @@ export function ExercisesView({
               <span>Rejouer mes erreurs ({wrongOutcomes.length})</span>
             </button>
           )}
+          <button type="button" className="btn" onClick={() => onOpenNotes()}>
+            <BookMarked size={15} />
+            <span>Fiches ({notes.length})</span>
+          </button>
         </div>
       </div>
     );
@@ -209,9 +213,13 @@ export function ExercisesView({
     const ratio = (qIndex + (answeredCorrect !== null ? 1 : 0)) / questions.length;
     return (
       <div className="quiz-shell">
-        <div className="level-row-head">
+        <div className="level-row-head quiz-top-bar">
           <button type="button" className="btn btn-sm" onClick={() => setQuestions([])}>
             Quitter la session
+          </button>
+          <button type="button" className="btn btn-sm" onClick={() => onOpenNotes()}>
+            <BookMarked size={14} />
+            <span>Fiches ({notes.length})</span>
           </button>
           <span className="tabular-num page-desc">
             Question {qIndex + 1} sur {questions.length}
