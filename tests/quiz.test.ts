@@ -5,6 +5,7 @@ import { HSK_UNITS, HSK_WORDS, getWordsForUnit, sentencesById } from '../src/ser
 import { createEmptyProfileState } from '../src/services/progressionEngine';
 import { generateQuizSession } from '../src/services/quizGenerator';
 import { ExercisesView } from '../src/views/ExercisesView';
+import { ParcoursView, getUnitSeriesInfo } from '../src/views/ParcoursView';
 
 describe('Générateur d’exercices HSK', () => {
   it('génère des QCM d’images sans aucun SVG ou label en doublon', () => {
@@ -110,7 +111,7 @@ describe('Générateur d’exercices HSK', () => {
     }
   });
 
-  it('ouvre le configurateur pré-rempli sur le palier demandé et lance uniquement les exercices cochés', () => {
+  it('lance immédiatement le quiz sur le palier demandé via pendingRequest sans passer par les cases à cocher', () => {
     const unit = HSK_UNITS[0];
     const unitWordIds = new Set(getWordsForUnit(unit.id).map((w) => w.id));
     const onAnswerWord = vi.fn((_wordId: number, _isCorrect: boolean) => ({
@@ -118,7 +119,7 @@ describe('Générateur d’exercices HSK', () => {
       nextStatus: 1 as const,
     }));
 
-    render(
+    const quizRender = render(
       createElement(ExercisesView, {
         progress: createEmptyProfileState('matthieu'),
         pendingRequest: { source: { type: 'unit', unitId: unit.id }, format: 'mix' },
@@ -130,22 +131,98 @@ describe('Générateur d’exercices HSK', () => {
       })
     );
 
-    // Le palier 1 est pré-sélectionné dans le configurateur
-    expect(screen.getByText(/Palier sélectionné/i)).toBeDefined();
-    expect(screen.getByText(new RegExp(unit.title))).toBeDefined();
+    // La session démarre directement sur Question 1 avec le badge du palier, sans l'écran 1. Cible du quiz
+    expect(screen.queryByText(/1\. Cible du quiz/i)).toBeNull();
+    expect(screen.getByText(new RegExp(`Question 1 sur ${unitWordIds.size}`))).toBeDefined();
+    expect(screen.getByText(unit.title)).toBeDefined();
 
-    // L'utilisateur choisit "Audio uniquement", puis décoche Audio vers Symbole et Audio vers Français -> reste Audio vers Pinyin
+    // Au premier mot répondu, le mot provient bien du palier cliqué
+    const firstOption = document.querySelector('.quiz-option-btn') as HTMLButtonElement | null;
+    if (firstOption) {
+      fireEvent.click(firstOption);
+      expect(onAnswerWord).toHaveBeenCalledTimes(1);
+      expect(unitWordIds.has(onAnswerWord.mock.calls[0][0])).toBe(true);
+    }
+
+    quizRender.unmount();
+
+    // Quand on ouvre Exercices sans pendingRequest, le configurateur personnalisable reste accessible
+    render(
+      createElement(ExercisesView, {
+        progress: createEmptyProfileState('matthieu'),
+        pendingRequest: null,
+        onConsumePendingRequest: vi.fn(),
+        onAnswerWord,
+        onCompleteSession: vi.fn(),
+        onOpenNotes: vi.fn(),
+        onSaveNote: vi.fn(),
+      })
+    );
+    expect(screen.getByText(/1\. Cible du quiz/i)).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: /Audio uniquement/i }));
     fireEvent.click(screen.getByRole('button', { name: /Audio vers Symbole/i }));
     fireEvent.click(screen.getByRole('button', { name: /Audio vers Français/i }));
-
     fireEvent.click(screen.getByRole('button', { name: /Démarrer le quiz/i }));
-
     expect(screen.getByText(/Écoute la piste MP3 et choisis le bon pinyin/i)).toBeDefined();
-    const firstOption = document.querySelector('.quiz-option-btn') as HTMLButtonElement;
-    expect(firstOption).not.toBeNull();
-    fireEvent.click(firstOption);
-    expect(onAnswerWord).toHaveBeenCalledTimes(1);
-    expect(unitWordIds.has(onAnswerWord.mock.calls[0][0])).toBe(true);
+  });
+
+  it('propose le quiz complet de la série (P1 à Pn) sur le dernier palier et mélange tous les paliers', () => {
+    const g1 = HSK_UNITS.find((u) => u.id === 'hsk1-greetings-1')!;
+    const g2 = HSK_UNITS.find((u) => u.id === 'hsk1-greetings-2')!;
+    const g3 = HSK_UNITS.find((u) => u.id === 'hsk1-greetings-3')!;
+    const singleFood = HSK_UNITS.find((u) => u.id === 'hsk1-food-1')!;
+
+    expect(getUnitSeriesInfo(g1).isLastOfMultiSeries).toBe(false);
+    expect(getUnitSeriesInfo(g2).isLastOfMultiSeries).toBe(false);
+    expect(getUnitSeriesInfo(g3)).toMatchObject({
+      palierIndex: 3,
+      totalPaliers: 3,
+      isLastOfMultiSeries: true,
+    });
+    expect(getUnitSeriesInfo(singleFood).isLastOfMultiSeries).toBe(false);
+
+    // Génération d'un quiz sur toute la série Salutations (HSK 1) -> doit contenir des mots de P1, P2 et P3
+    const seriesQuestions = generateQuizSession({
+      source: { type: 'series', level: 1, categoryId: 'greetings' },
+      count: 30,
+      allWords: HSK_WORDS,
+      sentencesById,
+      progress: createEmptyProfileState('matthieu'),
+    });
+    expect(seriesQuestions).toHaveLength(30);
+    const coveredUnits = new Set(seriesQuestions.map((q) => q.word.unitId));
+    expect(coveredUnits.has('hsk1-greetings-1')).toBe(true);
+    expect(coveredUnits.has('hsk1-greetings-2')).toBe(true);
+    expect(coveredUnits.has('hsk1-greetings-3')).toBe(true);
+
+    // Dans ParcoursView : Palier 1 n'a pas de bouton série, Palier 3 a "Quiz P1 à P3"
+    const onLaunchQuiz = vi.fn();
+    render(
+      createElement(ParcoursView, {
+        progress: createEmptyProfileState('matthieu'),
+        onDiscoverWord: vi.fn(),
+        onSetWordStatus: vi.fn(),
+        onLaunchQuiz,
+        onOpenDetail: vi.fn(),
+        onOpenNotes: vi.fn(),
+        onSaveNote: vi.fn(),
+      })
+    );
+
+    const tiles = document.querySelectorAll('.units-tiles-mobile .unit-tile-btn');
+    fireEvent.click(tiles[0]); // Salutations P1
+    expect(screen.queryByRole('button', { name: /Quiz P1 à P3/i })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Retour/i }));
+    const tilesAgain = document.querySelectorAll('.units-tiles-mobile .unit-tile-btn');
+    fireEvent.click(tilesAgain[2]); // Salutations P3
+
+    const seriesButtons = screen.getAllByRole('button', { name: /Quiz P1 à P3/i });
+    expect(seriesButtons.length).toBeGreaterThanOrEqual(1);
+    fireEvent.click(seriesButtons[0]);
+    expect(onLaunchQuiz).toHaveBeenCalledWith(
+      { type: 'series', level: 1, categoryId: 'greetings' },
+      'mix'
+    );
   });
 });

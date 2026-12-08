@@ -164,6 +164,11 @@ export function ExercisesView({
         setSelectedUnitId(source.unitId);
       }
       setLengthMode('unit-all');
+    } else if (source.type === 'series') {
+      setSourceMode('level');
+      setSelectedLevel(source.level);
+      setSelectedThemeIds([source.categoryId]);
+      if (lengthMode === 'unit-all') setLengthMode('30');
     } else if (source.type === 'category') {
       setSourceMode('level');
       setSelectedLevel(source.level);
@@ -186,17 +191,38 @@ export function ExercisesView({
       if (lengthMode === 'unit-all') setLengthMode('10');
     }
 
-    if (reqFormat === 'audio') {
-      setSelectedExercises(['audio-to-pinyin', 'audio-to-hanzi', 'audio-to-fr']);
-    } else if (reqFormat === 'images') {
-      setSelectedExercises(['images']);
-    } else if (reqFormat === 'vocab') {
-      setSelectedExercises(['hanzi-to-pinyin', 'hanzi-to-fr', 'fr-to-hanzi']);
-    } else if (reqFormat === 'sentences') {
-      setSelectedExercises(['sentence-cloze', 'sentence-order']);
+    const resolvedExercises: SelectableExerciseId[] =
+      reqFormat === 'audio'
+        ? ['audio-to-pinyin', 'audio-to-hanzi', 'audio-to-fr']
+        : reqFormat === 'images'
+          ? ['images']
+          : reqFormat === 'vocab'
+            ? ['hanzi-to-pinyin', 'hanzi-to-fr', 'fr-to-hanzi']
+            : reqFormat === 'sentences'
+              ? ['sentence-cloze', 'sentence-order']
+              : ALL_SELECTABLE_EXERCISES;
+
+    setSelectedExercises(resolvedExercises);
+    const kindsToRun = expandSelectableExercises(resolvedExercises);
+    const compatible = selectSourceWords(source, HSK_WORDS, progress).filter((w) =>
+      kindsToRun.some((k) => isWordCompatibleWithKind(w, k))
+    );
+
+    const autoCount =
+      source.type === 'unit'
+        ? compatible.length
+        : source.type === 'series'
+          ? Math.min(compatible.length, 30)
+          : source.type === 'errors'
+            ? Math.min(compatible.length, 20)
+            : Math.min(compatible.length, 15);
+
+    if (compatible.length > 0 && autoCount > 0) {
+      startSession(source, reqFormat, autoCount, kindsToRun);
+    } else {
+      setQuestions([]);
     }
 
-    setQuestions([]);
     try {
       if (!/jsdom/i.test(window.navigator.userAgent)) {
         window.scrollTo?.({ top: 0 });
@@ -372,12 +398,30 @@ export function ExercisesView({
 
   if (currentQuestion) {
     const ratio = (qIndex + (answeredCorrect !== null ? 1 : 0)) / questions.length;
+    const activeSource = lastSessionConfig?.source;
+    const activeSourceLabel = activeSource
+      ? activeSource.type === 'unit'
+        ? unitsById.get(activeSource.unitId)?.title || 'Palier'
+        : activeSource.type === 'series'
+          ? `Série ${categoriesById.get(activeSource.categoryId)?.short || activeSource.categoryId} (HSK ${activeSource.level})`
+          : activeSource.type === 'errors'
+            ? 'Erreurs passées'
+            : activeSource.type === 'category'
+              ? categoriesById.get(activeSource.categoryId)?.short || 'Thème'
+              : activeSource.type === 'level'
+                ? activeSource.level === 'all'
+                  ? 'HSK 1 à 3'
+                  : `HSK ${activeSource.level}`
+                : 'Mes acquis'
+      : null;
+
     return (
       <div className="quiz-shell">
         <div className="level-row-head quiz-top-bar">
           <button type="button" className="btn btn-sm" onClick={() => setQuestions([])}>
             Quitter la session
           </button>
+          {activeSourceLabel && <span className="status-badge">{activeSourceLabel}</span>}
           <span className="tabular-num page-desc">
             Question {qIndex + 1} sur {questions.length}
           </span>

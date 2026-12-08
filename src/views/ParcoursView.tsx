@@ -20,6 +20,25 @@ export function getUnitPalierCode(unit: HskUnit): string {
   return `P${match ? match[1] : '1'}`;
 }
 
+export function getUnitSeriesInfo(unit: HskUnit): {
+  seriesUnits: HskUnit[];
+  palierIndex: number;
+  totalPaliers: number;
+  isLastOfMultiSeries: boolean;
+} {
+  const seriesUnits = HSK_UNITS.filter(
+    (u) => u.level === unit.level && u.categoryId === unit.categoryId
+  );
+  const idx = seriesUnits.findIndex((u) => u.id === unit.id);
+  const totalPaliers = seriesUnits.length;
+  return {
+    seriesUnits,
+    palierIndex: idx >= 0 ? idx + 1 : 1,
+    totalPaliers,
+    isLastOfMultiSeries: totalPaliers >= 2 && idx === totalPaliers - 1,
+  };
+}
+
 interface ParcoursViewProps {
   progress: ProfileProgressState;
   onDiscoverWord: (wordId: number) => void;
@@ -83,6 +102,8 @@ export function ParcoursView({
     const sentence = getSentenceForWord(currentWord);
     const chars = getWordChars(currentWord);
     const cat = categoriesById.get(currentWord.categoryId);
+    const palierCode = getUnitPalierCode(activeUnit);
+    const seriesInfo = getUnitSeriesInfo(activeUnit);
 
     const handleAddWordToNote = () => {
       const existing = activeNotes.find((n) => n.categoryId === currentWord.categoryId);
@@ -137,9 +158,25 @@ export function ParcoursView({
           >
             <Play size={14} />
             <span>
-              Tester<span className="desktop-only"> ce palier</span>
+              Quiz <span className="mobile-only-inline">{palierCode}</span>
+              <span className="desktop-only">ce palier</span>
             </span>
           </button>
+          {seriesInfo.isLastOfMultiSeries && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() =>
+                onLaunchQuiz(
+                  { type: 'series', level: activeUnit.level, categoryId: activeUnit.categoryId },
+                  'mix'
+                )
+              }
+            >
+              <Play size={14} />
+              <span>Quiz P1 à P{seriesInfo.totalPaliers}</span>
+            </button>
+          )}
         </div>
 
         <article className="surface-panel">
@@ -267,6 +304,29 @@ export function ParcoursView({
               </button>
             )}
           </div>
+
+          {seriesInfo.isLastOfMultiSeries && (
+            <div className="divider-band level-row-head">
+              <span className="page-desc">
+                Fin de série ({cat ? cat.short : activeUnit.title} P1 à P{seriesInfo.totalPaliers})
+              </span>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() =>
+                  onLaunchQuiz(
+                    { type: 'series', level: activeUnit.level, categoryId: activeUnit.categoryId },
+                    'mix'
+                  )
+                }
+              >
+                <Play size={14} />
+                <span>
+                  Quiz complet {cat ? cat.short : activeUnit.title} (P1 à P{seriesInfo.totalPaliers})
+                </span>
+              </button>
+            </div>
+          )}
         </article>
 
         <section className="surface-panel section-gap" aria-label="Tous les mots de ce palier">
@@ -378,6 +438,7 @@ export function ParcoursView({
           const counts = countWordStatuses(words, progress);
           const ratio = words.length ? counts[3] / words.length : 0;
           const cat = categoriesById.get(unit.categoryId);
+          const seriesInfo = getUnitSeriesInfo(unit);
 
           return (
             <article key={unit.id} className="unit-card">
@@ -417,6 +478,21 @@ export function ParcoursView({
                     <Play size={14} />
                     <span>Quiz</span>
                   </button>
+                  {seriesInfo.isLastOfMultiSeries && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() =>
+                        onLaunchQuiz(
+                          { type: 'series', level: unit.level, categoryId: unit.categoryId },
+                          'mix'
+                        )
+                      }
+                    >
+                      <Play size={14} />
+                      <span>Quiz P1 à P{seriesInfo.totalPaliers}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

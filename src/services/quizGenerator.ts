@@ -3,6 +3,7 @@ import { getActiveErrorWordIds, getWordStatus } from './progressionEngine';
 
 export type QuizSource =
   | { type: 'unit'; unitId: string }
+  | { type: 'series'; level: HskLevel; categoryId: string }
   | { type: 'category'; categoryId: string; level: HskLevel | 'all' }
   | { type: 'level'; level: HskLevel | 'all'; categoryIds?: string[] }
   | { type: 'errors' }
@@ -242,6 +243,9 @@ export function selectSourceWords(
 ): HskWord[] {
   if (source.type === 'unit') {
     return allWords.filter((w) => w.unitId === source.unitId);
+  }
+  if (source.type === 'series') {
+    return allWords.filter((w) => w.level === source.level && w.categoryId === source.categoryId);
   }
   if (source.type === 'category') {
     return allWords.filter(
@@ -493,14 +497,44 @@ export function generateQuizSession(params: {
     pool = compatiblePool;
   }
 
-  // Prioritize words that are not yet Green (3), or recent errors, while keeping variety
-  const sortedPool = shuffle(pool).sort((a, b) => {
-    const sa = getWordStatus(progress, a.id);
-    const sb = getWordStatus(progress, b.id);
-    const weightA = sa === 1 || sa === 2 ? 0 : sa === 0 ? 1 : 2;
-    const weightB = sb === 1 || sb === 2 ? 0 : sb === 0 ? 1 : 2;
-    return weightA - weightB;
-  });
+  const sortByPriority = (list: HskWord[]) =>
+    shuffle(list).sort((a, b) => {
+      const sa = getWordStatus(progress, a.id);
+      const sb = getWordStatus(progress, b.id);
+      const weightA = sa === 1 || sa === 2 ? 0 : sa === 0 ? 1 : 2;
+      const weightB = sb === 1 || sb === 2 ? 0 : sb === 0 ? 1 : 2;
+      return weightA - weightB;
+    });
+
+  let sortedPool: HskWord[];
+  if (source.type === 'series') {
+    // Répartition round-robin équilibrée entre tous les paliers P1..Pn de la série
+    const byUnit = new Map<string, HskWord[]>();
+    for (const w of pool) {
+      const bucket = byUnit.get(w.unitId) || [];
+      bucket.push(w);
+      byUnit.set(w.unitId, bucket);
+    }
+    const buckets = Array.from(byUnit.keys())
+      .sort()
+      .map((uidKey) => sortByPriority(byUnit.get(uidKey)!));
+    sortedPool = [];
+    let idxInBucket = 0;
+    while (sortedPool.length < pool.length) {
+      let pushed = false;
+      for (const b of buckets) {
+        if (idxInBucket < b.length) {
+          sortedPool.push(b[idxInBucket]);
+          pushed = true;
+        }
+      }
+      if (!pushed) break;
+      idxInBucket += 1;
+    }
+  } else {
+    // Prioritize words that are not yet Green (3), or recent errors, while keeping variety
+    sortedPool = sortByPriority(pool);
+  }
 
   const chosenWords: HskWord[] = [];
   for (let i = 0; i < count; i += 1) {
