@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HSK_CHARS, HSK_SENTENCES, HSK_UNITS, HSK_WORDS, sentencesById } from '../src/services/hskCatalog';
@@ -57,5 +57,30 @@ describe('Intégrité du dataset HSK 3.0 (niveaux 1 à 3)', () => {
       expect(existsSync(mp3), `MP3 phrase manquant: ${s.audio}`).toBe(true);
       expect(statSync(mp3).size).toBeGreaterThan(700);
     }
+  });
+
+  it('fournit des icônes PNG iPhone / PWA valides et un manifeste référencés dans index.html', () => {
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+    expect(html).toContain('./apple-touch-icon.png');
+    expect(html).toContain('./icon-192.png');
+    expect(html).toContain('./manifest.webmanifest');
+
+    for (const file of ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
+      const fullPath = resolve(PUBLIC_DIR, file);
+      expect(existsSync(fullPath), `${file} manquant`).toBe(true);
+      const buf = readFileSync(fullPath);
+      expect(buf.length).toBeGreaterThan(1000);
+      // Signature PNG: 89 50 4E 47
+      expect(buf[0]).toBe(0x89);
+      expect(buf[1]).toBe(0x50);
+      expect(buf[2]).toBe(0x4e);
+      expect(buf[3]).toBe(0x47);
+    }
+
+    const manifestPath = resolve(PUBLIC_DIR, 'manifest.webmanifest');
+    expect(existsSync(manifestPath)).toBe(true);
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    expect(manifest.short_name).toBe('Carnet HSK');
+    expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
   });
 });
