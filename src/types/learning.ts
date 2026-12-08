@@ -61,6 +61,31 @@ export interface HskUnit {
   wordIds: number[];
 }
 
+export interface HskDialogueTurn {
+  label: string;
+  hanzi: string;
+  pinyin: string;
+  fr: string;
+}
+
+export interface HskDialogueDistractor {
+  hanzi: string;
+  pinyin: string;
+  fr: string;
+}
+
+export interface HskDialogue {
+  id: string;
+  level: HskLevel;
+  categoryId: string;
+  contextFr: string;
+  speakerA: HskDialogueTurn;
+  speakerB: HskDialogueTurn;
+  missingTurn: 'A' | 'B';
+  distractors: [HskDialogueDistractor, HskDialogueDistractor, HskDialogueDistractor];
+  wordIds: number[];
+}
+
 export type SkillAxis = 'comp' | 'listen' | 'prod' | 'ctx';
 
 export interface SkillStat {
@@ -75,6 +100,7 @@ export interface WordProgress {
   correct: number;
   wrong: number;
   updatedAt: number;
+  nextReviewAt?: number;
   lastErrorAt?: number;
   resolvedErrorAt?: number;
   manual?: boolean;

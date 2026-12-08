@@ -208,6 +208,16 @@ export function setCharStatusManual(
   return next;
 }
 
+export function computeNextReviewIntervalMs(streak: number): number {
+  if (streak <= 0) return 0;
+  if (streak === 1) return 4 * 3600_000;
+  if (streak === 2) return 16 * 3600_000;
+  if (streak === 3) return 2 * 86400_000;
+  if (streak === 4) return 5 * 86400_000;
+  if (streak === 5) return 12 * 86400_000;
+  return 25 * 86400_000;
+}
+
 /**
  * Enregistre le résultat d'un exercice sur un mot :
  * - Bonne réponse :
@@ -282,6 +292,7 @@ export function recordExerciseAnswer(
       streak: nextStreak,
       correct: nextCorrect,
       updatedAt: now,
+      nextReviewAt: now + computeNextReviewIntervalMs(nextStreak),
       resolvedErrorAt,
       manual: false,
       ...(nextSkills ? { skills: nextSkills } : {}),
@@ -298,6 +309,7 @@ export function recordExerciseAnswer(
       wrong: prev.wrong + 1,
       lastErrorAt: now,
       updatedAt: now,
+      nextReviewAt: now,
       manual: false,
       ...(nextSkills ? { skills: nextSkills } : {}),
       ...(nextRecentKinds ? { recentKinds: nextRecentKinds } : {}),
@@ -343,6 +355,45 @@ export function getActiveErrorWordIds(state: ProfileProgressState): number[] {
   }
   result.sort((a, b) => b.ts - a.ts);
   return result.map((r) => r.id);
+}
+
+function hasActiveError(wp: WordProgress): boolean {
+  return Boolean(wp.lastErrorAt && (!wp.resolvedErrorAt || wp.resolvedErrorAt < wp.lastErrorAt));
+}
+
+export function isWordDueForReview(
+  state: ProfileProgressState,
+  wordId: number,
+  now = Date.now()
+): boolean {
+  const wp = state.words[String(wordId)];
+  if (!wp || wp.status === 0) return false;
+  if (hasActiveError(wp)) return true;
+  if (typeof wp.nextReviewAt === 'number' && wp.nextReviewAt > 0) {
+    return wp.nextReviewAt <= now;
+  }
+  return wp.status === 1 || wp.status === 2;
+}
+
+export function getDueReviewWordIds(state: ProfileProgressState, now = Date.now()): number[] {
+  const due: Array<{ id: number; hasErr: boolean; errTs: number; dueTs: number }> = [];
+  for (const [idStr, wp] of Object.entries(state.words)) {
+    const wid = Number(idStr);
+    if (!isWordDueForReview(state, wid, now)) continue;
+    const err = hasActiveError(wp);
+    due.push({
+      id: wid,
+      hasErr: err,
+      errTs: wp.lastErrorAt || 0,
+      dueTs: wp.nextReviewAt ?? 0,
+    });
+  }
+  due.sort((a, b) => {
+    if (a.hasErr !== b.hasErr) return a.hasErr ? -1 : 1;
+    if (a.hasErr && b.hasErr) return b.errTs - a.errTs;
+    return a.dueTs - b.dueTs;
+  });
+  return due.map((item) => item.id);
 }
 
 /**

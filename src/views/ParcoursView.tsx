@@ -162,6 +162,18 @@ export function ParcoursView({
               <span className="desktop-only">ce palier</span>
             </span>
           </button>
+          {activeUnit.order > 1 && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() =>
+                onLaunchQuiz({ type: 'unit', unitId: activeUnit.id, interleave: true }, 'mix')
+              }
+            >
+              <Play size={14} />
+              <span>Quiz + rappel</span>
+            </button>
+          )}
           {seriesInfo.isLastOfMultiSeries && (
             <button
               type="button"
@@ -478,6 +490,18 @@ export function ParcoursView({
                     <Play size={14} />
                     <span>Quiz</span>
                   </button>
+                  {unit.order > 1 && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() =>
+                        onLaunchQuiz({ type: 'unit', unitId: unit.id, interleave: true }, 'mix')
+                      }
+                    >
+                      <Play size={14} />
+                      <span>Quiz + rappel</span>
+                    </button>
+                  )}
                   {seriesInfo.isLastOfMultiSeries && (
                     <button
                       type="button"

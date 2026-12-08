@@ -1,12 +1,27 @@
-import type { HskLevel, HskSentence, HskWord, ProfileProgressState } from '../types/learning';
-import { getActiveErrorWordIds, getWordProgress, getWordStatus } from './progressionEngine';
+import { HSK_DIALOGUES } from '../data/hskDialogues';
+import unitsRaw from '../data/hskUnits.json';
+import type {
+  HskDialogue,
+  HskLevel,
+  HskSentence,
+  HskUnit,
+  HskWord,
+  ProfileProgressState,
+} from '../types/learning';
+import {
+  getActiveErrorWordIds,
+  getDueReviewWordIds,
+  getWordProgress,
+  getWordStatus,
+} from './progressionEngine';
 import { SKILL_BY_KIND } from './skillAxes';
 
 export type QuizSource =
-  | { type: 'unit'; unitId: string }
+  | { type: 'unit'; unitId: string; interleave?: boolean }
   | { type: 'series'; level: HskLevel; categoryId: string }
   | { type: 'category'; categoryId: string; level: HskLevel | 'all' }
   | { type: 'level'; level: HskLevel | 'all'; categoryIds?: string[] }
+  | { type: 'due' }
   | { type: 'errors' }
   | { type: 'review' };
 
@@ -26,7 +41,8 @@ export type QuestionKind =
   | 'pair-match'
   | 'char-build'
   | 'tone-pick'
-  | 'true-false';
+  | 'true-false'
+  | 'dialogue';
 
 export type SelectableExerciseId =
   | 'audio-to-pinyin'
@@ -41,7 +57,8 @@ export type SelectableExerciseId =
   | 'pair-match'
   | 'char-build'
   | 'tone-pick'
-  | 'true-false';
+  | 'true-false'
+  | 'dialogue';
 
 export interface SelectableExerciseMeta {
   id: SelectableExerciseId;
@@ -129,6 +146,12 @@ export const EXERCISE_TYPE_CATALOG: SelectableExerciseMeta[] = [
     desc: 'Vérifier rapidement une traduction ou un pinyin proposé',
     kinds: ['true-false'],
   },
+  {
+    id: 'dialogue',
+    label: 'Mini-dialogues',
+    desc: 'Choisir la bonne réplique dans un échange du quotidien',
+    kinds: ['dialogue'],
+  },
 ];
 
 export const ALL_SELECTABLE_EXERCISES: SelectableExerciseId[] = EXERCISE_TYPE_CATALOG.map((item) => item.id);
@@ -197,6 +220,8 @@ export interface QuizQuestion {
     proposed: string;
     isTrue: boolean;
   };
+  // For dialogue
+  dialogue?: HskDialogue;
 }
 
 const TONE_VOWEL_GROUPS: string[][] = [
@@ -588,7 +613,8 @@ function buildSentenceOrderQuestion(
 export function selectSourceWords(
   source: QuizSource,
   allWords: HskWord[],
-  progress: ProfileProgressState
+  progress: ProfileProgressState,
+  now = Date.now()
 ): HskWord[] {
   if (source.type === 'unit') {
     return allWords.filter((w) => w.unitId === source.unitId);
@@ -609,6 +635,10 @@ export function selectSourceWords(
     }
     return byLevel;
   }
+  if (source.type === 'due') {
+    const dueIds = new Set(getDueReviewWordIds(progress, now));
+    return allWords.filter((w) => dueIds.has(w.id));
+  }
   if (source.type === 'errors') {
     const errIds = new Set(getActiveErrorWordIds(progress));
     return allWords.filter((w) => errIds.has(w.id));
@@ -618,6 +648,66 @@ export function selectSourceWords(
   return active.length > 0 ? active : allWords.filter((w) => w.level === 1);
 }
 
+export function selectPreviousUnitWords(
+  unitId: string,
+  allWords: HskWord[],
+  allUnits?: HskUnit[]
+): { sameTheme: HskWord[]; otherEarlier: HskWord[] } {
+  const units = allUnits || (unitsRaw as HskUnit[]);
+  const targetUnit = units.find((u) => u.id === unitId);
+  if (!targetUnit || targetUnit.order <= 1) {
+    return { sameTheme: [], otherEarlier: [] };
+  }
+
+  const earlierUnits = units.filter((u) => u.order < targetUnit.order);
+  const earlierIds = new Set(earlierUnits.map((u) => u.id));
+  const sameThemeIds = new Set(
+    earlierUnits.filter((u) => u.categoryId === targetUnit.categoryId).map((u) => u.id)
+  );
+
+  const sameTheme: HskWord[] = [];
+  const otherEarlier: HskWord[] = [];
+  for (const w of allWords) {
+    if (sameThemeIds.has(w.unitId)) {
+      sameTheme.push(w);
+    } else if (earlierIds.has(w.unitId)) {
+      otherEarlier.push(w);
+    }
+  }
+  return { sameTheme, otherEarlier };
+}
+
+export function buildWordDialogueIndex(
+  words: HskWord[],
+  dialogues: HskDialogue[]
+): Map<number, HskDialogue[]> {
+  const index = new Map<number, HskDialogue[]>();
+
+  for (const word of words) {
+    const list: HskDialogue[] = [];
+    const seen = new Set<string>();
+    const wordCharLen = Array.from(word.hanzi).length;
+
+    for (const d of dialogues) {
+      if (seen.has(d.id)) continue;
+      const matchesId = d.wordIds.includes(word.id);
+      const missingText = d.missingTurn === 'A' ? d.speakerA.hanzi : d.speakerB.hanzi;
+      const matchesMissing =
+        d.level <= word.level && wordCharLen >= 2 && missingText.includes(word.hanzi);
+      if (matchesId || matchesMissing) {
+        list.push(d);
+        seen.add(d.id);
+      }
+    }
+
+    index.set(word.id, list);
+  }
+
+  return index;
+}
+
+const defaultDialogueIndexCache = new WeakMap<HskWord[], Map<number, HskDialogue[]>>();
+
 function isSentenceOrderEligible(sent: HskSentence): boolean {
   const nonEmptyCount = sent.tokens.filter((t) => t.word.trim().length > 0).length;
   return nonEmptyCount >= 2 && nonEmptyCount <= 12;
@@ -626,7 +716,8 @@ function isSentenceOrderEligible(sent: HskSentence): boolean {
 function isKindApplicableToWord(
   kind: QuestionKind,
   word: HskWord,
-  sentences: HskSentence[]
+  sentences: HskSentence[],
+  dialogues: HskDialogue[] = []
 ): boolean {
   if (kind === 'image-to-hanzi' || kind === 'hanzi-to-image') {
     return Boolean(word.illustration);
@@ -643,7 +734,49 @@ function isKindApplicableToWord(
   if (kind === 'tone-pick') {
     return parsePinyinSyllables(word) !== null;
   }
+  if (kind === 'dialogue') {
+    return dialogues.length > 0;
+  }
   return true;
+}
+
+function buildDialogueQuestion(
+  uid: string,
+  word: HskWord,
+  dialogue: HskDialogue,
+  hidePinyin: boolean
+): QuizQuestion {
+  const givenTurn = dialogue.missingTurn === 'A' ? dialogue.speakerB : dialogue.speakerA;
+  const targetTurn = dialogue.missingTurn === 'A' ? dialogue.speakerA : dialogue.speakerB;
+
+  const options: QuizOption[] = shuffle([
+    {
+      id: `${dialogue.id}-ok`,
+      label: targetTurn.hanzi,
+      sublabel: `${targetTurn.pinyin} — ${targetTurn.fr}`,
+      isCorrect: true,
+    },
+    ...dialogue.distractors.map((d, idx) => ({
+      id: `${dialogue.id}-d${idx}`,
+      label: d.hanzi,
+      sublabel: `${d.pinyin} — ${d.fr}`,
+      isCorrect: false,
+    })),
+  ]);
+
+  return {
+    uid,
+    kind: 'dialogue',
+    word,
+    promptTitle:
+      dialogue.missingTurn === 'B'
+        ? 'Choisis la meilleure réponse dans ce dialogue'
+        : 'Choisis la réplique qui amorce cet échange',
+    promptMain: givenTurn.hanzi,
+    ...(hidePinyin ? { hintPinyin: givenTurn.pinyin } : { promptSub: givenTurn.pinyin }),
+    dialogue,
+    options,
+  };
 }
 
 function buildPairMatchQuestion(
@@ -855,13 +988,17 @@ function buildQuestionByKind(
   sent: HskSentence | undefined,
   pool: HskWord[],
   allWords: HskWord[],
-  hidePinyin: boolean
+  hidePinyin: boolean,
+  dialogue?: HskDialogue
 ): QuizQuestion | null {
   if (kind === 'sentence-cloze' && sent) {
     return buildClozeQuestion(uid, word, sent, pool, allWords);
   }
   if (kind === 'sentence-order' && sent) {
     return buildSentenceOrderQuestion(uid, word, sent);
+  }
+  if (kind === 'dialogue' && dialogue) {
+    return buildDialogueQuestion(uid, word, dialogue, hidePinyin);
   }
   if (kind === 'pair-match') {
     return buildPairMatchQuestion(uid, word, pool, allWords);
@@ -1044,7 +1181,9 @@ export function generateQuizSession(params: {
   allWords: HskWord[];
   sentencesById: Map<string, HskSentence>;
   sentencesByWordId?: Map<number, HskSentence[]>;
+  dialoguesByWordId?: Map<number, HskDialogue[]>;
   progress: ProfileProgressState;
+  now?: number;
 }): QuizQuestion[] {
   const {
     source,
@@ -1054,10 +1193,21 @@ export function generateQuizSession(params: {
     allWords,
     sentencesById,
     sentencesByWordId,
+    dialoguesByWordId,
     progress,
+    now = Date.now(),
   } = params;
-  let pool = selectSourceWords(source, allWords, progress);
+  let pool = selectSourceWords(source, allWords, progress, now);
   if (pool.length === 0) return [];
+
+  let resolvedDialoguesMap = dialoguesByWordId;
+  if (!resolvedDialoguesMap) {
+    resolvedDialoguesMap = defaultDialogueIndexCache.get(allWords);
+    if (!resolvedDialoguesMap) {
+      resolvedDialoguesMap = buildWordDialogueIndex(allWords, HSK_DIALOGUES);
+      defaultDialogueIndexCache.set(allWords, resolvedDialoguesMap);
+    }
+  }
 
   const getCandidateSentences = (word: HskWord): HskSentence[] => {
     const indexed = sentencesByWordId?.get(word.id);
@@ -1069,41 +1219,58 @@ export function generateQuizSession(params: {
     return [];
   };
 
+  const getCandidateDialogues = (word: HskWord): HskDialogue[] => {
+    return resolvedDialoguesMap?.get(word.id) || [];
+  };
+
   const hasCustomKinds = Boolean(enabledKinds && enabledKinds.length > 0);
   const customOnlyImages =
     hasCustomKinds &&
     enabledKinds!.every((k) => k === 'image-to-hanzi' || k === 'hanzi-to-image');
 
-  if (format === 'images' || customOnlyImages) {
-    const imgPool = pool.filter((w) => Boolean(w.illustration));
-    if (imgPool.length > 0) pool = imgPool;
-    else if (customOnlyImages) return [];
-  }
+  const filterCompatible = (list: HskWord[], strictImages: boolean): HskWord[] => {
+    let filtered = list;
+    if (format === 'images' || customOnlyImages) {
+      const imgList = filtered.filter((w) => Boolean(w.illustration));
+      if (imgList.length > 0) filtered = imgList;
+      else if (strictImages || customOnlyImages) return [];
+    }
+    if (hasCustomKinds) {
+      filtered = filtered.filter((w) =>
+        enabledKinds!.some((k) =>
+          isKindApplicableToWord(k, w, getCandidateSentences(w), getCandidateDialogues(w))
+        )
+      );
+    }
+    return filtered;
+  };
 
-  // Filter pool to words that can produce at least one requested custom kind
-  if (hasCustomKinds) {
-    const compatiblePool = pool.filter((w) => {
-      const candidates = getCandidateSentences(w);
-      return enabledKinds!.some((k) => isKindApplicableToWord(k, w, candidates));
-    });
-    if (compatiblePool.length === 0) return [];
-    pool = compatiblePool;
-  }
+  pool = filterCompatible(pool, customOnlyImages);
+  if (pool.length === 0) return [];
 
-  const now = Date.now();
   const cooldownMs = 20 * 60 * 1000;
+  const getSrsRank = (w: HskWord) => {
+    const p = getWordProgress(progress, w.id);
+    const s = p.status;
+    const isDue = !p.nextReviewAt || p.nextReviewAt <= now;
+    let tier = 2;
+    if (s === 1 || s === 2) {
+      tier = isDue ? 0 : 3;
+    } else if (s === 3) {
+      tier = p.nextReviewAt && p.nextReviewAt <= now ? 1 : 4;
+    }
+    const cool = p.updatedAt > 0 && now - p.updatedAt < cooldownMs ? 1 : 0;
+    return { tier, cool, nextRev: p.nextReviewAt || 0 };
+  };
+
   const sortByPriority = (list: HskWord[]) =>
     shuffle(list).sort((a, b) => {
-      const pa = getWordProgress(progress, a.id);
-      const pb = getWordProgress(progress, b.id);
-      const sa = pa.status;
-      const sb = pb.status;
-      const weightA = sa === 1 || sa === 2 ? 0 : sa === 0 ? 1 : 2;
-      const weightB = sb === 1 || sb === 2 ? 0 : sb === 0 ? 1 : 2;
-      if (weightA !== weightB) return weightA - weightB;
-      const coolA = pa.updatedAt > 0 && now - pa.updatedAt < cooldownMs ? 1 : 0;
-      const coolB = pb.updatedAt > 0 && now - pb.updatedAt < cooldownMs ? 1 : 0;
-      return coolA - coolB;
+      const ra = getSrsRank(a);
+      const rb = getSrsRank(b);
+      if (ra.tier !== rb.tier) return ra.tier - rb.tier;
+      if (ra.cool !== rb.cool) return ra.cool - rb.cool;
+      if (ra.tier >= 3 && ra.nextRev !== rb.nextRev) return ra.nextRev - rb.nextRev;
+      return 0;
     });
 
   let sortedPool: HskWord[];
@@ -1132,16 +1299,53 @@ export function generateQuizSession(params: {
       idxInBucket += 1;
     }
   } else {
-    // Prioritize words that are not yet Green (3), or recent errors, while keeping variety
     sortedPool = sortByPriority(pool);
   }
 
   const chosenWords: HskWord[] = [];
-  for (let i = 0; i < sortedPool.length && chosenWords.length < count; i += 1) {
-    chosenWords.push(sortedPool[i]);
+  let repeatPool = pool;
+
+  if (source.type === 'unit' && source.interleave) {
+    const { sameTheme, otherEarlier } = selectPreviousUnitWords(source.unitId, allWords);
+    const compatSame = filterCompatible(sameTheme, format === 'images' || customOnlyImages);
+    const compatOther = filterCompatible(otherEarlier, format === 'images' || customOnlyImages);
+    const reviewCandidates = [
+      ...sortByPriority(compatSame),
+      ...sortByPriority(compatOther.filter((w) => getWordStatus(progress, w.id) >= 1)),
+      ...sortByPriority(compatOther.filter((w) => getWordStatus(progress, w.id) === 0)),
+    ];
+
+    if (reviewCandidates.length > 0) {
+      const baseReviewQuota = Math.min(
+        reviewCandidates.length,
+        Math.max(1, Math.round(count * 0.3))
+      );
+      const reviewQuota =
+        sortedPool.length < count
+          ? Math.min(reviewCandidates.length, Math.max(baseReviewQuota, count - sortedPool.length))
+          : baseReviewQuota;
+      const primaryQuota = Math.max(1, count - reviewQuota);
+      const primarySlice = sortedPool.slice(0, primaryQuota);
+      const reviewSlice = reviewCandidates.slice(0, reviewQuota);
+      const mixedTail = shuffle([...primarySlice.slice(1), ...reviewSlice]);
+
+      if (primarySlice.length > 0) {
+        chosenWords.push(primarySlice[0], ...mixedTail);
+      } else {
+        chosenWords.push(...mixedTail);
+      }
+      repeatPool = [...pool, ...reviewSlice];
+    }
   }
-  while (chosenWords.length < count && pool.length > 0) {
-    const round = shuffle(pool);
+
+  if (chosenWords.length === 0) {
+    for (let i = 0; i < sortedPool.length && chosenWords.length < count; i += 1) {
+      chosenWords.push(sortedPool[i]);
+    }
+  }
+
+  while (chosenWords.length < count && repeatPool.length > 0) {
+    const round = shuffle(repeatPool);
     if (
       round.length >= 2 &&
       chosenWords.length > 0 &&
@@ -1159,6 +1363,7 @@ export function generateQuizSession(params: {
   const kindCountInSession = new Map<QuestionKind, number>();
   const usedPairs = new Set<string>();
   const usedSentenceIds = new Set<string>();
+  const usedDialogueIds = new Set<string>();
   let prevKind: QuestionKind | null = null;
 
   const pickSentenceForKind = (
@@ -1183,15 +1388,25 @@ export function generateQuizSession(params: {
     return (word.sentenceId ? sentencesById.get(word.sentenceId) : undefined) || candidates[0];
   };
 
+  const pickDialogueForWord = (dialogues: HskDialogue[]): HskDialogue | undefined => {
+    if (dialogues.length === 0) return undefined;
+    const unused = dialogues.filter((d) => !usedDialogueIds.has(d.id));
+    const list = unused.length > 0 ? unused : dialogues;
+    return list[Math.floor(Math.random() * list.length)];
+  };
+
   for (let i = 0; i < chosenWords.length; i += 1) {
     const word = chosenWords[i];
     const uid = `q-${i}-${word.id}-${Math.random().toString(36).slice(2, 7)}`;
     const candidates = getCandidateSentences(word);
+    const dialogueCandidates = getCandidateDialogues(word);
     const hidePinyin = getWordStatus(progress, word.id) >= 2;
 
     let allowedKinds: QuestionKind[] = [];
     if (hasCustomKinds) {
-      allowedKinds = enabledKinds!.filter((k) => isKindApplicableToWord(k, word, candidates));
+      allowedKinds = enabledKinds!.filter((k) =>
+        isKindApplicableToWord(k, word, candidates, dialogueCandidates)
+      );
     } else if (format === 'images') {
       if (word.illustration) allowedKinds.push('image-to-hanzi', 'hanzi-to-image');
       else allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi');
@@ -1207,6 +1422,9 @@ export function generateQuizSession(params: {
       }
       if (candidates.some((s) => isSentenceOrderEligible(s))) {
         allowedKinds.push('sentence-order');
+      }
+      if (dialogueCandidates.length > 0) {
+        allowedKinds.push('dialogue');
       }
       if (allowedKinds.length === 0) allowedKinds.push('hanzi-to-fr');
     } else {
@@ -1229,6 +1447,9 @@ export function generateQuizSession(params: {
       }
       if (candidates.some((s) => isSentenceOrderEligible(s))) {
         allowedKinds.push('sentence-order');
+      }
+      if (dialogueCandidates.length > 0) {
+        allowedKinds.push('dialogue');
       }
     }
 
@@ -1267,7 +1488,18 @@ export function generateQuizSession(params: {
     let q: QuizQuestion | null = null;
     for (const candidateKind of rankedKinds) {
       const chosenSent = pickSentenceForKind(candidateKind, word, candidates);
-      q = buildQuestionByKind(candidateKind, uid, word, chosenSent, pool, allWords, hidePinyin);
+      const chosenDialogue =
+        candidateKind === 'dialogue' ? pickDialogueForWord(dialogueCandidates) : undefined;
+      q = buildQuestionByKind(
+        candidateKind,
+        uid,
+        word,
+        chosenSent,
+        pool,
+        allWords,
+        hidePinyin,
+        chosenDialogue
+      );
       if (q) break;
     }
 
@@ -1284,6 +1516,9 @@ export function generateQuizSession(params: {
       prevKind = q.kind;
       if ((q.kind === 'sentence-cloze' || q.kind === 'sentence-order') && q.sentence) {
         usedSentenceIds.add(q.sentence.id);
+      }
+      if (q.kind === 'dialogue' && q.dialogue) {
+        usedDialogueIds.add(q.dialogue.id);
       }
     }
   }

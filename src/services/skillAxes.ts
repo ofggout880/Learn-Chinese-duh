@@ -18,7 +18,7 @@ export const SKILL_LABELS: Record<SkillAxis, { label: string; desc: string }> = 
   },
   ctx: {
     label: 'Contexte',
-    desc: 'Compléter une phrase à trous ou remettre les mots d’une phrase dans l’ordre',
+    desc: 'Compléter une phrase, remettre ses mots dans l’ordre ou répondre à un mini-dialogue',
   },
 };
 
@@ -37,6 +37,7 @@ export const SKILL_BY_KIND: Record<QuestionKind, SkillAxis> = {
   'tone-pick': 'prod',
   'sentence-cloze': 'ctx',
   'sentence-order': 'ctx',
+  dialogue: 'ctx',
 };
 
 export const KNOWN_QUESTION_KINDS: QuestionKind[] = Object.keys(SKILL_BY_KIND) as QuestionKind[];

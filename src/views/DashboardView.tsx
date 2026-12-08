@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, BookOpen, Grid3X3, Play } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, Clock, Grid3X3, Play } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { DetailTarget } from '../components/WordDetailModal';
 import { CATEGORIES, HSK_WORDS } from '../services/hskCatalog';
@@ -6,6 +6,7 @@ import {
   computeSkillCoverage,
   countWordStatuses,
   getActiveErrorWordIds,
+  getDueReviewWordIds,
   getWordStatus,
 } from '../services/progressionEngine';
 import type { QuizFormatFilter, QuizSource } from '../services/quizGenerator';
@@ -39,6 +40,7 @@ export function DashboardView({
 
   const globalCounts = useMemo(() => countWordStatuses(HSK_WORDS, progress), [progress]);
   const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
+  const dueIds = useMemo(() => getDueReviewWordIds(progress), [progress]);
 
   const levelStats = useMemo(() => {
     return ([1, 2, 3] as HskLevel[]).map((lvl) => {
@@ -101,6 +103,15 @@ export function DashboardView({
           </button>
           <button
             type="button"
+            className="btn"
+            disabled={dueIds.length === 0}
+            onClick={() => onLaunchQuiz({ type: 'due' }, 'mix')}
+          >
+            <Clock size={16} />
+            <span>À réviser ({dueIds.length})</span>
+          </button>
+          <button
+            type="button"
             className="btn desktop-only"
             disabled={errorIds.length === 0}
             onClick={() => onLaunchQuiz({ type: 'errors' }, 'mix')}
@@ -128,6 +139,18 @@ export function DashboardView({
           >
             <div className="meter-fill" style={{ transform: `scaleX(${globalCounts[3] / 1000})` }} />
           </div>
+          {dueIds.length > 0 && (
+            <div style={{ marginTop: 10 }}>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => onLaunchQuiz({ type: 'due' }, 'mix')}
+              >
+                <Clock size={14} />
+                <span>Réviser mes mots dus ({dueIds.length})</span>
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="mobile-status-quad" aria-label="Résumé des statuts">

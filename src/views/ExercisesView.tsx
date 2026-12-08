@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, Clock, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
@@ -7,6 +7,7 @@ import {
   HSK_UNITS,
   HSK_WORDS,
   categoriesById,
+  dialoguesByWordId,
   getWordChars,
   getWordsForUnit,
   sentencesById,
@@ -17,6 +18,7 @@ import {
   countWordStatuses,
   getActiveErrorWordIds,
   getActiveStudyNotes,
+  getDueReviewWordIds,
 } from '../services/progressionEngine';
 import {
   ALL_SELECTABLE_EXERCISES,
@@ -24,6 +26,7 @@ import {
   expandSelectableExercises,
   generateQuizSession,
   parsePinyinSyllables,
+  selectPreviousUnitWords,
   selectSourceWords,
   type QuestionKind,
   type QuizFormatFilter,
@@ -75,6 +78,9 @@ function isWordCompatibleWithKind(word: (typeof HSK_WORDS)[number], kind: Questi
   if (kind === 'tone-pick') {
     return parsePinyinSyllables(word) !== null;
   }
+  if (kind === 'dialogue') {
+    return (dialoguesByWordId.get(word.id)?.length ?? 0) > 0;
+  }
   const sent = word.sentenceId ? sentencesById.get(word.sentenceId) : undefined;
   if (kind === 'sentence-cloze') {
     return Boolean(sent && sent.hanzi.includes(word.hanzi));
@@ -102,9 +108,10 @@ export function ExercisesView({
   onOpenNotes,
   onSaveNote,
 }: ExercisesViewProps) {
-  const [sourceMode, setSourceMode] = useState<'unit' | 'level' | 'errors' | 'review'>('level');
+  const [sourceMode, setSourceMode] = useState<'unit' | 'level' | 'due' | 'errors' | 'review'>('level');
   const [unitLevel, setUnitLevel] = useState<HskLevel>(1);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(HSK_UNITS[0].id);
+  const [interleaveUnit, setInterleaveUnit] = useState(false);
   const [selectedLevel, setSelectedLevel] = useState<HskLevel | 'all'>(1);
   const [selectedThemeIds, setSelectedThemeIds] = useState<string[]>(() =>
     CATEGORIES.map((c) => c.id)
@@ -168,6 +175,7 @@ export function ExercisesView({
   };
 
   const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
+  const dueIds = useMemo(() => getDueReviewWordIds(progress), [progress]);
 
   const startSession = (
     source: QuizSource,
@@ -184,6 +192,7 @@ export function ExercisesView({
       allWords: HSK_WORDS,
       sentencesById,
       sentencesByWordId,
+      dialoguesByWordId,
       progress,
     });
     setLastSessionConfig({
@@ -204,6 +213,7 @@ export function ExercisesView({
     if (source.type === 'unit') {
       const targetUnit = unitsById.get(source.unitId);
       setSourceMode('unit');
+      setInterleaveUnit(Boolean(source.interleave));
       if (targetUnit) {
         setUnitLevel(targetUnit.level);
         setSelectedUnitId(targetUnit.id);
@@ -230,6 +240,9 @@ export function ExercisesView({
           : CATEGORIES.map((c) => c.id)
       );
       if (lengthMode === 'unit-all') setLengthMode('10');
+    } else if (source.type === 'due') {
+      setSourceMode('due');
+      if (lengthMode === 'unit-all') setLengthMode('20');
     } else if (source.type === 'errors') {
       setSourceMode('errors');
       if (lengthMode === 'unit-all') setLengthMode('10');
@@ -246,7 +259,7 @@ export function ExercisesView({
           : reqFormat === 'vocab'
             ? ['hanzi-to-pinyin', 'hanzi-to-fr', 'fr-to-hanzi']
             : reqFormat === 'sentences'
-              ? ['sentence-cloze', 'sentence-order']
+              ? ['sentence-cloze', 'sentence-order', 'dialogue']
               : ALL_SELECTABLE_EXERCISES;
 
     setSelectedExercises(resolvedExercises);
@@ -255,14 +268,31 @@ export function ExercisesView({
       kindsToRun.some((k) => isWordCompatibleWithKind(w, k))
     );
 
-    const autoCount =
-      source.type === 'unit'
-        ? compatible.length
-        : source.type === 'series'
-          ? Math.min(compatible.length, 30)
-          : source.type === 'errors'
-            ? Math.min(compatible.length, 20)
-            : Math.min(compatible.length, 15);
+    let autoCount: number;
+    if (source.type === 'unit') {
+      if (source.interleave) {
+        const { sameTheme, otherEarlier } = selectPreviousUnitWords(source.unitId, HSK_WORDS);
+        const reviewCompatible = [...sameTheme, ...otherEarlier].filter((w) =>
+          kindsToRun.some((k) => isWordCompatibleWithKind(w, k))
+        );
+        const desiredReview = Math.min(
+          reviewCompatible.length,
+          Math.max(3, Math.round(compatible.length * 0.35))
+        );
+        autoCount = Math.max(
+          compatible.length + desiredReview,
+          Math.min(10, compatible.length + reviewCompatible.length)
+        );
+      } else {
+        autoCount = compatible.length;
+      }
+    } else if (source.type === 'series') {
+      autoCount = Math.min(compatible.length, 30);
+    } else if (source.type === 'due' || source.type === 'errors') {
+      autoCount = Math.min(compatible.length, 20);
+    } else {
+      autoCount = Math.min(compatible.length, 15);
+    }
 
     if (compatible.length > 0 && autoCount > 0) {
       startSession(source, reqFormat, autoCount, kindsToRun);
@@ -309,7 +339,13 @@ export function ExercisesView({
   );
 
   const candidateSource: QuizSource = useMemo(() => {
-    if (sourceMode === 'unit') return { type: 'unit', unitId: activeUnitMeta.id };
+    if (sourceMode === 'unit') {
+      return {
+        type: 'unit',
+        unitId: activeUnitMeta.id,
+        interleave: interleaveUnit && activeUnitMeta.order > 1,
+      };
+    }
     if (sourceMode === 'level') {
       return {
         type: 'level',
@@ -317,9 +353,10 @@ export function ExercisesView({
         categoryIds: selectedThemeIds,
       };
     }
+    if (sourceMode === 'due') return { type: 'due' };
     if (sourceMode === 'errors') return { type: 'errors' };
     return { type: 'review' };
-  }, [sourceMode, activeUnitMeta.id, selectedLevel, selectedThemeIds]);
+  }, [sourceMode, activeUnitMeta.id, activeUnitMeta.order, interleaveUnit, selectedLevel, selectedThemeIds]);
 
   const candidatePool = useMemo(() => {
     if (sourceMode === 'level' && selectedThemeIds.length === 0) return [];
@@ -330,6 +367,16 @@ export function ExercisesView({
     if (enabledKinds.length === 0) return [];
     return candidatePool.filter((w) => enabledKinds.some((k) => isWordCompatibleWithKind(w, k)));
   }, [candidatePool, enabledKinds]);
+
+  const compatiblePrevPool = useMemo(() => {
+    if (sourceMode !== 'unit' || !interleaveUnit || activeUnitMeta.order <= 1 || enabledKinds.length === 0) {
+      return [];
+    }
+    const { sameTheme, otherEarlier } = selectPreviousUnitWords(activeUnitMeta.id, HSK_WORDS);
+    return [...sameTheme, ...otherEarlier].filter((w) =>
+      enabledKinds.some((k) => isWordCompatibleWithKind(w, k))
+    );
+  }, [sourceMode, interleaveUnit, activeUnitMeta.id, activeUnitMeta.order, enabledKinds]);
 
   const base = (import.meta.env?.BASE_URL as string | undefined) || './';
   const normBase = base.endsWith('/') ? base : `${base}/`;
@@ -491,18 +538,20 @@ export function ExercisesView({
     const activeSource = lastSessionConfig?.source;
     const activeSourceLabel = activeSource
       ? activeSource.type === 'unit'
-        ? unitsById.get(activeSource.unitId)?.title || 'Palier'
+        ? `${unitsById.get(activeSource.unitId)?.title || 'Palier'}${activeSource.interleave ? ' + rappel' : ''}`
         : activeSource.type === 'series'
           ? `Série ${categoriesById.get(activeSource.categoryId)?.short || activeSource.categoryId} (HSK ${activeSource.level})`
-          : activeSource.type === 'errors'
-            ? 'Erreurs passées'
-            : activeSource.type === 'category'
-              ? categoriesById.get(activeSource.categoryId)?.short || 'Thème'
-              : activeSource.type === 'level'
-                ? activeSource.level === 'all'
-                  ? 'HSK 1 à 3'
-                  : `HSK ${activeSource.level}`
-                : 'Mes acquis'
+          : activeSource.type === 'due'
+            ? 'À réviser (SRS)'
+            : activeSource.type === 'errors'
+              ? 'Erreurs passées'
+              : activeSource.type === 'category'
+                ? categoriesById.get(activeSource.categoryId)?.short || 'Thème'
+                : activeSource.type === 'level'
+                  ? activeSource.level === 'all'
+                    ? 'HSK 1 à 3'
+                    : `HSK ${activeSource.level}`
+                  : 'Mes acquis'
       : null;
 
     return (
@@ -524,6 +573,7 @@ export function ExercisesView({
         <article className="surface-panel">
           {currentQuestion.kind !== 'image-to-hanzi' &&
             currentQuestion.kind !== 'pair-match' &&
+            currentQuestion.kind !== 'dialogue' &&
             !currentQuestion.kind.startsWith('audio-to-') && (
               <h2
                 className={
@@ -541,6 +591,47 @@ export function ExercisesView({
             )}
 
           <p className="page-desc">{currentQuestion.promptTitle}</p>
+
+          {currentQuestion.kind === 'dialogue' && currentQuestion.dialogue && (
+            <div className="dialogue-stage">
+              <span className="status-badge dialogue-context-badge">
+                Situation : {currentQuestion.dialogue.contextFr}
+              </span>
+              {(['A', 'B'] as const).map((turnKey) => {
+                const d = currentQuestion.dialogue!;
+                const turn = turnKey === 'A' ? d.speakerA : d.speakerB;
+                const isMissing = d.missingTurn === turnKey;
+                const showPinyinInBubble =
+                  !currentQuestion.hintPinyin || showPromptPinyin || answeredCorrect !== null;
+
+                return (
+                  <div
+                    key={turnKey}
+                    className={`dialogue-bubble ${turnKey === 'A' ? 'is-speaker-a' : 'is-speaker-b'}`}
+                  >
+                    <span className="dialogue-speaker">{turn.label}</span>
+                    {isMissing && answeredCorrect === null ? (
+                      <div className="dialogue-missing-placeholder">
+                        {turnKey === 'B'
+                          ? '？ À toi de répondre…'
+                          : '？ Choisis la réplique d’ouverture…'}
+                      </div>
+                    ) : (
+                      <>
+                        <div className="dialogue-hanzi">{turn.hanzi}</div>
+                        {(isMissing || showPinyinInBubble) && (
+                          <div className="dialogue-pinyin">{turn.pinyin}</div>
+                        )}
+                        {answeredCorrect !== null && (
+                          <div className="dialogue-fr">{turn.fr}</div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           {currentQuestion.illustrationPath && (
             <div className="illus-frame" style={{ margin: '12px auto' }}>
@@ -561,15 +652,15 @@ export function ExercisesView({
                   {showPromptPinyin ? <EyeOff size={14} /> : <Eye size={14} />}
                   <span>{showPromptPinyin ? 'Masquer le pinyin' : 'Afficher le pinyin'}</span>
                 </button>
-                {showPromptPinyin && (
+                {showPromptPinyin && currentQuestion.kind !== 'dialogue' && (
                   <span className="sentence-pinyin">
                     {currentQuestion.hintPinyin || currentQuestion.promptSub}
                   </span>
                 )}
               </div>
-            ) : (
+            ) : currentQuestion.kind !== 'dialogue' ? (
               <p className="page-desc">{currentQuestion.promptSub}</p>
-            ))}
+            ) : null)}
 
           {currentQuestion.audioPath && (
             <div className="toolbar-row" style={{ marginTop: 12 }}>
@@ -620,12 +711,14 @@ export function ExercisesView({
                     )}
                     <span
                       className={
-                        opt.illustration ||
-                        currentQuestion.kind.endsWith('-to-fr') ||
-                        currentQuestion.kind.endsWith('-to-pinyin') ||
-                        currentQuestion.kind === 'true-false'
-                          ? 'fr-lead'
-                          : 'quiz-option-hanzi'
+                        currentQuestion.kind === 'dialogue'
+                          ? 'dialogue-option-hanzi'
+                          : opt.illustration ||
+                              currentQuestion.kind.endsWith('-to-fr') ||
+                              currentQuestion.kind.endsWith('-to-pinyin') ||
+                              currentQuestion.kind === 'true-false'
+                            ? 'fr-lead'
+                            : 'quiz-option-hanzi'
                       }
                     >
                       {opt.label}
@@ -976,9 +1069,23 @@ export function ExercisesView({
     );
   }
 
+  const unitWithInterleaveCount =
+    compatiblePool.length +
+    Math.min(
+      compatiblePrevPool.length,
+      Math.max(3, Math.round(compatiblePool.length * 0.35))
+    );
+  const effectiveUnitAllCount =
+    interleaveUnit && activeUnitMeta.order > 1 && compatiblePrevPool.length > 0
+      ? Math.max(
+          unitWithInterleaveCount,
+          Math.min(10, compatiblePool.length + compatiblePrevPool.length)
+        )
+      : compatiblePool.length;
+
   const effectiveCount =
     sourceMode === 'unit' && lengthMode === 'unit-all'
-      ? compatiblePool.length
+      ? effectiveUnitAllCount
       : lengthMode === 'unit-all'
         ? 10
         : Number(lengthMode);
@@ -1019,6 +1126,7 @@ export function ExercisesView({
     enabledKinds.length > 0 &&
     compatiblePool.length > 0 &&
     !(sourceMode === 'level' && selectedThemeIds.length === 0) &&
+    !(sourceMode === 'due' && dueIds.length === 0) &&
     !(sourceMode === 'errors' && errorIds.length === 0);
 
   return (
@@ -1055,6 +1163,16 @@ export function ExercisesView({
               }}
             >
               Niveau & thèmes
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${sourceMode === 'due' ? 'is-active' : ''}`}
+              onClick={() => {
+                setSourceMode('due');
+                if (lengthMode === 'unit-all') setLengthMode('20');
+              }}
+            >
+              À réviser ({dueIds.length})
             </button>
             <button
               type="button"
@@ -1130,6 +1248,25 @@ export function ExercisesView({
                 Palier sélectionné : <strong>HSK {activeUnitMeta.level} / {activeUnitMeta.title}</strong> ({candidatePool.length} mots)
               </span>
             </div>
+
+            {activeUnitMeta.order > 1 && (
+              <button
+                type="button"
+                aria-pressed={interleaveUnit}
+                className={`quiz-exercise-toggle ${interleaveUnit ? 'is-checked' : ''}`}
+                onClick={() => setInterleaveUnit((v) => !v)}
+              >
+                <span className="quiz-check-box" aria-hidden="true">
+                  {interleaveUnit && <Check size={12} />}
+                </span>
+                <span>
+                  <strong>Mélanger ~30 % de rappel des paliers précédents</strong>
+                  <span className="page-desc" style={{ display: 'block' }}>
+                    Inclut des mots déjà vus (même thème en priorité) et tes erreurs pour éviter le par cœur en boucle
+                  </span>
+                </span>
+              </button>
+            )}
           </div>
         )}
 
@@ -1190,6 +1327,13 @@ export function ExercisesView({
           </div>
         )}
 
+        {sourceMode === 'due' && dueIds.length === 0 && (
+          <div className="alert-banner is-success">
+            <Clock size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+            <span>Tous tes mots vus sont à jour ! Aucun mot en attente de révision espacée pour l’instant.</span>
+          </div>
+        )}
+
         {sourceMode === 'errors' && errorIds.length === 0 && (
           <div className="alert-banner is-success">
             <AlertTriangle size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />
@@ -1227,7 +1371,7 @@ export function ExercisesView({
             <button
               type="button"
               className="btn btn-sm"
-              onClick={() => setSelectedExercises(['sentence-cloze', 'sentence-order'])}
+              onClick={() => setSelectedExercises(['sentence-cloze', 'sentence-order', 'dialogue'])}
             >
               Phrases uniquement
             </button>
@@ -1244,7 +1388,7 @@ export function ExercisesView({
               type="button"
               className="btn btn-sm"
               onClick={() =>
-                setSelectedExercises(['pair-match', 'char-build', 'tone-pick', 'true-false'])
+                setSelectedExercises(['pair-match', 'char-build', 'tone-pick', 'true-false', 'dialogue'])
               }
             >
               Jeux & Défis
@@ -1286,7 +1430,9 @@ export function ExercisesView({
                 className={`seg-btn ${lengthMode === 'unit-all' ? 'is-active' : ''}`}
                 onClick={() => setLengthMode('unit-all')}
               >
-                Tout le palier ({compatiblePool.length})
+                {interleaveUnit && activeUnitMeta.order > 1
+                  ? `Tout le palier + rappel (${effectiveUnitAllCount})`
+                  : `Tout le palier (${compatiblePool.length})`}
               </button>
             )}
             {(['10', '20', '30'] as const).map((cnt) => (

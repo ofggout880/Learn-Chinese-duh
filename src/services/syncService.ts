@@ -25,6 +25,7 @@ const STORE_KEY = 'learn_chinese_profiles_v1';
 const ACTIVE_PROFILE_KEY = 'learn_chinese_active_profile_v1';
 const DIRTY_KEY = 'learn_chinese_sync_dirty_v1';
 const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
+const MAX_SRS_HORIZON_MS = 90 * 24 * 60 * 60 * 1000;
 const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export type SyncStateStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
@@ -34,6 +35,13 @@ function clampTimestamp(value: unknown, now: number): number {
     return 0;
   }
   return Math.min(Math.floor(value), now + MAX_FUTURE_SKEW_MS);
+}
+
+function clampFutureReviewTimestamp(value: unknown, now: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+    return 0;
+  }
+  return Math.min(Math.floor(value), now + MAX_SRS_HORIZON_MS);
 }
 
 function clampNonNegInt(value: unknown, max = 1_000_000): number {
@@ -88,6 +96,8 @@ export function sanitizeProfileState(
         manual: Boolean(w.manual),
       };
 
+      const nextRev = clampFutureReviewTimestamp(w.nextReviewAt, now);
+      if (nextRev > 0) entry.nextReviewAt = nextRev;
       const lastErr = clampTimestamp(w.lastErrorAt, now);
       if (lastErr > 0) entry.lastErrorAt = lastErr;
       const resolvedErr = clampTimestamp(w.resolvedErrorAt, now);
@@ -221,6 +231,7 @@ export function areProfileStatesEqual(a: ProfileProgressState, b: ProfileProgres
       aw.correct !== bw.correct ||
       aw.wrong !== bw.wrong ||
       aw.updatedAt !== bw.updatedAt ||
+      (aw.nextReviewAt || 0) !== (bw.nextReviewAt || 0) ||
       (aw.lastErrorAt || 0) !== (bw.lastErrorAt || 0) ||
       (aw.resolvedErrorAt || 0) !== (bw.resolvedErrorAt || 0) ||
       Boolean(aw.manual) !== Boolean(bw.manual) ||
