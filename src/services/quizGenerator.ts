@@ -4,7 +4,7 @@ import { getActiveErrorWordIds, getWordStatus } from './progressionEngine';
 export type QuizSource =
   | { type: 'unit'; unitId: string }
   | { type: 'category'; categoryId: string; level: HskLevel | 'all' }
-  | { type: 'level'; level: HskLevel | 'all' }
+  | { type: 'level'; level: HskLevel | 'all'; categoryIds?: string[] }
   | { type: 'errors' }
   | { type: 'review' };
 
@@ -14,12 +14,103 @@ export type QuestionKind =
   | 'image-to-hanzi'
   | 'hanzi-to-image'
   | 'audio-to-hanzi'
+  | 'audio-to-pinyin'
   | 'audio-to-fr'
   | 'hanzi-to-fr'
   | 'fr-to-hanzi'
   | 'hanzi-to-pinyin'
   | 'sentence-cloze'
   | 'sentence-order';
+
+export type SelectableExerciseId =
+  | 'audio-to-pinyin'
+  | 'audio-to-hanzi'
+  | 'audio-to-fr'
+  | 'sentence-cloze'
+  | 'sentence-order'
+  | 'hanzi-to-pinyin'
+  | 'hanzi-to-fr'
+  | 'fr-to-hanzi'
+  | 'images';
+
+export interface SelectableExerciseMeta {
+  id: SelectableExerciseId;
+  label: string;
+  desc: string;
+  kinds: QuestionKind[];
+}
+
+export const EXERCISE_TYPE_CATALOG: SelectableExerciseMeta[] = [
+  {
+    id: 'audio-to-pinyin',
+    label: 'Audio vers Pinyin',
+    desc: 'Écouter le MP3 et retrouver le pinyin',
+    kinds: ['audio-to-pinyin'],
+  },
+  {
+    id: 'audio-to-hanzi',
+    label: 'Audio vers Symbole',
+    desc: 'Écouter le MP3 et retrouver le caractère',
+    kinds: ['audio-to-hanzi'],
+  },
+  {
+    id: 'audio-to-fr',
+    label: 'Audio vers Français',
+    desc: 'Écouter le MP3 et retrouver le sens',
+    kinds: ['audio-to-fr'],
+  },
+  {
+    id: 'sentence-cloze',
+    label: 'Phrases à trous',
+    desc: 'Compléter la phrase avec le mot manquant',
+    kinds: ['sentence-cloze'],
+  },
+  {
+    id: 'sentence-order',
+    label: 'Ordre de la phrase',
+    desc: 'Remettre les mots de la phrase dans l’ordre',
+    kinds: ['sentence-order'],
+  },
+  {
+    id: 'hanzi-to-pinyin',
+    label: 'Symbole vers Pinyin',
+    desc: 'Lire le caractère et trouver le pinyin',
+    kinds: ['hanzi-to-pinyin'],
+  },
+  {
+    id: 'hanzi-to-fr',
+    label: 'Symbole vers Français',
+    desc: 'Lire le caractère et trouver la traduction',
+    kinds: ['hanzi-to-fr'],
+  },
+  {
+    id: 'fr-to-hanzi',
+    label: 'Français vers Symbole',
+    desc: 'Trouver l’écriture chinoise depuis le français',
+    kinds: ['fr-to-hanzi'],
+  },
+  {
+    id: 'images',
+    label: 'Images & Symboles',
+    desc: 'Associer l’illustration et le mot chinois',
+    kinds: ['image-to-hanzi', 'hanzi-to-image'],
+  },
+];
+
+export const ALL_SELECTABLE_EXERCISES: SelectableExerciseId[] = EXERCISE_TYPE_CATALOG.map((item) => item.id);
+
+export function expandSelectableExercises(ids: SelectableExerciseId[]): QuestionKind[] {
+  const catalogById = new Map(EXERCISE_TYPE_CATALOG.map((item) => [item.id, item]));
+  const result: QuestionKind[] = [];
+  for (const id of ids) {
+    const entry = catalogById.get(id);
+    if (!entry) continue;
+    for (const k of entry.kinds) {
+      if (!result.includes(k)) result.push(k);
+    }
+  }
+  return result;
+}
 
 export interface QuizOption {
   id: string;
@@ -125,7 +216,7 @@ function buildSentenceOrderQuestion(
   sentence: HskSentence
 ): QuizQuestion | null {
   const cleanTokens = sentence.tokens.map((t) => t.word).filter((t) => t.trim().length > 0);
-  if (cleanTokens.length < 3 || cleanTokens.length > 7) return null;
+  if (cleanTokens.length < 2 || cleanTokens.length > 14) return null;
   let shuffled = shuffle(cleanTokens);
   if (shuffled.join('') === cleanTokens.join('') && cleanTokens.length >= 2) {
     shuffled = [cleanTokens[cleanTokens.length - 1], ...cleanTokens.slice(0, -1)];
@@ -158,7 +249,12 @@ export function selectSourceWords(
     );
   }
   if (source.type === 'level') {
-    return source.level === 'all' ? allWords : allWords.filter((w) => w.level === source.level);
+    const byLevel = source.level === 'all' ? allWords : allWords.filter((w) => w.level === source.level);
+    if (source.categoryIds && source.categoryIds.length > 0) {
+      const catSet = new Set(source.categoryIds);
+      return byLevel.filter((w) => catSet.has(w.categoryId));
+    }
+    return byLevel;
   }
   if (source.type === 'errors') {
     const errIds = new Set(getActiveErrorWordIds(progress));
@@ -169,21 +265,232 @@ export function selectSourceWords(
   return active.length > 0 ? active : allWords.filter((w) => w.level === 1);
 }
 
+function isKindApplicableToWord(
+  kind: QuestionKind,
+  word: HskWord,
+  sent: HskSentence | undefined
+): boolean {
+  if (kind === 'image-to-hanzi' || kind === 'hanzi-to-image') {
+    return Boolean(word.illustration);
+  }
+  if (kind === 'sentence-cloze') {
+    return Boolean(sent && sent.hanzi.includes(word.hanzi));
+  }
+  if (kind === 'sentence-order') {
+    return Boolean(sent && sent.tokens.filter((t) => t.word.trim().length > 0).length >= 2);
+  }
+  return true;
+}
+
+function buildQuestionByKind(
+  kind: QuestionKind,
+  uid: string,
+  word: HskWord,
+  sent: HskSentence | undefined,
+  pool: HskWord[],
+  allWords: HskWord[]
+): QuizQuestion | null {
+  if (kind === 'sentence-cloze' && sent) {
+    return buildClozeQuestion(uid, word, sent, pool, allWords);
+  }
+  if (kind === 'sentence-order' && sent) {
+    return buildSentenceOrderQuestion(uid, word, sent);
+  }
+  if (kind === 'image-to-hanzi' && word.illustration) {
+    const distractors = pickDistractors(word, pool, allWords, 3, {
+      requireIllustration: true,
+      uniqueSvg: true,
+    });
+    if (distractors.length < 3) return null;
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Quel mot chinois correspond à cette image ?',
+      promptMain: word.fr,
+      illustrationPath: word.illustration,
+      options: shuffle([
+        { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
+        ...distractors.map((d) => ({
+          id: String(d.id),
+          label: d.hanzi,
+          sublabel: d.pinyin,
+          isCorrect: false,
+        })),
+      ]),
+    };
+  }
+  if (kind === 'hanzi-to-image' && word.illustration) {
+    const distractors = pickDistractors(word, pool, allWords, 3, {
+      requireIllustration: true,
+      uniqueSvg: true,
+    });
+    if (distractors.length < 3) return null;
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Choisis l’illustration qui correspond à ce mot',
+      promptMain: word.hanzi,
+      promptSub: word.pinyin,
+      audioPath: word.audio,
+      options: shuffle([
+        {
+          id: String(word.id),
+          label: word.fr,
+          illustration: word.illustration,
+          isCorrect: true,
+        },
+        ...distractors.map((d) => ({
+          id: String(d.id),
+          label: d.fr,
+          illustration: d.illustration || undefined,
+          isCorrect: false,
+        })),
+      ]),
+    };
+  }
+  if (kind === 'audio-to-hanzi') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'hanzi' });
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Écoute la piste MP3 et choisis le bon caractère',
+      promptMain: 'Écoute audio',
+      audioPath: word.audio,
+      options: shuffle([
+        { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
+        ...distractors.map((d) => ({
+          id: String(d.id),
+          label: d.hanzi,
+          sublabel: d.pinyin,
+          isCorrect: false,
+        })),
+      ]),
+    };
+  }
+  if (kind === 'audio-to-pinyin') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'pinyin' });
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Écoute la piste MP3 et choisis le bon pinyin',
+      promptMain: 'Écoute audio',
+      audioPath: word.audio,
+      options: shuffle([
+        { id: String(word.id), label: word.pinyin, sublabel: `${word.hanzi} (${word.fr})`, isCorrect: true },
+        ...distractors.map((d) => ({
+          id: String(d.id),
+          label: d.pinyin,
+          sublabel: `${d.hanzi} (${d.fr})`,
+          isCorrect: false,
+        })),
+      ]),
+    };
+  }
+  if (kind === 'audio-to-fr') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Écoute la piste MP3 et trouve la traduction en français',
+      promptMain: 'Écoute audio',
+      audioPath: word.audio,
+      options: shuffle([
+        { id: String(word.id), label: word.fr, isCorrect: true },
+        ...distractors.map((d) => ({ id: String(d.id), label: d.fr, isCorrect: false })),
+      ]),
+    };
+  }
+  if (kind === 'hanzi-to-pinyin') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'pinyin' });
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Quel est le pinyin exact de ce mot ?',
+      promptMain: word.hanzi,
+      promptSub: word.fr,
+      audioPath: word.audio,
+      options: shuffle([
+        { id: String(word.id), label: word.pinyin, isCorrect: true },
+        ...distractors.map((d) => ({ id: String(d.id), label: d.pinyin, isCorrect: false })),
+      ]),
+    };
+  }
+  if (kind === 'fr-to-hanzi') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'hanzi' });
+    return {
+      uid,
+      kind,
+      word,
+      promptTitle: 'Comment écrit-on ce mot en chinois ?',
+      promptMain: word.fr,
+      options: shuffle([
+        { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
+        ...distractors.map((d) => ({
+          id: String(d.id),
+          label: d.hanzi,
+          sublabel: d.pinyin,
+          isCorrect: false,
+        })),
+      ]),
+    };
+  }
+  if (kind === 'hanzi-to-fr') {
+    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+    return {
+      uid,
+      kind: 'hanzi-to-fr',
+      word,
+      promptTitle: 'Que signifie ce mot chinois ?',
+      promptMain: word.hanzi,
+      promptSub: word.pinyin,
+      audioPath: word.audio,
+      options: shuffle([
+        { id: String(word.id), label: word.fr, isCorrect: true },
+        ...distractors.map((d) => ({ id: String(d.id), label: d.fr, isCorrect: false })),
+      ]),
+    };
+  }
+  return null;
+}
+
 export function generateQuizSession(params: {
   source: QuizSource;
-  format: QuizFormatFilter;
+  format?: QuizFormatFilter;
+  enabledKinds?: QuestionKind[];
   count: number;
   allWords: HskWord[];
   sentencesById: Map<string, HskSentence>;
   progress: ProfileProgressState;
 }): QuizQuestion[] {
-  const { source, format, count, allWords, sentencesById, progress } = params;
+  const { source, format = 'mix', enabledKinds, count, allWords, sentencesById, progress } = params;
   let pool = selectSourceWords(source, allWords, progress);
   if (pool.length === 0) return [];
 
-  if (format === 'images') {
+  const hasCustomKinds = Boolean(enabledKinds && enabledKinds.length > 0);
+  const customOnlyImages =
+    hasCustomKinds &&
+    enabledKinds!.every((k) => k === 'image-to-hanzi' || k === 'hanzi-to-image');
+
+  if (format === 'images' || customOnlyImages) {
     const imgPool = pool.filter((w) => Boolean(w.illustration));
     if (imgPool.length > 0) pool = imgPool;
+    else if (customOnlyImages) return [];
+  }
+
+  // Filter pool to words that can produce at least one requested custom kind
+  if (hasCustomKinds) {
+    const compatiblePool = pool.filter((w) => {
+      const sent = w.sentenceId ? sentencesById.get(w.sentenceId) : undefined;
+      return enabledKinds!.some((k) => isKindApplicableToWord(k, w, sent));
+    });
+    if (compatiblePool.length === 0) return [];
+    pool = compatiblePool;
   }
 
   // Prioritize words that are not yet Green (3), or recent errors, while keeping variety
@@ -212,178 +519,58 @@ export function generateQuizSession(params: {
     const uid = `q-${i}-${word.id}-${Math.random().toString(36).slice(2, 7)}`;
     const sent = word.sentenceId ? sentencesById.get(word.sentenceId) : undefined;
 
-    const allowedKinds: QuestionKind[] = [];
-    if (format === 'images') {
+    let allowedKinds: QuestionKind[] = [];
+    if (hasCustomKinds) {
+      allowedKinds = enabledKinds!.filter((k) => isKindApplicableToWord(k, word, sent));
+    } else if (format === 'images') {
       if (word.illustration) allowedKinds.push('image-to-hanzi', 'hanzi-to-image');
       else allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi');
     } else if (format === 'audio') {
-      allowedKinds.push('audio-to-hanzi', 'audio-to-fr');
+      allowedKinds.push('audio-to-hanzi', 'audio-to-pinyin', 'audio-to-fr');
     } else if (format === 'vocab') {
       allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi', 'hanzi-to-pinyin');
     } else if (format === 'sentences') {
       if (sent) {
         if (sent.hanzi.includes(word.hanzi)) allowedKinds.push('sentence-cloze');
-        if (sent.tokens.length >= 3 && sent.tokens.length <= 7) allowedKinds.push('sentence-order');
+        if (sent.tokens.filter((t) => t.word.trim().length > 0).length >= 2) {
+          allowedKinds.push('sentence-order');
+        }
       }
       if (allowedKinds.length === 0) allowedKinds.push('hanzi-to-fr');
     } else {
       // Mix intelligent
       if (word.illustration) allowedKinds.push('image-to-hanzi', 'hanzi-to-image');
-      allowedKinds.push('audio-to-hanzi', 'audio-to-fr', 'hanzi-to-fr', 'fr-to-hanzi', 'hanzi-to-pinyin');
+      allowedKinds.push(
+        'audio-to-hanzi',
+        'audio-to-pinyin',
+        'audio-to-fr',
+        'hanzi-to-fr',
+        'fr-to-hanzi',
+        'hanzi-to-pinyin'
+      );
       if (sent) {
         if (sent.hanzi.includes(word.hanzi)) allowedKinds.push('sentence-cloze');
-        if (sent.tokens.length >= 3 && sent.tokens.length <= 7) allowedKinds.push('sentence-order');
+        if (sent.tokens.length >= 2 && sent.tokens.length <= 12) allowedKinds.push('sentence-order');
       }
     }
 
-    const kind = allowedKinds[i % allowedKinds.length];
     let q: QuizQuestion | null = null;
-
-    if (kind === 'sentence-cloze' && sent) {
-      q = buildClozeQuestion(uid, word, sent, pool, allWords);
-    } else if (kind === 'sentence-order' && sent) {
-      q = buildSentenceOrderQuestion(uid, word, sent);
-    } else if (kind === 'image-to-hanzi' && word.illustration) {
-      const distractors = pickDistractors(word, pool, allWords, 3, {
-        requireIllustration: true,
-        uniqueSvg: true,
-      });
-      if (distractors.length === 3) {
-        q = {
-          uid,
-          kind,
-          word,
-          promptTitle: 'Quel mot chinois correspond à cette image ?',
-          promptMain: word.fr,
-          illustrationPath: word.illustration,
-          options: shuffle([
-            { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
-            ...distractors.map((d) => ({
-              id: String(d.id),
-              label: d.hanzi,
-              sublabel: d.pinyin,
-              isCorrect: false,
-            })),
-          ]),
-        };
+    if (allowedKinds.length > 0) {
+      const startOffset = i % allowedKinds.length;
+      for (let attempt = 0; attempt < allowedKinds.length && !q; attempt += 1) {
+        const candidateKind = allowedKinds[(startOffset + attempt) % allowedKinds.length];
+        q = buildQuestionByKind(candidateKind, uid, word, sent, pool, allWords);
       }
-    } else if (kind === 'hanzi-to-image' && word.illustration) {
-      const distractors = pickDistractors(word, pool, allWords, 3, {
-        requireIllustration: true,
-        uniqueSvg: true,
-      });
-      if (distractors.length === 3) {
-        q = {
-          uid,
-          kind,
-          word,
-          promptTitle: 'Choisis l’illustration qui correspond à ce mot',
-          promptMain: word.hanzi,
-          promptSub: word.pinyin,
-          audioPath: word.audio,
-          options: shuffle([
-            {
-              id: String(word.id),
-              label: word.fr,
-              illustration: word.illustration,
-              isCorrect: true,
-            },
-            ...distractors.map((d) => ({
-              id: String(d.id),
-              label: d.fr,
-              illustration: d.illustration || undefined,
-              isCorrect: false,
-            })),
-          ]),
-        };
-      }
-    } else if (kind === 'audio-to-hanzi') {
-      const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'hanzi' });
-      q = {
-        uid,
-        kind,
-        word,
-        promptTitle: 'Écoute la piste MP3 et choisis le bon caractère',
-        promptMain: 'Écoute audio',
-        audioPath: word.audio,
-        options: shuffle([
-          { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
-          ...distractors.map((d) => ({
-            id: String(d.id),
-            label: d.hanzi,
-            sublabel: d.pinyin,
-            isCorrect: false,
-          })),
-        ]),
-      };
-    } else if (kind === 'audio-to-fr') {
-      const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
-      q = {
-        uid,
-        kind,
-        word,
-        promptTitle: 'Écoute la piste MP3 et trouve la traduction en français',
-        promptMain: 'Écoute audio',
-        audioPath: word.audio,
-        options: shuffle([
-          { id: String(word.id), label: word.fr, isCorrect: true },
-          ...distractors.map((d) => ({ id: String(d.id), label: d.fr, isCorrect: false })),
-        ]),
-      };
-    } else if (kind === 'hanzi-to-pinyin') {
-      const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'pinyin' });
-      q = {
-        uid,
-        kind,
-        word,
-        promptTitle: 'Quel est le pinyin exact de ce mot ?',
-        promptMain: word.hanzi,
-        promptSub: word.fr,
-        audioPath: word.audio,
-        options: shuffle([
-          { id: String(word.id), label: word.pinyin, isCorrect: true },
-          ...distractors.map((d) => ({ id: String(d.id), label: d.pinyin, isCorrect: false })),
-        ]),
-      };
-    } else if (kind === 'fr-to-hanzi') {
-      const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'hanzi' });
-      q = {
-        uid,
-        kind,
-        word,
-        promptTitle: 'Comment écrit-on ce mot en chinois ?',
-        promptMain: word.fr,
-        options: shuffle([
-          { id: String(word.id), label: word.hanzi, sublabel: word.pinyin, isCorrect: true },
-          ...distractors.map((d) => ({
-            id: String(d.id),
-            label: d.hanzi,
-            sublabel: d.pinyin,
-            isCorrect: false,
-          })),
-        ]),
-      };
     }
 
-    if (!q) {
-      // Safe universal fallback: hanzi-to-fr
-      const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
-      q = {
-        uid,
-        kind: 'hanzi-to-fr',
-        word,
-        promptTitle: 'Que signifie ce mot chinois ?',
-        promptMain: word.hanzi,
-        promptSub: word.pinyin,
-        audioPath: word.audio,
-        options: shuffle([
-          { id: String(word.id), label: word.fr, isCorrect: true },
-          ...distractors.map((d) => ({ id: String(d.id), label: d.fr, isCorrect: false })),
-        ]),
-      };
+    if (!q && !hasCustomKinds) {
+      // Safe universal fallback: hanzi-to-fr (only when not strictly pinned to custom kinds)
+      q = buildQuestionByKind('hanzi-to-fr', uid, word, sent, pool, allWords);
     }
 
-    questions.push(q);
+    if (q) {
+      questions.push(q);
+    }
   }
 
   return questions;

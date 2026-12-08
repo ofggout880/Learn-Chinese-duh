@@ -1,15 +1,33 @@
-import { AlertTriangle, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
-import { CATEGORIES, HSK_WORDS, categoriesById, sentencesById } from '../services/hskCatalog';
-import { getActiveErrorWordIds, getActiveStudyNotes } from '../services/progressionEngine';
 import {
+  CATEGORIES,
+  HSK_UNITS,
+  HSK_WORDS,
+  categoriesById,
+  getWordsForUnit,
+  sentencesById,
+  unitsById,
+} from '../services/hskCatalog';
+import {
+  countWordStatuses,
+  getActiveErrorWordIds,
+  getActiveStudyNotes,
+} from '../services/progressionEngine';
+import {
+  ALL_SELECTABLE_EXERCISES,
+  EXERCISE_TYPE_CATALOG,
+  expandSelectableExercises,
   generateQuizSession,
+  selectSourceWords,
+  type QuestionKind,
   type QuizFormatFilter,
   type QuizOption,
   type QuizQuestion,
   type QuizSource,
+  type SelectableExerciseId,
 } from '../services/quizGenerator';
 import type { HskLevel, MasteryStatus, ProfileProgressState } from '../types/learning';
 
@@ -44,6 +62,20 @@ const STATUS_NAMES: Record<MasteryStatus, string> = {
   3: 'Vert',
 };
 
+function isWordCompatibleWithKind(word: (typeof HSK_WORDS)[number], kind: QuestionKind): boolean {
+  if (kind === 'image-to-hanzi' || kind === 'hanzi-to-image') {
+    return Boolean(word.illustration);
+  }
+  const sent = word.sentenceId ? sentencesById.get(word.sentenceId) : undefined;
+  if (kind === 'sentence-cloze') {
+    return Boolean(sent && sent.hanzi.includes(word.hanzi));
+  }
+  if (kind === 'sentence-order') {
+    return Boolean(sent && sent.tokens.filter((t) => t.word.trim().length > 0).length >= 2);
+  }
+  return true;
+}
+
 export function ExercisesView({
   progress,
   pendingRequest,
@@ -53,11 +85,22 @@ export function ExercisesView({
   onOpenNotes,
   onSaveNote,
 }: ExercisesViewProps) {
-  const [sourceMode, setSourceMode] = useState<'category' | 'level' | 'errors' | 'review'>('level');
+  const [sourceMode, setSourceMode] = useState<'unit' | 'level' | 'errors' | 'review'>('level');
+  const [unitLevel, setUnitLevel] = useState<HskLevel>(1);
+  const [selectedUnitId, setSelectedUnitId] = useState<string>(HSK_UNITS[0].id);
   const [selectedLevel, setSelectedLevel] = useState<HskLevel | 'all'>(1);
-  const [selectedCategory, setSelectedCategory] = useState<string>('food');
-  const [format, setFormat] = useState<QuizFormatFilter>('mix');
-  const [length, setLength] = useState<number>(10);
+  const [selectedThemeIds, setSelectedThemeIds] = useState<string[]>(() =>
+    CATEGORIES.map((c) => c.id)
+  );
+  const [selectedExercises, setSelectedExercises] = useState<SelectableExerciseId[]>(
+    () => ALL_SELECTABLE_EXERCISES
+  );
+  const [lengthMode, setLengthMode] = useState<'unit-all' | '10' | '20' | '30'>('10');
+  const [lastSessionConfig, setLastSessionConfig] = useState<{
+    source: QuizSource;
+    enabledKinds: QuestionKind[];
+    count: number;
+  } | null>(null);
 
   const notes = useMemo(() => getActiveStudyNotes(progress), [progress]);
 
@@ -77,14 +120,26 @@ export function ExercisesView({
 
   const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
 
-  const startSession = (source: QuizSource, fmt: QuizFormatFilter, count: number) => {
+  const startSession = (
+    source: QuizSource,
+    fmt: QuizFormatFilter,
+    count: number,
+    enabledKinds?: QuestionKind[]
+  ) => {
+    const resolvedKinds = enabledKinds && enabledKinds.length > 0 ? enabledKinds : undefined;
     const generated = generateQuizSession({
       source,
       format: fmt,
+      enabledKinds: resolvedKinds,
       count,
       allWords: HSK_WORDS,
       sentencesById,
       progress,
+    });
+    setLastSessionConfig({
+      source,
+      enabledKinds: resolvedKinds || [],
+      count,
     });
     setQuestions(generated);
     setQIndex(0);
@@ -97,10 +152,59 @@ export function ExercisesView({
   };
 
   useEffect(() => {
-    if (pendingRequest) {
-      startSession(pendingRequest.source, pendingRequest.format, length);
-      onConsumePendingRequest();
+    if (!pendingRequest) return;
+    const { source, format: reqFormat } = pendingRequest;
+    if (source.type === 'unit') {
+      const targetUnit = unitsById.get(source.unitId);
+      setSourceMode('unit');
+      if (targetUnit) {
+        setUnitLevel(targetUnit.level);
+        setSelectedUnitId(targetUnit.id);
+      } else {
+        setSelectedUnitId(source.unitId);
+      }
+      setLengthMode('unit-all');
+    } else if (source.type === 'category') {
+      setSourceMode('level');
+      setSelectedLevel(source.level);
+      setSelectedThemeIds([source.categoryId]);
+      if (lengthMode === 'unit-all') setLengthMode('10');
+    } else if (source.type === 'level') {
+      setSourceMode('level');
+      setSelectedLevel(source.level);
+      setSelectedThemeIds(
+        source.categoryIds && source.categoryIds.length > 0
+          ? source.categoryIds
+          : CATEGORIES.map((c) => c.id)
+      );
+      if (lengthMode === 'unit-all') setLengthMode('10');
+    } else if (source.type === 'errors') {
+      setSourceMode('errors');
+      if (lengthMode === 'unit-all') setLengthMode('10');
+    } else {
+      setSourceMode('review');
+      if (lengthMode === 'unit-all') setLengthMode('10');
     }
+
+    if (reqFormat === 'audio') {
+      setSelectedExercises(['audio-to-pinyin', 'audio-to-hanzi', 'audio-to-fr']);
+    } else if (reqFormat === 'images') {
+      setSelectedExercises(['images']);
+    } else if (reqFormat === 'vocab') {
+      setSelectedExercises(['hanzi-to-pinyin', 'hanzi-to-fr', 'fr-to-hanzi']);
+    } else if (reqFormat === 'sentences') {
+      setSelectedExercises(['sentence-cloze', 'sentence-order']);
+    }
+
+    setQuestions([]);
+    try {
+      if (!/jsdom/i.test(window.navigator.userAgent)) {
+        window.scrollTo?.({ top: 0 });
+      }
+    } catch {
+      // ignore in headless test environments
+    }
+    onConsumePendingRequest();
   }, [pendingRequest]);
 
   const currentQuestion = questions[qIndex] || null;
@@ -108,12 +212,50 @@ export function ExercisesView({
 
   useEffect(() => {
     setShowPromptPinyin(false);
-    if (currentQuestion && (currentQuestion.kind === 'audio-to-hanzi' || currentQuestion.kind === 'audio-to-fr')) {
+    if (currentQuestion && currentQuestion.kind.startsWith('audio-to-')) {
       if (currentQuestion.audioPath) {
         audioPlayer.play(currentQuestion.audioPath, currentQuestion.word.hanzi);
       }
     }
   }, [currentQuestion?.uid]);
+
+  const unitsForLevel = useMemo(
+    () => HSK_UNITS.filter((u) => u.level === unitLevel),
+    [unitLevel]
+  );
+
+  const activeUnitMeta = useMemo(
+    () => unitsById.get(selectedUnitId) || unitsForLevel[0] || HSK_UNITS[0],
+    [selectedUnitId, unitsForLevel]
+  );
+
+  const enabledKinds = useMemo(
+    () => expandSelectableExercises(selectedExercises),
+    [selectedExercises]
+  );
+
+  const candidateSource: QuizSource = useMemo(() => {
+    if (sourceMode === 'unit') return { type: 'unit', unitId: activeUnitMeta.id };
+    if (sourceMode === 'level') {
+      return {
+        type: 'level',
+        level: selectedLevel,
+        categoryIds: selectedThemeIds,
+      };
+    }
+    if (sourceMode === 'errors') return { type: 'errors' };
+    return { type: 'review' };
+  }, [sourceMode, activeUnitMeta.id, selectedLevel, selectedThemeIds]);
+
+  const candidatePool = useMemo(() => {
+    if (sourceMode === 'level' && selectedThemeIds.length === 0) return [];
+    return selectSourceWords(candidateSource, HSK_WORDS, progress);
+  }, [sourceMode, selectedThemeIds.length, candidateSource, progress]);
+
+  const compatiblePool = useMemo(() => {
+    if (enabledKinds.length === 0) return [];
+    return candidatePool.filter((w) => enabledKinds.some((k) => isWordCompatibleWithKind(w, k)));
+  }, [candidatePool, enabledKinds]);
 
   const base = (import.meta.env?.BASE_URL as string | undefined) || './';
   const normBase = base.endsWith('/') ? base : `${base}/`;
@@ -187,14 +329,37 @@ export function ExercisesView({
         </div>
 
         <div className="toolbar-row section-gap">
-          <button type="button" className="btn btn-primary" onClick={() => setQuestions([])}>
-            Nouvelle session
+          {lastSessionConfig && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() =>
+                startSession(
+                  lastSessionConfig.source,
+                  'mix',
+                  lastSessionConfig.count,
+                  lastSessionConfig.enabledKinds
+                )
+              }
+            >
+              Refaire avec ces réglages
+            </button>
+          )}
+          <button type="button" className="btn" onClick={() => setQuestions([])}>
+            Modifier les exercices
           </button>
           {wrongOutcomes.length > 0 && (
             <button
               type="button"
               className="btn"
-              onClick={() => startSession({ type: 'errors' }, 'mix', Math.max(10, wrongOutcomes.length))}
+              onClick={() =>
+                startSession(
+                  { type: 'errors' },
+                  'mix',
+                  Math.max(10, wrongOutcomes.length),
+                  lastSessionConfig?.enabledKinds
+                )
+              }
             >
               <RotateCcw size={15} />
               <span>Rejouer mes erreurs ({wrongOutcomes.length})</span>
@@ -224,13 +389,14 @@ export function ExercisesView({
 
         <article className="surface-panel">
           {currentQuestion.kind !== 'image-to-hanzi' &&
-            currentQuestion.kind !== 'audio-to-hanzi' &&
-            currentQuestion.kind !== 'audio-to-fr' && (
+            !currentQuestion.kind.startsWith('audio-to-') && (
               <h2
                 className={
                   currentQuestion.kind === 'fr-to-hanzi' || currentQuestion.kind === 'sentence-order'
                     ? 'fr-lead'
-                    : 'hanzi-hero'
+                    : currentQuestion.kind === 'sentence-cloze'
+                      ? 'sentence-hanzi'
+                      : 'hanzi-hero'
                 }
               >
                 {currentQuestion.promptMain}
@@ -300,7 +466,15 @@ export function ExercisesView({
                         className="quiz-option-img"
                       />
                     )}
-                    <span className={opt.illustration || currentQuestion.kind.endsWith('-to-fr') || currentQuestion.kind === 'hanzi-to-pinyin' ? 'fr-lead' : 'quiz-option-hanzi'}>
+                    <span
+                      className={
+                        opt.illustration ||
+                        currentQuestion.kind.endsWith('-to-fr') ||
+                        currentQuestion.kind.endsWith('-to-pinyin')
+                          ? 'fr-lead'
+                          : 'quiz-option-hanzi'
+                      }
+                    >
                       {opt.label}
                     </span>
                     {answeredCorrect !== null && opt.sublabel && (
@@ -412,160 +586,217 @@ export function ExercisesView({
     );
   }
 
+  const effectiveCount =
+    sourceMode === 'unit' && lengthMode === 'unit-all'
+      ? compatiblePool.length
+      : lengthMode === 'unit-all'
+        ? 10
+        : Number(lengthMode);
+
+  const toggleTheme = (catId: string) => {
+    setSelectedThemeIds((prev) =>
+      prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId]
+    );
+  };
+
+  const toggleExercise = (exId: SelectableExerciseId) => {
+    setSelectedExercises((prev) =>
+      prev.includes(exId) ? prev.filter((id) => id !== exId) : [...prev, exId]
+    );
+  };
+
   const handleLaunchConfigured = () => {
-    let source: QuizSource;
-    if (sourceMode === 'category') {
-      source = { type: 'category', categoryId: selectedCategory, level: selectedLevel };
-    } else if (sourceMode === 'level') {
-      source = { type: 'level', level: selectedLevel };
-    } else if (sourceMode === 'errors') {
-      source = { type: 'errors' };
-    } else {
-      source = { type: 'review' };
-    }
-    startSession(source, format, length);
+    if (compatiblePool.length === 0 || enabledKinds.length === 0) return;
+    startSession(candidateSource, 'mix', effectiveCount, enabledKinds);
   };
 
   const handleCreateQuickNote = () => {
     const id = `note_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-    const catId = sourceMode === 'category' ? selectedCategory : 'general';
+    const catId = sourceMode === 'unit' ? activeUnitMeta.categoryId : selectedThemeIds[0] || 'general';
     const catLabel = categoriesById.get(catId)?.short || 'Général';
     onSaveNote({
       id,
       title: `Fiche ${catLabel}`,
       content: '# À retenir\n- **Mot** : ==signification ou astuce==',
       categoryId: catId,
-      level: selectedLevel,
+      level: sourceMode === 'unit' ? activeUnitMeta.level : selectedLevel,
       pinned: false,
     });
     onOpenNotes(id);
   };
 
+  const canLaunch =
+    enabledKinds.length > 0 &&
+    compatiblePool.length > 0 &&
+    !(sourceMode === 'level' && selectedThemeIds.length === 0) &&
+    !(sourceMode === 'errors' && errorIds.length === 0);
+
   return (
     <div className="quiz-shell">
-        <div className="page-head">
-          <div>
-            <h1 className="page-title">Centre d’exercices</h1>
-            <p className="page-desc">
-              Entraîne-toi par sujet, sur un niveau HSK global ou sur tes erreurs passées (images, pistes MP3, vocabulaire et phrases en contexte).
-            </p>
+      <div className="page-head">
+        <div>
+          <h1 className="page-title">Centre d’exercices</h1>
+          <p className="page-desc">
+            Choisis un palier ou un niveau avec tes thèmes, puis coche exactement les types d’exercices à travailler.
+          </p>
+        </div>
+      </div>
+
+      <section className="surface-panel form-stack" style={{ marginBottom: 20 }}>
+        <div>
+          <p className="section-heading">1. Cible du quiz (Palier, Niveau & Thèmes)</p>
+          <div className="seg-group" role="group" aria-label="Mode d'exercice">
+            <button
+              type="button"
+              className={`seg-btn ${sourceMode === 'unit' ? 'is-active' : ''}`}
+              onClick={() => {
+                setSourceMode('unit');
+                setLengthMode('unit-all');
+              }}
+            >
+              Par palier
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${sourceMode === 'level' ? 'is-active' : ''}`}
+              onClick={() => {
+                setSourceMode('level');
+                if (lengthMode === 'unit-all') setLengthMode('10');
+              }}
+            >
+              Niveau & thèmes
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${sourceMode === 'errors' ? 'is-active' : ''}`}
+              onClick={() => {
+                setSourceMode('errors');
+                if (lengthMode === 'unit-all') setLengthMode('10');
+              }}
+            >
+              Erreurs ({errorIds.length})
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${sourceMode === 'review' ? 'is-active' : ''}`}
+              onClick={() => {
+                setSourceMode('review');
+                if (lengthMode === 'unit-all') setLengthMode('10');
+              }}
+            >
+              Mes acquis
+            </button>
           </div>
         </div>
 
-        <section className="surface-panel form-stack" style={{ marginBottom: 20 }}>
-          <div className="level-row-head">
-            <div>
-              <h2 className="section-heading" style={{ marginBottom: 4 }}>
-                Mes petites fiches de notes
-              </h2>
-              <p className="page-desc">
-                Choisis une fiche pour la relire ou ouvre le menu en haut à droite pendant tes leçons et exercices.
-              </p>
+        {sourceMode === 'unit' && (
+          <div className="form-stack">
+            <div className="seg-group" role="group" aria-label="Niveau des paliers">
+              {([1, 2, 3] as HskLevel[]).map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  className={`seg-btn ${unitLevel === lvl ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setUnitLevel(lvl);
+                    const firstInLevel = HSK_UNITS.find((u) => u.level === lvl);
+                    if (firstInLevel) setSelectedUnitId(firstInLevel.id);
+                  }}
+                >
+                  HSK {lvl}
+                </button>
+              ))}
             </div>
-            <button type="button" className="btn btn-sm" onClick={handleCreateQuickNote}>
-              <Plus size={14} />
-              <span>Nouvelle fiche</span>
-            </button>
-          </div>
 
-          {notes.length === 0 ? (
-            <p className="page-desc">
-              Aucune petite fiche créée pour l’instant. Crée une fiche pour noter des règles, du gras et du surlignage sur tes leçons.
-            </p>
-          ) : (
-            <div className="notes-home-grid">
-              {notes.slice(0, 6).map((n) => {
-                const cat = categoriesById.get(n.categoryId);
+            <div className="quiz-paliers-grid" role="group" aria-label="Choisir un palier">
+              {unitsForLevel.map((u) => {
+                const words = getWordsForUnit(u.id);
+                const counts = countWordStatuses(words, progress);
+                const cat = categoriesById.get(u.categoryId);
+                const match = u.id.match(/-(\d+)$/);
+                const pCode = `P${match ? match[1] : '1'}`;
+                const isSelected = u.id === activeUnitMeta.id;
                 return (
                   <button
-                    key={n.id}
+                    key={u.id}
                     type="button"
-                    className="note-home-tile"
-                    onClick={() => onOpenNotes(n.id)}
+                    aria-pressed={isSelected}
+                    className={`quiz-palier-chip ${isSelected ? 'is-checked' : ''}`}
+                    onClick={() => setSelectedUnitId(u.id)}
                   >
-                    <strong>{n.title || 'Sans titre'}</strong>
-                    <span className="page-desc">
-                      {n.pinned ? 'Épinglée ' : ''}
-                      {n.level !== 'all' ? `HSK ${n.level} ` : ''}
-                      {cat ? cat.short : 'Général'}
+                    <strong>
+                      {pCode} {cat ? cat.short : u.title}
+                    </strong>
+                    <span className="page-desc tabular-num">
+                      {counts[3]}/{words.length} connus
                     </span>
                   </button>
                 );
               })}
             </div>
-          )}
-        </section>
 
-      <section className="surface-panel form-stack">
-        <div>
-          <p className="section-heading">1. Source des mots</p>
-          <div className="seg-group" role="group" aria-label="Mode d'exercice">
-            <button
-              type="button"
-              className={`seg-btn ${sourceMode === 'level' ? 'is-active' : ''}`}
-              onClick={() => setSourceMode('level')}
-            >
-              Global niveau HSK
-            </button>
-            <button
-              type="button"
-              className={`seg-btn ${sourceMode === 'category' ? 'is-active' : ''}`}
-              onClick={() => setSourceMode('category')}
-            >
-              Par sujet / thème
-            </button>
-            <button
-              type="button"
-              className={`seg-btn ${sourceMode === 'errors' ? 'is-active' : ''}`}
-              onClick={() => setSourceMode('errors')}
-            >
-              Erreurs passées ({errorIds.length})
-            </button>
-            <button
-              type="button"
-              className={`seg-btn ${sourceMode === 'review' ? 'is-active' : ''}`}
-              onClick={() => setSourceMode('review')}
-            >
-              Révision mes acquis
-            </button>
+            <div className="alert-banner">
+              <span>
+                Palier sélectionné : <strong>HSK {activeUnitMeta.level} / {activeUnitMeta.title}</strong> ({candidatePool.length} mots)
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
-        {(sourceMode === 'level' || sourceMode === 'category') && (
-          <div className="toolbar-row" style={{ marginBottom: 0 }}>
-            <label className="field-label">
-              <span>Niveau HSK</span>
-              <select
-                className="select-control"
-                value={String(selectedLevel)}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setSelectedLevel(val === 'all' ? 'all' : (Number(val) as HskLevel));
-                }}
-              >
-                <option value="1">HSK 1 (300 mots)</option>
-                <option value="2">HSK 2 (200 mots)</option>
-                <option value="3">HSK 3 (500 mots)</option>
-                <option value="all">HSK 1 à 3 (1 000 mots)</option>
-              </select>
-            </label>
-
-            {sourceMode === 'category' && (
-              <label className="field-label">
-                <span>Sujet / Catégorie</span>
-                <select
-                  className="select-control"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+        {sourceMode === 'level' && (
+          <div className="form-stack">
+            <div className="seg-group" role="group" aria-label="Niveau HSK cible">
+              {([1, 2, 3, 'all'] as const).map((lvl) => (
+                <button
+                  key={String(lvl)}
+                  type="button"
+                  className={`seg-btn ${selectedLevel === lvl ? 'is-active' : ''}`}
+                  onClick={() => setSelectedLevel(lvl)}
                 >
-                  {CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
+                  {lvl === 'all' ? 'HSK 1 à 3' : `HSK ${lvl}`}
+                </button>
+              ))}
+            </div>
+
+            <div className="level-row-head" style={{ marginBottom: 0 }}>
+              <span className="field-label">
+                Thèmes inclus ({selectedThemeIds.length} sur {CATEGORIES.length})
+              </span>
+              <div className="toolbar-row" style={{ marginBottom: 0 }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setSelectedThemeIds(CATEGORIES.map((c) => c.id))}
+                >
+                  Tous les thèmes
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setSelectedThemeIds([])}
+                >
+                  Aucun
+                </button>
+              </div>
+            </div>
+
+            <div className="quiz-themes-grid" role="group" aria-label="Thèmes du quiz">
+              {CATEGORIES.map((c) => {
+                const checked = selectedThemeIds.includes(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={checked}
+                    className={`quiz-check-chip ${checked ? 'is-checked' : ''}`}
+                    onClick={() => toggleTheme(c.id)}
+                  >
+                    {checked && <Check size={13} aria-hidden="true" />}
+                    <span>{c.short}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -576,73 +807,180 @@ export function ExercisesView({
           </div>
         )}
 
-        <div>
-          <p className="section-heading">2. Format des exercices</p>
-          <div className="seg-group" role="group" aria-label="Format">
+        <div className="divider-band form-stack">
+          <div className="level-row-head" style={{ marginBottom: 0 }}>
+            <p className="section-heading" style={{ marginBottom: 0 }}>
+              2. Types d’exercices à travailler
+            </p>
+            <span className="page-desc tabular-num">
+              {selectedExercises.length} sur {EXERCISE_TYPE_CATALOG.length} actifs
+            </span>
+          </div>
+
+          <div className="quiz-presets-row">
             <button
               type="button"
-              className={`seg-btn ${format === 'mix' ? 'is-active' : ''}`}
-              onClick={() => setFormat('mix')}
+              className="btn btn-sm"
+              onClick={() => setSelectedExercises(ALL_SELECTABLE_EXERCISES)}
             >
-              Mix complet
+              Tout cocher (Mix)
             </button>
             <button
               type="button"
-              className={`seg-btn ${format === 'images' ? 'is-active' : ''}`}
-              onClick={() => setFormat('images')}
+              className="btn btn-sm"
+              onClick={() =>
+                setSelectedExercises(['audio-to-pinyin', 'audio-to-hanzi', 'audio-to-fr'])
+              }
             >
-              Images
+              Audio uniquement
             </button>
             <button
               type="button"
-              className={`seg-btn ${format === 'audio' ? 'is-active' : ''}`}
-              onClick={() => setFormat('audio')}
+              className="btn btn-sm"
+              onClick={() => setSelectedExercises(['sentence-cloze', 'sentence-order'])}
             >
-              Audio MP3
+              Phrases uniquement
             </button>
             <button
               type="button"
-              className={`seg-btn ${format === 'vocab' ? 'is-active' : ''}`}
-              onClick={() => setFormat('vocab')}
+              className="btn btn-sm"
+              onClick={() =>
+                setSelectedExercises(['hanzi-to-pinyin', 'hanzi-to-fr', 'fr-to-hanzi'])
+              }
             >
-              Pinyin & Sens
+              Caractères & Pinyin
             </button>
-            <button
-              type="button"
-              className={`seg-btn ${format === 'sentences' ? 'is-active' : ''}`}
-              onClick={() => setFormat('sentences')}
-            >
-              Phrases
-            </button>
+          </div>
+
+          <div className="quiz-exercises-grid" role="group" aria-label="Types d'exercices">
+            {EXERCISE_TYPE_CATALOG.map((item) => {
+              const checked = selectedExercises.includes(item.id);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={checked}
+                  className={`quiz-exercise-toggle ${checked ? 'is-checked' : ''}`}
+                  onClick={() => toggleExercise(item.id)}
+                >
+                  <span className="quiz-check-box" aria-hidden="true">
+                    {checked && <Check size={12} />}
+                  </span>
+                  <span>
+                    <strong>{item.label}</strong>
+                    <span className="page-desc" style={{ display: 'block' }}>
+                      {item.desc}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="toolbar-row" style={{ marginBottom: 0 }}>
-          <label className="field-label">
-            <span>Nombre de questions</span>
-            <select
-              className="select-control"
-              value={length}
-              onChange={(e) => setLength(Number(e.target.value))}
-            >
-              <option value={10}>10 questions</option>
-              <option value={20}>20 questions</option>
-              <option value={30}>30 questions</option>
-            </select>
-          </label>
+        <div className="divider-band form-stack">
+          <span className="field-label">3. Nombre de questions</span>
+          <div className="seg-group" role="group" aria-label="Nombre de questions">
+            {sourceMode === 'unit' && (
+              <button
+                type="button"
+                className={`seg-btn ${lengthMode === 'unit-all' ? 'is-active' : ''}`}
+                onClick={() => setLengthMode('unit-all')}
+              >
+                Tout le palier ({compatiblePool.length})
+              </button>
+            )}
+            {(['10', '20', '30'] as const).map((cnt) => (
+              <button
+                key={cnt}
+                type="button"
+                className={`seg-btn ${lengthMode === cnt ? 'is-active' : ''}`}
+                onClick={() => setLengthMode(cnt)}
+              >
+                {cnt} questions
+              </button>
+            ))}
+          </div>
         </div>
+
+        {selectedExercises.length === 0 && (
+          <div className="alert-banner is-error">
+            <span>Coche au moins un type d’exercice pour démarrer le quiz.</span>
+          </div>
+        )}
+
+        {sourceMode === 'level' && selectedThemeIds.length === 0 && (
+          <div className="alert-banner is-error">
+            <span>Sélectionne au moins un thème pour ce niveau HSK.</span>
+          </div>
+        )}
+
+        {selectedExercises.length > 0 &&
+          !(sourceMode === 'level' && selectedThemeIds.length === 0) &&
+          candidatePool.length > 0 &&
+          compatiblePool.length === 0 && (
+            <div className="alert-banner is-error">
+              <span>
+                Aucun mot de cette sélection n’est compatible avec les formats cochés (par exemple « Images & Symboles » sur un thème sans illustration).
+              </span>
+            </div>
+          )}
 
         <div>
           <button
             type="button"
             className="btn btn-primary"
-            disabled={sourceMode === 'errors' && errorIds.length === 0}
+            disabled={!canLaunch}
             onClick={handleLaunchConfigured}
           >
             <Play size={16} />
-            <span>Démarrer la session</span>
+            <span>Démarrer le quiz ({effectiveCount} questions)</span>
           </button>
         </div>
+      </section>
+
+      <section className="surface-panel form-stack">
+        <div className="level-row-head">
+          <div>
+            <h2 className="section-heading" style={{ marginBottom: 4 }}>
+              Mes petites fiches de notes
+            </h2>
+            <p className="page-desc">
+              Choisis une fiche pour la relire ou ouvre le menu en haut à droite pendant tes leçons et exercices.
+            </p>
+          </div>
+          <button type="button" className="btn btn-sm" onClick={handleCreateQuickNote}>
+            <Plus size={14} />
+            <span>Nouvelle fiche</span>
+          </button>
+        </div>
+
+        {notes.length === 0 ? (
+          <p className="page-desc">
+            Aucune petite fiche créée pour l’instant. Crée une fiche pour noter des règles, du gras et du surlignage sur tes leçons.
+          </p>
+        ) : (
+          <div className="notes-home-grid">
+            {notes.slice(0, 6).map((n) => {
+              const cat = categoriesById.get(n.categoryId);
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  className="note-home-tile"
+                  onClick={() => onOpenNotes(n.id)}
+                >
+                  <strong>{n.title || 'Sans titre'}</strong>
+                  <span className="page-desc">
+                    {n.pinned ? 'Épinglée ' : ''}
+                    {n.level !== 'all' ? `HSK ${n.level} ` : ''}
+                    {cat ? cat.short : 'Général'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );
