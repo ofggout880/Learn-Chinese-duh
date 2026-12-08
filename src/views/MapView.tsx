@@ -5,6 +5,12 @@ import { CATEGORIES, HSK_CHARS, HSK_WORDS, wordsById } from '../services/hskCata
 import { getCharStatus, getWordStatus } from '../services/progressionEngine';
 import type { HskChar, HskLevel, HskWord, MasteryStatus, ProfileProgressState } from '../types/learning';
 
+export function getMahjongLevelNumeral(level: HskLevel): string {
+  if (level === 1) return '一';
+  if (level === 2) return '二';
+  return '三';
+}
+
 interface MapViewProps {
   progress: ProfileProgressState;
   onOpenDetail: (target: DetailTarget) => void;
@@ -287,6 +293,8 @@ export function MapView({
         <div className="map-grid" aria-label="Grille des mots HSK">
           {filteredWords.map((w) => {
             const st = getWordStatus(progress, w.id);
+            const hanziSizeClass =
+              w.hanzi.length >= 4 ? 'is-hanzi-4' : w.hanzi.length === 3 ? 'is-hanzi-3' : '';
             return (
               <button
                 key={w.id}
@@ -295,7 +303,11 @@ export function MapView({
                 title={`${w.hanzi} (${w.pinyin}) : ${w.fr}`}
                 onClick={() => handleTileWordClick(w)}
               >
-                <span className="map-tile-hanzi">{w.hanzi}</span>
+                <span className="map-tile-corner" aria-hidden="true">
+                  <span className="map-tile-numeral">{getMahjongLevelNumeral(w.level)}</span>
+                  <span className="map-tile-pip" />
+                </span>
+                <span className={`map-tile-hanzi ${hanziSizeClass}`}>{w.hanzi}</span>
                 {showPinyin && <span className="map-tile-pinyin">{w.pinyin}</span>}
               </button>
             );
@@ -313,6 +325,10 @@ export function MapView({
                 title={`${c.char} (${c.pinyin}) : ${c.fr}`}
                 onClick={() => handleTileCharClick(c)}
               >
+                <span className="map-tile-corner" aria-hidden="true">
+                  <span className="map-tile-numeral">{getMahjongLevelNumeral(c.level)}</span>
+                  <span className="map-tile-pip" />
+                </span>
                 <span className="map-tile-hanzi">{c.char}</span>
                 {showPinyin && <span className="map-tile-pinyin">{c.pinyin}</span>}
               </button>

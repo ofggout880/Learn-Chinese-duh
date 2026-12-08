@@ -994,53 +994,125 @@ button {
 
 .map-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--space-3);
   margin-top: var(--space-4);
 }
 
 .map-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 76px;
-  padding: var(--space-2) var(--space-1);
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-status-white-border);
-  background-color: var(--color-status-white-bg);
-  color: var(--color-status-white-ink);
+  gap: var(--space-1);
+  min-height: 98px;
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-mahjong-side);
+  border-bottom: 5px solid var(--color-mahjong-jade-lip);
+  background-color: var(--color-mahjong-ivory);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-mahjong);
+  --tile-inner-frame: var(--color-mahjong-frame-red);
   text-align: center;
-  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.map-tile::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-1);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--tile-inner-frame);
+  pointer-events: none;
 }
 
 .map-tile:hover {
   transform: translateY(-2px);
 }
 
+.map-tile:active {
+  transform: translateY(2px);
+}
+
+.map-tile-corner {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.map-tile-numeral {
+  font-family: var(--font-hanzi);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-status-red);
+}
+
+.map-tile-pip {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-status-green);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
 .map-tile.status-0 {
-  background-color: var(--color-status-white-bg);
-  border-color: var(--color-status-white-border);
-  color: var(--color-status-white-ink);
+  background-color: var(--color-mahjong-ivory);
+  border-color: var(--color-mahjong-side);
+  border-bottom-color: var(--color-mahjong-jade-lip);
+  color: var(--color-ink);
+  --tile-inner-frame: var(--color-mahjong-frame-red);
 }
 
 .map-tile.status-1 {
   background-color: var(--color-status-red-bg);
   border-color: var(--color-status-red-border);
+  border-bottom-color: var(--color-status-red);
   color: var(--color-status-red-ink);
+  --tile-inner-frame: var(--color-status-red-border);
+}
+
+.map-tile.status-1 .map-tile-pip {
+  background-color: var(--color-status-red);
 }
 
 .map-tile.status-2 {
   background-color: var(--color-status-orange-bg);
   border-color: var(--color-status-orange-border);
+  border-bottom-color: var(--color-status-orange);
   color: var(--color-status-orange-ink);
+  --tile-inner-frame: var(--color-status-orange-border);
+}
+
+.map-tile.status-2 .map-tile-numeral {
+  color: var(--color-status-orange-ink);
+}
+
+.map-tile.status-2 .map-tile-pip {
+  background-color: var(--color-status-orange);
 }
 
 .map-tile.status-3 {
   background-color: var(--color-status-green-bg);
   border-color: var(--color-status-green-border);
+  border-bottom-color: var(--color-status-green);
   color: var(--color-status-green-ink);
+  --tile-inner-frame: var(--color-status-green-border);
+}
+
+.map-tile.status-3 .map-tile-numeral {
+  color: var(--color-status-red);
+}
+
+.map-tile.status-3 .map-tile-pip {
+  background-color: var(--color-status-green);
 }
 
 .map-tile-hanzi {
@@ -1048,6 +1120,14 @@ button {
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
+}
+
+.map-tile-hanzi.is-hanzi-3 {
+  font-size: var(--text-lg);
+}
+
+.map-tile-hanzi.is-hanzi-4 {
+  font-size: var(--text-base);
 }
 
 .map-tile-pinyin {
@@ -2000,6 +2080,24 @@ button {
   .quiz-paliers-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .map-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .map-tile {
+    min-height: 88px;
+    padding: var(--space-4) var(--space-1) var(--space-2);
+  }
+
+  .map-tile-hanzi.is-hanzi-3 {
+    font-size: var(--text-base);
+  }
+
+  .map-tile-hanzi.is-hanzi-4 {
+    font-size: var(--text-sm);
+  }
 }
 
 @media (max-width: 480px) {
@@ -2017,6 +2115,12 @@ button {
 @media (max-width: 420px) {
   .quiz-paliers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 350px) {
+  .map-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
