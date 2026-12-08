@@ -5,6 +5,12 @@ import { CATEGORIES, HSK_CHARS, HSK_WORDS, wordsById } from '../services/hskCata
 import { getCharStatus, getWordStatus } from '../services/progressionEngine';
 import type { HskChar, HskLevel, HskWord, MasteryStatus, ProfileProgressState } from '../types/learning';
 
+export function getMahjongLevelNumeral(level: HskLevel): string {
+  if (level === 1) return '一';
+  if (level === 2) return '二';
+  return '三';
+}
+
 interface MapViewProps {
   progress: ProfileProgressState;
   onOpenDetail: (target: DetailTarget) => void;
@@ -297,6 +303,7 @@ export function MapView({
                 title={`${w.hanzi} (${w.pinyin}) : ${w.fr}`}
                 onClick={() => handleTileWordClick(w)}
               >
+                <span className="map-tile-numeral" aria-hidden="true">{getMahjongLevelNumeral(w.level)}</span>
                 <span className={`map-tile-hanzi ${hanziSizeClass}`}>{w.hanzi}</span>
                 {showPinyin && <span className="map-tile-pinyin">{w.pinyin}</span>}
               </button>
@@ -315,6 +322,7 @@ export function MapView({
                 title={`${c.char} (${c.pinyin}) : ${c.fr}`}
                 onClick={() => handleTileCharClick(c)}
               >
+                <span className="map-tile-numeral" aria-hidden="true">{getMahjongLevelNumeral(c.level)}</span>
                 <span className="map-tile-hanzi">{c.char}</span>
                 {showPinyin && <span className="map-tile-pinyin">{c.pinyin}</span>}
               </button>

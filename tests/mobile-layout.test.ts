@@ -8,7 +8,7 @@ import { AppHeader } from '../src/components/AppHeader';
 import { QuickMenuDrawer, stripPinyinTones } from '../src/components/QuickMenuDrawer';
 import { HSK_UNITS, getWordsForUnit } from '../src/services/hskCatalog';
 import { createEmptyProfileState, setWordStatusManual, upsertStudyNote } from '../src/services/progressionEngine';
-import { MapView } from '../src/views/MapView';
+import { MapView, getMahjongLevelNumeral } from '../src/views/MapView';
 import { ParcoursView, getUnitPalierCode } from '../src/views/ParcoursView';
 
 describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => {
@@ -218,6 +218,10 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
   });
 
   it('transforme les tuiles de MapView en tuiles de mahjong épurées avec socle distinct du vert validé', () => {
+    expect(getMahjongLevelNumeral(1)).toBe('一');
+    expect(getMahjongLevelNumeral(2)).toBe('二');
+    expect(getMahjongLevelNumeral(3)).toBe('三');
+
     const { container } = render(
       createElement(MapView, {
         progress: createEmptyProfileState('matthieu'),
@@ -231,7 +235,7 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
 
     const tiles = container.querySelectorAll('.map-grid .map-tile');
     expect(tiles.length).toBeGreaterThan(100);
-    expect(tiles[0].querySelector('.map-tile-numeral')).toBeNull();
+    expect(tiles[0].querySelector('.map-tile-numeral')?.textContent).toBe('一');
     expect(tiles[0].querySelector('.map-tile-pip')).toBeNull();
 
     const longTile = container.querySelector('.map-tile-hanzi.is-hanzi-3, .map-tile-hanzi.is-hanzi-4');

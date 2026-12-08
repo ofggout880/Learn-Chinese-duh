@@ -1006,8 +1006,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-height: 94px;
-  padding: var(--space-2) var(--space-2);
+  min-height: 98px;
+  padding: var(--space-4) var(--space-2) var(--space-2);
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-mahjong-side);
   border-bottom: 5px solid var(--color-mahjong-base);
@@ -1034,6 +1034,24 @@ button {
 
 .map-tile:active {
   transform: translateY(2px);
+}
+
+.map-tile-numeral {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-2);
+  font-family: var(--font-hanzi);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-status-red);
+  -webkit-text-stroke: 0.4px currentColor;
+  pointer-events: none;
+}
+
+.map-tile.status-1 .map-tile-numeral,
+.map-tile.status-2 .map-tile-numeral {
+  color: var(--color-status-red-ink);
 }
 
 .map-tile.status-0 {
@@ -2040,8 +2058,8 @@ button {
   }
 
   .map-tile {
-    min-height: 84px;
-    padding: var(--space-2) var(--space-1);
+    min-height: 88px;
+    padding: var(--space-4) var(--space-1) var(--space-2);
   }
 
   .map-tile-hanzi.is-hanzi-3 {
