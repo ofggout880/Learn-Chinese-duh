@@ -11,10 +11,15 @@ import type {
   ProfileId,
   ProfileProgressState,
   ProfilesStore,
+  SkillAxis,
+  SkillStat,
   StudyNoteCard,
   WordProgress,
 } from '../types/learning';
 import { createEmptyProfileState, mergeProfileStates } from './progressionEngine';
+import { KNOWN_QUESTION_KINDS, SKILL_AXES } from './skillAxes';
+
+const KNOWN_KIND_SET = new Set<string>(KNOWN_QUESTION_KINDS);
 
 const STORE_KEY = 'learn_chinese_profiles_v1';
 const ACTIVE_PROFILE_KEY = 'learn_chinese_active_profile_v1';
@@ -88,6 +93,34 @@ export function sanitizeProfileState(
       const resolvedErr = clampTimestamp(w.resolvedErrorAt, now);
       if (resolvedErr > 0) entry.resolvedErrorAt = resolvedErr;
 
+      if (w.skills && typeof w.skills === 'object' && !Array.isArray(w.skills)) {
+        const rawSkills = w.skills as Record<string, unknown>;
+        const safeSkills: Partial<Record<SkillAxis, SkillStat>> = {};
+        for (const axis of SKILL_AXES) {
+          if (!Object.prototype.hasOwnProperty.call(rawSkills, axis)) continue;
+          const axVal = rawSkills[axis];
+          if (!axVal || typeof axVal !== 'object' || Array.isArray(axVal)) continue;
+          const sObj = axVal as Record<string, unknown>;
+          safeSkills[axis] = {
+            ok: clampNonNegInt(sObj.ok, 100_000),
+            ko: clampNonNegInt(sObj.ko, 100_000),
+            streak: clampNonNegInt(sObj.streak, 10_000),
+          };
+        }
+        if (Object.keys(safeSkills).length > 0) {
+          entry.skills = safeSkills;
+        }
+      }
+
+      if (Array.isArray(w.recentKinds)) {
+        const safeRecent = w.recentKinds
+          .filter((item): item is string => typeof item === 'string' && KNOWN_KIND_SET.has(item))
+          .slice(-3);
+        if (safeRecent.length > 0) {
+          entry.recentKinds = safeRecent;
+        }
+      }
+
       safeWords[String(numId)] = entry;
     }
   }
@@ -149,6 +182,20 @@ export function sanitizeProfileState(
   };
 }
 
+function areWordSkillsEqual(
+  a?: Partial<Record<SkillAxis, SkillStat>>,
+  b?: Partial<Record<SkillAxis, SkillStat>>
+): boolean {
+  for (const axis of SKILL_AXES) {
+    const sa = a?.[axis];
+    const sb = b?.[axis];
+    if (!sa && !sb) continue;
+    if (!sa || !sb) return false;
+    if (sa.ok !== sb.ok || sa.ko !== sb.ko || sa.streak !== sb.streak) return false;
+  }
+  return true;
+}
+
 export function areProfileStatesEqual(a: ProfileProgressState, b: ProfileProgressState): boolean {
   if (
     a.profileId !== b.profileId ||
@@ -176,7 +223,9 @@ export function areProfileStatesEqual(a: ProfileProgressState, b: ProfileProgres
       aw.updatedAt !== bw.updatedAt ||
       (aw.lastErrorAt || 0) !== (bw.lastErrorAt || 0) ||
       (aw.resolvedErrorAt || 0) !== (bw.resolvedErrorAt || 0) ||
-      Boolean(aw.manual) !== Boolean(bw.manual)
+      Boolean(aw.manual) !== Boolean(bw.manual) ||
+      !areWordSkillsEqual(aw.skills, bw.skills) ||
+      JSON.stringify(aw.recentKinds || []) !== JSON.stringify(bw.recentKinds || [])
     ) {
       return false;
     }

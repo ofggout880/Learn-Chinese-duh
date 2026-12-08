@@ -282,10 +282,10 @@ export function App() {
             progress={currentProgress}
             pendingRequest={pendingQuiz}
             onConsumePendingRequest={() => setPendingQuiz(null)}
-            onAnswerWord={(wordId, isCorrect) => {
+            onAnswerWord={(wordId, isCorrect, kind) => {
               let shift = { prevStatus: 0 as MasteryStatus, nextStatus: 0 as MasteryStatus };
               updateCurrentProfile((prev) => {
-                const res = recordExerciseAnswer(prev, wordId, isCorrect);
+                const res = recordExerciseAnswer(prev, wordId, isCorrect, Date.now(), kind);
                 shift = { prevStatus: res.prevStatus, nextStatus: res.nextStatus };
                 return res.nextState;
               });

@@ -6,9 +6,12 @@ import type {
   MasteryStatus,
   ProfileId,
   ProfileProgressState,
+  SkillAxis,
+  SkillStat,
   StudyNoteCard,
   WordProgress,
 } from '../types/learning';
+import { SKILL_AXES, getSkillForKind } from './skillAxes';
 
 export function createEmptyProfileState(profileId: ProfileId): ProfileProgressState {
   return {
@@ -223,11 +226,28 @@ export function recordExerciseAnswer(
   state: ProfileProgressState,
   wordId: number,
   isCorrect: boolean,
-  now = Date.now()
+  now = Date.now(),
+  kind?: string
 ): { nextState: ProfileProgressState; prevStatus: MasteryStatus; nextStatus: MasteryStatus } {
   const key = String(wordId);
   const prev = getWordProgress(state, wordId);
   const prevStatus = prev.status;
+
+  const axis = kind ? getSkillForKind(kind) : null;
+  let nextSkills: Partial<Record<SkillAxis, SkillStat>> | undefined = prev.skills;
+  let nextRecentKinds: string[] | undefined = prev.recentKinds;
+
+  if (kind && axis) {
+    const prevAxis = prev.skills?.[axis] || { ok: 0, ko: 0, streak: 0 };
+    const updatedAxis: SkillStat = isCorrect
+      ? { ok: prevAxis.ok + 1, ko: prevAxis.ko, streak: prevAxis.streak + 1 }
+      : { ok: prevAxis.ok, ko: prevAxis.ko + 1, streak: 0 };
+    nextSkills = {
+      ...(prev.skills || {}),
+      [axis]: updatedAxis,
+    };
+    nextRecentKinds = [...(prev.recentKinds || []), kind].slice(-3);
+  }
 
   let nextWord: WordProgress;
 
@@ -239,7 +259,12 @@ export function recordExerciseAnswer(
     if (prevStatus === 3) {
       nextStatus = 3;
     } else if (nextStreak >= 4) {
-      nextStatus = 3;
+      if (axis && nextSkills) {
+        const axesWithOk = SKILL_AXES.filter((ax) => (nextSkills?.[ax]?.ok ?? 0) >= 1).length;
+        nextStatus = axesWithOk >= 2 ? 3 : (Math.max(prevStatus, 2) as MasteryStatus);
+      } else {
+        nextStatus = 3;
+      }
     } else if (nextStreak >= 2) {
       nextStatus = Math.max(prevStatus, 2) as MasteryStatus;
     } else {
@@ -259,6 +284,8 @@ export function recordExerciseAnswer(
       updatedAt: now,
       resolvedErrorAt,
       manual: false,
+      ...(nextSkills ? { skills: nextSkills } : {}),
+      ...(nextRecentKinds ? { recentKinds: nextRecentKinds } : {}),
     };
   } else {
     const nextStatus: MasteryStatus =
@@ -272,6 +299,8 @@ export function recordExerciseAnswer(
       lastErrorAt: now,
       updatedAt: now,
       manual: false,
+      ...(nextSkills ? { skills: nextSkills } : {}),
+      ...(nextRecentKinds ? { recentKinds: nextRecentKinds } : {}),
     };
   }
 
@@ -428,6 +457,44 @@ export function getActiveStudyNotes(state: ProfileProgressState): StudyNoteCard[
       }
       return b.updatedAt - a.updatedAt;
     });
+}
+
+export interface SkillCoverage {
+  pct: number;
+  validated: number;
+  started: number;
+  total: number;
+}
+
+export function computeSkillCoverage(
+  words: HskWord[],
+  state: ProfileProgressState
+): Record<SkillAxis, SkillCoverage> {
+  const total = words.length;
+  const result = {} as Record<SkillAxis, SkillCoverage>;
+
+  for (const axis of SKILL_AXES) {
+    let scoreSum = 0;
+    let validated = 0;
+    let started = 0;
+
+    for (const w of words) {
+      const stat = state.words[String(w.id)]?.skills?.[axis];
+      if (!stat) continue;
+      scoreSum += Math.min(stat.streak, 2) / 2;
+      if (stat.streak >= 2) validated += 1;
+      if (stat.ok + stat.ko > 0) started += 1;
+    }
+
+    result[axis] = {
+      pct: total > 0 ? Math.round((100 * scoreSum) / total) : 0,
+      validated,
+      started,
+      total,
+    };
+  }
+
+  return result;
 }
 
 export interface StatusCounts {

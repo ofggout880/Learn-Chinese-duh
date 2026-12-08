@@ -35,7 +35,7 @@ interface ExercisesViewProps {
   progress: ProfileProgressState;
   pendingRequest: { source: QuizSource; format: QuizFormatFilter } | null;
   onConsumePendingRequest: () => void;
-  onAnswerWord: (wordId: number, isCorrect: boolean) => { prevStatus: MasteryStatus; nextStatus: MasteryStatus };
+  onAnswerWord: (wordId: number, isCorrect: boolean, kind?: string) => { prevStatus: MasteryStatus; nextStatus: MasteryStatus };
   onCompleteSession: () => void;
   onOpenNotes: (noteId?: string | null) => void;
   onSaveNote: (input: {
@@ -291,7 +291,7 @@ export function ExercisesView({
     setSelectedOptId(opt.id);
     const ok = opt.isCorrect;
     setAnsweredCorrect(ok);
-    const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok);
+    const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok, currentQuestion.kind);
     setStatusShift({ prev: prevStatus, next: nextStatus });
     setOutcomes((prev) => [...prev, { question: currentQuestion, isCorrect: ok, prevStatus, nextStatus }]);
     if (currentQuestion.audioPath) {
@@ -305,7 +305,7 @@ export function ExercisesView({
     const expected = currentQuestion.orderedTokens.join('');
     const ok = built === expected;
     setAnsweredCorrect(ok);
-    const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok);
+    const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok, currentQuestion.kind);
     setStatusShift({ prev: prevStatus, next: nextStatus });
     setOutcomes((prev) => [...prev, { question: currentQuestion, isCorrect: ok, prevStatus, nextStatus }]);
     if (currentQuestion.audioPath) {

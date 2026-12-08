@@ -8,7 +8,7 @@ import { AppHeader } from '../src/components/AppHeader';
 import { QuickMenuDrawer, stripPinyinTones } from '../src/components/QuickMenuDrawer';
 import { HSK_UNITS, getWordsForUnit } from '../src/services/hskCatalog';
 import { createEmptyProfileState, setWordStatusManual, upsertStudyNote } from '../src/services/progressionEngine';
-import { MapView, getMahjongLevelNumeral } from '../src/views/MapView';
+import { MapView } from '../src/views/MapView';
 import { ParcoursView, getUnitPalierCode } from '../src/views/ParcoursView';
 
 describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => {
@@ -217,11 +217,7 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
     expect(fill!.style.transform).not.toBe('scaleX(0)');
   });
 
-  it('transforme les tuiles de MapView en tuiles de mahjong (chiffre gravé, losange jade et cadre 3D)', () => {
-    expect(getMahjongLevelNumeral(1)).toBe('一');
-    expect(getMahjongLevelNumeral(2)).toBe('二');
-    expect(getMahjongLevelNumeral(3)).toBe('三');
-
+  it('transforme les tuiles de MapView en tuiles de mahjong épurées avec socle distinct du vert validé', () => {
     const { container } = render(
       createElement(MapView, {
         progress: createEmptyProfileState('matthieu'),
@@ -235,14 +231,14 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
 
     const tiles = container.querySelectorAll('.map-grid .map-tile');
     expect(tiles.length).toBeGreaterThan(100);
-    expect(tiles[0].querySelector('.map-tile-numeral')?.textContent).toBe('一');
-    expect(tiles[0].querySelector('.map-tile-pip')).not.toBeNull();
+    expect(tiles[0].querySelector('.map-tile-numeral')).toBeNull();
+    expect(tiles[0].querySelector('.map-tile-pip')).toBeNull();
 
     const longTile = container.querySelector('.map-tile-hanzi.is-hanzi-3, .map-tile-hanzi.is-hanzi-4');
     expect(longTile).not.toBeNull();
 
     const css = readFileSync(resolve(process.cwd(), 'src/styles/app.css'), 'utf8');
     expect(css).toContain('.map-tile::before');
-    expect(css).toContain('border-bottom: 5px solid var(--color-mahjong-jade-lip)');
+    expect(css).toContain('border-bottom: 5px solid var(--color-mahjong-base)');
   });
 });

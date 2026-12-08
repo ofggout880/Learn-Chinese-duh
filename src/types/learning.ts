@@ -61,6 +61,14 @@ export interface HskUnit {
   wordIds: number[];
 }
 
+export type SkillAxis = 'comp' | 'listen' | 'prod' | 'ctx';
+
+export interface SkillStat {
+  ok: number;
+  ko: number;
+  streak: number;
+}
+
 export interface WordProgress {
   status: MasteryStatus;
   streak: number;
@@ -70,6 +78,8 @@ export interface WordProgress {
   lastErrorAt?: number;
   resolvedErrorAt?: number;
   manual?: boolean;
+  skills?: Partial<Record<SkillAxis, SkillStat>>;
+  recentKinds?: string[];
 }
 
 export interface CharOverride {

@@ -94,9 +94,9 @@
   /* Tuiles de Mahjong (Map HSK) */
   --color-mahjong-ivory: #fdf9ef;
   --color-mahjong-side: #cbbda2;
-  --color-mahjong-jade-lip: #1f6f4a;
-  --color-mahjong-frame-red: rgba(190, 56, 45, 0.28);
-  --shadow-mahjong: 0 3px 6px rgba(29, 28, 25, 0.12);
+  --color-mahjong-base: #9e8e72;
+  --color-mahjong-frame: rgba(158, 142, 114, 0.38);
+  --shadow-mahjong: inset 0 1px 0 rgba(255, 253, 249, 0.9), 0 3px 6px rgba(29, 28, 25, 0.12);
 
   /* Animation */
   --dur-micro: 140ms;
@@ -170,7 +170,7 @@
   /* Tuiles de Mahjong (Map HSK - Nuit) */
   --color-mahjong-ivory: #212924;
   --color-mahjong-side: #445349;
-  --color-mahjong-jade-lip: #2b8a5c;
-  --color-mahjong-frame-red: rgba(229, 107, 97, 0.32);
-  --shadow-mahjong: 0 4px 8px rgba(8, 10, 9, 0.45);
+  --color-mahjong-base: #566359;
+  --color-mahjong-frame: rgba(184, 177, 163, 0.22);
+  --shadow-mahjong: inset 0 1px 0 rgba(224, 217, 204, 0.08), 0 4px 8px rgba(8, 10, 9, 0.45);
 }
