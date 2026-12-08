@@ -6,7 +6,7 @@ export const SKILL_AXES: SkillAxis[] = ['comp', 'listen', 'prod', 'ctx'];
 export const SKILL_LABELS: Record<SkillAxis, { label: string; desc: string }> = {
   comp: {
     label: 'Compréhension',
-    desc: 'Lire un hanzi et retrouver son sens, son image ou son pinyin',
+    desc: 'Lire un hanzi et retrouver son sens, son image, son pinyin ou relier des paires',
   },
   listen: {
     label: 'Écoute',
@@ -14,7 +14,7 @@ export const SKILL_LABELS: Record<SkillAxis, { label: string; desc: string }> = 
   },
   prod: {
     label: 'Production / Écriture',
-    desc: 'Retrouver le caractère chinois à partir du français ou d’une illustration',
+    desc: 'Retrouver ou assembler les caractères chinois et produire les tons exacts de chaque syllabe',
   },
   ctx: {
     label: 'Contexte',
@@ -26,11 +26,15 @@ export const SKILL_BY_KIND: Record<QuestionKind, SkillAxis> = {
   'hanzi-to-fr': 'comp',
   'hanzi-to-image': 'comp',
   'hanzi-to-pinyin': 'comp',
+  'pair-match': 'comp',
+  'true-false': 'comp',
   'audio-to-hanzi': 'listen',
   'audio-to-pinyin': 'listen',
   'audio-to-fr': 'listen',
   'fr-to-hanzi': 'prod',
   'image-to-hanzi': 'prod',
+  'char-build': 'prod',
+  'tone-pick': 'prod',
   'sentence-cloze': 'ctx',
   'sentence-order': 'ctx',
 };

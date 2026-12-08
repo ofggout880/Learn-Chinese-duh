@@ -1,5 +1,6 @@
 import type { HskLevel, HskSentence, HskWord, ProfileProgressState } from '../types/learning';
-import { getActiveErrorWordIds, getWordStatus } from './progressionEngine';
+import { getActiveErrorWordIds, getWordProgress, getWordStatus } from './progressionEngine';
+import { SKILL_BY_KIND } from './skillAxes';
 
 export type QuizSource =
   | { type: 'unit'; unitId: string }
@@ -21,7 +22,11 @@ export type QuestionKind =
   | 'fr-to-hanzi'
   | 'hanzi-to-pinyin'
   | 'sentence-cloze'
-  | 'sentence-order';
+  | 'sentence-order'
+  | 'pair-match'
+  | 'char-build'
+  | 'tone-pick'
+  | 'true-false';
 
 export type SelectableExerciseId =
   | 'audio-to-pinyin'
@@ -32,7 +37,11 @@ export type SelectableExerciseId =
   | 'hanzi-to-pinyin'
   | 'hanzi-to-fr'
   | 'fr-to-hanzi'
-  | 'images';
+  | 'images'
+  | 'pair-match'
+  | 'char-build'
+  | 'tone-pick'
+  | 'true-false';
 
 export interface SelectableExerciseMeta {
   id: SelectableExerciseId;
@@ -96,6 +105,30 @@ export const EXERCISE_TYPE_CATALOG: SelectableExerciseMeta[] = [
     desc: 'Associer l’illustration et le mot chinois',
     kinds: ['image-to-hanzi', 'hanzi-to-image'],
   },
+  {
+    id: 'pair-match',
+    label: 'Paires à relier',
+    desc: 'Associer 4 mots chinois et leurs traductions',
+    kinds: ['pair-match'],
+  },
+  {
+    id: 'char-build',
+    label: 'Assemblage de caractères',
+    desc: 'Recomposer un mot de plusieurs caractères dans l’ordre',
+    kinds: ['char-build'],
+  },
+  {
+    id: 'tone-pick',
+    label: 'Défi des tons',
+    desc: 'Trouver le ton exact (1 à 4 ou neutre) de chaque syllabe',
+    kinds: ['tone-pick'],
+  },
+  {
+    id: 'true-false',
+    label: 'Vrai ou Faux',
+    desc: 'Vérifier rapidement une traduction ou un pinyin proposé',
+    kinds: ['true-false'],
+  },
 ];
 
 export const ALL_SELECTABLE_EXERCISES: SelectableExerciseId[] = EXERCISE_TYPE_CATALOG.map((item) => item.id);
@@ -121,6 +154,21 @@ export interface QuizOption {
   isCorrect: boolean;
 }
 
+export interface MatchPairItem {
+  wordId: number;
+  hanzi: string;
+  pinyin: string;
+  fr: string;
+  audio: string;
+}
+
+export interface ToneSyllable {
+  hanziSegment: string;
+  base: string;
+  correctTone: 0 | 1 | 2 | 3 | 4;
+  raw: string;
+}
+
 export interface QuizQuestion {
   uid: string;
   kind: QuestionKind;
@@ -128,13 +176,251 @@ export interface QuizQuestion {
   promptTitle: string;
   promptMain: string;
   promptSub?: string;
+  hintPinyin?: string;
   audioPath?: string;
   illustrationPath?: string;
   options?: QuizOption[];
-  // For sentence-order
+  // For sentence-order & char-build
   sentence?: HskSentence;
   orderedTokens?: string[];
   shuffledTokens?: string[];
+  // For pair-match
+  matchPairs?: {
+    leftOrder: MatchPairItem[];
+    rightOrder: MatchPairItem[];
+  };
+  // For tone-pick
+  toneSyllables?: ToneSyllable[];
+  // For true-false
+  tfStatement?: {
+    mode: 'fr' | 'pinyin';
+    proposed: string;
+    isTrue: boolean;
+  };
+}
+
+const TONE_VOWEL_GROUPS: string[][] = [
+  ['a', 'ā', 'á', 'ǎ', 'à'],
+  ['e', 'ē', 'é', 'ě', 'è'],
+  ['i', 'ī', 'í', 'ǐ', 'ì'],
+  ['o', 'ō', 'ó', 'ǒ', 'ò'],
+  ['u', 'ū', 'ú', 'ǔ', 'ù'],
+  ['ü', 'ǖ', 'ǘ', 'ǚ', 'ǜ'],
+];
+
+const TONE_CHAR_TO_GROUP = new Map<string, string[]>();
+const TONE_CHAR_INFO = new Map<string, { tone: 1 | 2 | 3 | 4; base: string }>();
+for (const group of TONE_VOWEL_GROUPS) {
+  for (let i = 1; i < group.length; i += 1) {
+    TONE_CHAR_TO_GROUP.set(group[i], group);
+    TONE_CHAR_INFO.set(group[i], { tone: i as 1 | 2 | 3 | 4, base: group[0] });
+  }
+}
+
+const PINYIN_INITIALS = [
+  'zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l',
+  'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w', '',
+];
+const PINYIN_FINALS = [
+  'uang', 'iong', 'iang', 'eng', 'ing', 'ong', 'ang', 'iao', 'ian', 'uai', 'uan', 'üan',
+  'ai', 'ei', 'ui', 'ao', 'ou', 'iu', 'ie', 'üe', 'ue', 'er',
+  'an', 'en', 'in', 'un', 'ün', 'ia', 'ua', 'uo',
+  'a', 'o', 'e', 'i', 'u', 'ü',
+];
+const VALID_PINYIN_SYLLABLES = new Set<string>();
+for (const ini of PINYIN_INITIALS) {
+  for (const fin of PINYIN_FINALS) {
+    const syll = ini + fin;
+    if (syll) {
+      VALID_PINYIN_SYLLABLES.add(syll);
+      VALID_PINYIN_SYLLABLES.add(`${syll}r`);
+    }
+  }
+}
+
+function stripToneFromSyllable(syll: string): { base: string; tone: 0 | 1 | 2 | 3 | 4 } {
+  let tone: 0 | 1 | 2 | 3 | 4 = 0;
+  let base = '';
+  for (const ch of syll) {
+    const lower = ch.toLowerCase();
+    const info = TONE_CHAR_INFO.get(lower);
+    if (info) {
+      tone = info.tone;
+      base += ch === lower ? info.base : info.base.toUpperCase();
+    } else {
+      base += ch;
+    }
+  }
+  return { base, tone };
+}
+
+function splitPinyinChunk(chunk: string, expectedLen: number): string[] | null {
+  const n = chunk.length;
+  const results: string[][] = [];
+
+  const dfs = (pos: number, acc: string[]) => {
+    if (pos === n) {
+      results.push([...acc]);
+      return;
+    }
+    for (let end = n; end > pos; end -= 1) {
+      const sub = chunk.slice(pos, end);
+      let toneCount = 0;
+      for (const ch of sub) {
+        if (TONE_CHAR_INFO.has(ch.toLowerCase())) toneCount += 1;
+      }
+      if (toneCount > 1) continue;
+      const { base } = stripToneFromSyllable(sub);
+      if (VALID_PINYIN_SYLLABLES.has(base.toLowerCase())) {
+        acc.push(sub);
+        dfs(end, acc);
+        acc.pop();
+      }
+    }
+  };
+
+  dfs(0, []);
+  if (results.length === 0) return null;
+  if (expectedLen > 0) {
+    const exact = results.find((r) => r.length === expectedLen);
+    if (exact) return exact;
+  }
+  results.sort((a, b) => a.length - b.length);
+  return results[0];
+}
+
+export function parsePinyinSyllables(word: HskWord): ToneSyllable[] | null {
+  if (!word.pinyin || word.pinyin.includes('/')) return null;
+
+  const hanziChars = Array.from(word.hanzi);
+  const lowerPy = word.pinyin.toLowerCase();
+  const isErhua =
+    hanziChars.length >= 2 &&
+    hanziChars[hanziChars.length - 1] === '儿' &&
+    lowerPy.endsWith('r') &&
+    !lowerPy.endsWith('er') &&
+    !lowerPy.endsWith('’ér') &&
+    !lowerPy.endsWith("'ér") &&
+    !lowerPy.endsWith('ér');
+  const expectedCount = hanziChars.length - (isErhua ? 1 : 0);
+  if (expectedCount <= 0) return null;
+
+  const parts = word.pinyin.split(/[\s'’\-]+/).filter(Boolean);
+  let sylls: string[] = [];
+
+  if (parts.length === expectedCount) {
+    sylls = parts;
+  } else if (parts.length === 1) {
+    const split = splitPinyinChunk(parts[0], expectedCount);
+    if (!split) return null;
+    sylls = split;
+  } else {
+    for (const part of parts) {
+      const split = splitPinyinChunk(part, -1);
+      if (!split) return null;
+      sylls.push(...split);
+    }
+  }
+
+  if (sylls.length !== expectedCount) return null;
+
+  return sylls.map((raw, idx) => {
+    const { base, tone } = stripToneFromSyllable(raw);
+    return {
+      hanziSegment:
+        isErhua && idx === expectedCount - 1 ? hanziChars.slice(idx).join('') : hanziChars[idx],
+      base: base.toLowerCase(),
+      correctTone: tone,
+      raw,
+    };
+  });
+}
+
+export function generateToneVariants(pinyin: string): string[] {
+  if (!pinyin || pinyin.includes('/')) return [];
+  const chars = Array.from(pinyin);
+  const baseLower = pinyin.toLowerCase();
+  const variants = new Set<string>();
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    const group = TONE_CHAR_TO_GROUP.get(ch);
+    if (!group) continue;
+    for (const replacement of group) {
+      if (replacement === ch) continue;
+      const next = chars.slice(0, i).join('') + replacement + chars.slice(i + 1).join('');
+      if (next.toLowerCase() !== baseLower) {
+        variants.add(next);
+      }
+    }
+  }
+
+  return shuffle(Array.from(variants));
+}
+
+function normalizePinyinForMatch(pinyin: string): string {
+  return pinyin
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ü/gi, 'u')
+    .replace(/[\s'’\-]/g, '')
+    .toLowerCase();
+}
+
+export function maskWordInSentence(sentence: HskSentence, wordHanzi: string): string | null {
+  let cursor = 0;
+  for (const tok of sentence.tokens) {
+    if (!tok.word) continue;
+    const idx = sentence.hanzi.indexOf(tok.word, cursor);
+    if (idx < 0) break;
+    if (tok.word === wordHanzi) {
+      return sentence.hanzi.slice(0, idx) + '____' + sentence.hanzi.slice(idx + tok.word.length);
+    }
+    cursor = idx + tok.word.length;
+  }
+
+  if (Array.from(wordHanzi).length >= 2 && sentence.hanzi.includes(wordHanzi)) {
+    const idx = sentence.hanzi.indexOf(wordHanzi);
+    return sentence.hanzi.slice(0, idx) + '____' + sentence.hanzi.slice(idx + wordHanzi.length);
+  }
+  return null;
+}
+
+export function buildWordSentenceIndex(
+  words: HskWord[],
+  sentences: HskSentence[]
+): Map<number, HskSentence[]> {
+  const sentencesById = new Map<string, HskSentence>(sentences.map((s) => [s.id, s]));
+  const index = new Map<number, HskSentence[]>();
+
+  for (const word of words) {
+    const list: HskSentence[] = [];
+    const seen = new Set<string>();
+
+    if (word.sentenceId) {
+      const primary = sentencesById.get(word.sentenceId);
+      if (primary) {
+        list.push(primary);
+        seen.add(primary.id);
+      }
+    }
+
+    const wordCharLen = Array.from(word.hanzi).length;
+    for (const s of sentences) {
+      if (seen.has(s.id)) continue;
+      if (s.level > word.level) continue;
+      const hasToken = s.tokens.some((t) => t.word === word.hanzi);
+      const hasSub = wordCharLen >= 2 && s.hanzi.includes(word.hanzi);
+      if (hasToken || hasSub) {
+        list.push(s);
+        seen.add(s.id);
+      }
+    }
+
+    index.set(word.id, list);
+  }
+
+  return index;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -153,7 +439,40 @@ function pickDistractors(
   count: number,
   options: { requireIllustration?: boolean; uniqueSvg?: boolean; distinctField?: 'fr' | 'hanzi' | 'pinyin' }
 ): HskWord[] {
-  const candidates = shuffle([...pool.filter((w) => w.id !== target.id), ...allWords.filter((w) => w.id !== target.id)]);
+  const poolIds = new Set<number>(pool.map((w) => w.id));
+  const uniqueMap = new Map<number, HskWord>();
+  for (const w of pool) {
+    if (w.id !== target.id) uniqueMap.set(w.id, w);
+  }
+  for (const w of allWords) {
+    if (w.id !== target.id && !uniqueMap.has(w.id)) uniqueMap.set(w.id, w);
+  }
+
+  const targetChars = new Set<string>(
+    target.chars && target.chars.length > 0 ? target.chars : Array.from(target.hanzi)
+  );
+  const targetNormPy = normalizePinyinForMatch(target.pinyin);
+
+  const near: HskWord[] = [];
+  const theme: HskWord[] = [];
+  const level: HskWord[] = [];
+  const rest: HskWord[] = [];
+
+  for (const cand of uniqueMap.values()) {
+    const candChars = cand.chars && cand.chars.length > 0 ? cand.chars : Array.from(cand.hanzi);
+    const sharesChar = candChars.some((ch) => targetChars.has(ch));
+    const sameBasePy = normalizePinyinForMatch(cand.pinyin) === targetNormPy;
+    if (sharesChar || sameBasePy) {
+      near.push(cand);
+    } else if ((cand.categoryId === target.categoryId && cand.level === target.level) || poolIds.has(cand.id)) {
+      theme.push(cand);
+    } else if (cand.level === target.level) {
+      level.push(cand);
+    } else {
+      rest.push(cand);
+    }
+  }
+
   const chosen: HskWord[] = [];
   const usedIds = new Set<number>([target.id]);
   const usedHanzi = new Set<string>([target.hanzi]);
@@ -161,14 +480,14 @@ function pickDistractors(
   const usedPy = new Set<string>([target.pinyin.toLowerCase()]);
   const usedSvg = new Set<string>(target.illustration ? [target.illustration] : []);
 
-  for (const cand of candidates) {
-    if (chosen.length >= count) break;
-    if (usedIds.has(cand.id) || usedHanzi.has(cand.hanzi)) continue;
-    if (options.requireIllustration && !cand.illustration) continue;
-    if (options.uniqueSvg && cand.illustration && usedSvg.has(cand.illustration)) continue;
-    if (options.distinctField === 'fr' && usedFr.has(cand.fr.toLowerCase())) continue;
-    if (options.distinctField === 'pinyin' && usedPy.has(cand.pinyin.toLowerCase())) continue;
-    if (usedFr.has(cand.fr.toLowerCase())) continue;
+  const tryAccept = (cand: HskWord): boolean => {
+    if (chosen.length >= count) return false;
+    if (usedIds.has(cand.id) || usedHanzi.has(cand.hanzi)) return false;
+    if (options.requireIllustration && !cand.illustration) return false;
+    if (options.uniqueSvg && cand.illustration && usedSvg.has(cand.illustration)) return false;
+    if (options.distinctField === 'fr' && usedFr.has(cand.fr.toLowerCase())) return false;
+    if (options.distinctField === 'pinyin' && usedPy.has(cand.pinyin.toLowerCase())) return false;
+    if (usedFr.has(cand.fr.toLowerCase())) return false;
 
     usedIds.add(cand.id);
     usedHanzi.add(cand.hanzi);
@@ -176,6 +495,26 @@ function pickDistractors(
     usedPy.add(cand.pinyin.toLowerCase());
     if (cand.illustration) usedSvg.add(cand.illustration);
     chosen.push(cand);
+    return true;
+  };
+
+  const nearShuffled = shuffle(near);
+  const remainingNear: HskWord[] = [];
+  let pickedNear = false;
+  for (const cand of nearShuffled) {
+    if (!pickedNear && tryAccept(cand)) {
+      pickedNear = true;
+    } else {
+      remainingNear.push(cand);
+    }
+  }
+
+  for (const group of [shuffle(theme), shuffle(level), shuffle(rest), remainingNear]) {
+    for (const cand of group) {
+      if (chosen.length >= count) break;
+      tryAccept(cand);
+    }
+    if (chosen.length >= count) break;
   }
 
   return chosen;
@@ -188,8 +527,8 @@ function buildClozeQuestion(
   pool: HskWord[],
   allWords: HskWord[]
 ): QuizQuestion | null {
-  if (!sentence.hanzi.includes(word.hanzi)) return null;
-  const masked = sentence.hanzi.replace(word.hanzi, '____');
+  const masked = maskWordInSentence(sentence, word.hanzi);
+  if (!masked) return null;
   const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
   if (distractors.length < 3) return null;
 
@@ -269,21 +608,231 @@ export function selectSourceWords(
   return active.length > 0 ? active : allWords.filter((w) => w.level === 1);
 }
 
+function isSentenceOrderEligible(sent: HskSentence): boolean {
+  const nonEmptyCount = sent.tokens.filter((t) => t.word.trim().length > 0).length;
+  return nonEmptyCount >= 2 && nonEmptyCount <= 12;
+}
+
 function isKindApplicableToWord(
   kind: QuestionKind,
   word: HskWord,
-  sent: HskSentence | undefined
+  sentences: HskSentence[]
 ): boolean {
   if (kind === 'image-to-hanzi' || kind === 'hanzi-to-image') {
     return Boolean(word.illustration);
   }
   if (kind === 'sentence-cloze') {
-    return Boolean(sent && sent.hanzi.includes(word.hanzi));
+    return sentences.some((s) => maskWordInSentence(s, word.hanzi) !== null);
   }
   if (kind === 'sentence-order') {
-    return Boolean(sent && sent.tokens.filter((t) => t.word.trim().length > 0).length >= 2);
+    return sentences.some((s) => isSentenceOrderEligible(s));
+  }
+  if (kind === 'char-build') {
+    return Array.from(word.hanzi).length >= 2;
+  }
+  if (kind === 'tone-pick') {
+    return parsePinyinSyllables(word) !== null;
   }
   return true;
+}
+
+function buildPairMatchQuestion(
+  uid: string,
+  word: HskWord,
+  pool: HskWord[],
+  allWords: HskWord[]
+): QuizQuestion | null {
+  const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+  if (distractors.length < 3) return null;
+
+  const items: MatchPairItem[] = [word, ...distractors].map((w) => ({
+    wordId: w.id,
+    hanzi: w.hanzi,
+    pinyin: w.pinyin,
+    fr: w.fr,
+    audio: w.audio,
+  }));
+
+  const leftOrder = shuffle(items);
+  let rightOrder = shuffle(items);
+  if (rightOrder.every((it, idx) => it.wordId === leftOrder[idx].wordId)) {
+    rightOrder = [...rightOrder.slice(1), rightOrder[0]];
+  }
+
+  return {
+    uid,
+    kind: 'pair-match',
+    word,
+    promptTitle: 'Relie chaque mot chinois à sa traduction (sans erreur pour valider)',
+    promptMain: 'Paires à relier',
+    matchPairs: { leftOrder, rightOrder },
+  };
+}
+
+function buildCharBuildQuestion(
+  uid: string,
+  word: HskWord,
+  pool: HskWord[],
+  allWords: HskWord[]
+): QuizQuestion | null {
+  const targetChars = Array.from(word.hanzi);
+  if (targetChars.length < 2) return null;
+
+  const bankSize = Math.max(6, targetChars.length + 3);
+  const needed = bankSize - targetChars.length;
+  const targetSet = new Set(targetChars);
+  const distractorChars: string[] = [];
+  const used = new Set<string>();
+
+  const collectFrom = (list: HskWord[]) => {
+    for (const cand of shuffle(list)) {
+      if (distractorChars.length >= needed) break;
+      for (const ch of Array.from(cand.hanzi)) {
+        if (targetSet.has(ch) || used.has(ch)) continue;
+        used.add(ch);
+        distractorChars.push(ch);
+        if (distractorChars.length >= needed) break;
+      }
+    }
+  };
+
+  collectFrom(pool);
+  if (distractorChars.length < needed) {
+    collectFrom(allWords.filter((w) => w.level === word.level));
+  }
+  if (distractorChars.length < needed) {
+    collectFrom(allWords);
+  }
+
+  if (distractorChars.length < 2) return null;
+
+  return {
+    uid,
+    kind: 'char-build',
+    word,
+    promptTitle: 'Clique sur les caractères dans l’ordre pour écrire ce mot',
+    promptMain: word.fr,
+    hintPinyin: word.pinyin,
+    audioPath: word.audio,
+    orderedTokens: targetChars,
+    shuffledTokens: shuffle([...targetChars, ...distractorChars]),
+  };
+}
+
+function buildTonePickQuestion(uid: string, word: HskWord): QuizQuestion | null {
+  const toneSyllables = parsePinyinSyllables(word);
+  if (!toneSyllables || toneSyllables.length === 0) return null;
+
+  return {
+    uid,
+    kind: 'tone-pick',
+    word,
+    promptTitle:
+      toneSyllables.length === 1
+        ? 'Choisis le ton exact de cette syllabe'
+        : 'Choisis le ton exact de chaque syllabe du mot',
+    promptMain: word.hanzi,
+    promptSub: word.fr,
+    audioPath: word.audio,
+    toneSyllables,
+  };
+}
+
+function buildTrueFalseQuestion(
+  uid: string,
+  word: HskWord,
+  pool: HskWord[],
+  allWords: HskWord[],
+  hidePinyin: boolean
+): QuizQuestion | null {
+  const toneVars = generateToneVariants(word.pinyin);
+  const mode: 'fr' | 'pinyin' = toneVars.length > 0 && Math.random() < 0.4 ? 'pinyin' : 'fr';
+  const isTrue = Math.random() < 0.5;
+
+  let proposed: string;
+  if (mode === 'fr') {
+    if (isTrue) {
+      proposed = word.fr;
+    } else {
+      const dist = pickDistractors(word, pool, allWords, 1, { distinctField: 'fr' });
+      if (dist.length === 0) return null;
+      proposed = dist[0].fr;
+    }
+  } else {
+    proposed = isTrue ? word.pinyin : toneVars[0];
+  }
+
+  return {
+    uid,
+    kind: 'true-false',
+    word,
+    promptTitle:
+      mode === 'fr'
+        ? 'Cette traduction correspond-elle à ce mot ?'
+        : 'Ce pinyin (avec ses tons) est-il exact pour ce mot ?',
+    promptMain: word.hanzi,
+    promptSub: mode === 'fr' ? (hidePinyin ? undefined : word.pinyin) : word.fr,
+    ...(mode === 'fr' && hidePinyin ? { hintPinyin: word.pinyin } : {}),
+    audioPath: word.audio,
+    tfStatement: { mode, proposed, isTrue },
+    options: [
+      { id: 'tf-true', label: 'Vrai', isCorrect: isTrue },
+      { id: 'tf-false', label: 'Faux', isCorrect: !isTrue },
+    ],
+  };
+}
+
+function buildPinyinOptions(
+  word: HskWord,
+  pool: HskWord[],
+  allWords: HskWord[],
+  includeMeaningSublabel: boolean
+): QuizOption[] {
+  const rawVariants = generateToneVariants(word.pinyin).filter(
+    (v) => v.toLowerCase() !== word.pinyin.toLowerCase()
+  );
+  const usedLabels = new Set<string>([word.pinyin.toLowerCase()]);
+  const wrongOptions: QuizOption[] = [];
+
+  for (let i = 0; i < rawVariants.length && wrongOptions.length < 2; i += 1) {
+    const label = rawVariants[i];
+    if (usedLabels.has(label.toLowerCase())) continue;
+    usedLabels.add(label.toLowerCase());
+    wrongOptions.push({
+      id: `tone-${wrongOptions.length}`,
+      label,
+      ...(includeMeaningSublabel ? { sublabel: 'variante de ton' } : {}),
+      isCorrect: false,
+    });
+  }
+
+  const needed = 3 - wrongOptions.length;
+  if (needed > 0) {
+    const distractors = pickDistractors(word, pool, allWords, needed + 4, {
+      distinctField: 'pinyin',
+    });
+    for (const d of distractors) {
+      if (wrongOptions.length >= 3) break;
+      if (usedLabels.has(d.pinyin.toLowerCase())) continue;
+      usedLabels.add(d.pinyin.toLowerCase());
+      wrongOptions.push({
+        id: String(d.id),
+        label: d.pinyin,
+        ...(includeMeaningSublabel ? { sublabel: `${d.hanzi} (${d.fr})` } : {}),
+        isCorrect: false,
+      });
+    }
+  }
+
+  return shuffle([
+    {
+      id: String(word.id),
+      label: word.pinyin,
+      ...(includeMeaningSublabel ? { sublabel: `${word.hanzi} (${word.fr})` } : {}),
+      isCorrect: true,
+    },
+    ...wrongOptions,
+  ]);
 }
 
 function buildQuestionByKind(
@@ -292,13 +841,26 @@ function buildQuestionByKind(
   word: HskWord,
   sent: HskSentence | undefined,
   pool: HskWord[],
-  allWords: HskWord[]
+  allWords: HskWord[],
+  hidePinyin: boolean
 ): QuizQuestion | null {
   if (kind === 'sentence-cloze' && sent) {
     return buildClozeQuestion(uid, word, sent, pool, allWords);
   }
   if (kind === 'sentence-order' && sent) {
     return buildSentenceOrderQuestion(uid, word, sent);
+  }
+  if (kind === 'pair-match') {
+    return buildPairMatchQuestion(uid, word, pool, allWords);
+  }
+  if (kind === 'char-build') {
+    return buildCharBuildQuestion(uid, word, pool, allWords);
+  }
+  if (kind === 'tone-pick') {
+    return buildTonePickQuestion(uid, word);
+  }
+  if (kind === 'true-false') {
+    return buildTrueFalseQuestion(uid, word, pool, allWords, hidePinyin);
   }
   if (kind === 'image-to-hanzi' && word.illustration) {
     const distractors = pickDistractors(word, pool, allWords, 3, {
@@ -336,7 +898,8 @@ function buildQuestionByKind(
       word,
       promptTitle: 'Choisis l’illustration qui correspond à ce mot',
       promptMain: word.hanzi,
-      promptSub: word.pinyin,
+      promptSub: hidePinyin ? undefined : word.pinyin,
+      ...(hidePinyin ? { hintPinyin: word.pinyin } : {}),
       audioPath: word.audio,
       options: shuffle([
         {
@@ -375,7 +938,6 @@ function buildQuestionByKind(
     };
   }
   if (kind === 'audio-to-pinyin') {
-    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'pinyin' });
     return {
       uid,
       kind,
@@ -383,15 +945,7 @@ function buildQuestionByKind(
       promptTitle: 'Écoute la piste MP3 et choisis le bon pinyin',
       promptMain: 'Écoute audio',
       audioPath: word.audio,
-      options: shuffle([
-        { id: String(word.id), label: word.pinyin, sublabel: `${word.hanzi} (${word.fr})`, isCorrect: true },
-        ...distractors.map((d) => ({
-          id: String(d.id),
-          label: d.pinyin,
-          sublabel: `${d.hanzi} (${d.fr})`,
-          isCorrect: false,
-        })),
-      ]),
+      options: buildPinyinOptions(word, pool, allWords, true),
     };
   }
   if (kind === 'audio-to-fr') {
@@ -410,7 +964,6 @@ function buildQuestionByKind(
     };
   }
   if (kind === 'hanzi-to-pinyin') {
-    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'pinyin' });
     return {
       uid,
       kind,
@@ -419,10 +972,7 @@ function buildQuestionByKind(
       promptMain: word.hanzi,
       promptSub: word.fr,
       audioPath: word.audio,
-      options: shuffle([
-        { id: String(word.id), label: word.pinyin, isCorrect: true },
-        ...distractors.map((d) => ({ id: String(d.id), label: d.pinyin, isCorrect: false })),
-      ]),
+      options: buildPinyinOptions(word, pool, allWords, false),
     };
   }
   if (kind === 'fr-to-hanzi') {
@@ -452,7 +1002,8 @@ function buildQuestionByKind(
       word,
       promptTitle: 'Que signifie ce mot chinois ?',
       promptMain: word.hanzi,
-      promptSub: word.pinyin,
+      promptSub: hidePinyin ? undefined : word.pinyin,
+      ...(hidePinyin ? { hintPinyin: word.pinyin } : {}),
       audioPath: word.audio,
       options: shuffle([
         { id: String(word.id), label: word.fr, isCorrect: true },
@@ -470,11 +1021,31 @@ export function generateQuizSession(params: {
   count: number;
   allWords: HskWord[];
   sentencesById: Map<string, HskSentence>;
+  sentencesByWordId?: Map<number, HskSentence[]>;
   progress: ProfileProgressState;
 }): QuizQuestion[] {
-  const { source, format = 'mix', enabledKinds, count, allWords, sentencesById, progress } = params;
+  const {
+    source,
+    format = 'mix',
+    enabledKinds,
+    count,
+    allWords,
+    sentencesById,
+    sentencesByWordId,
+    progress,
+  } = params;
   let pool = selectSourceWords(source, allWords, progress);
   if (pool.length === 0) return [];
+
+  const getCandidateSentences = (word: HskWord): HskSentence[] => {
+    const indexed = sentencesByWordId?.get(word.id);
+    if (indexed && indexed.length > 0) return indexed;
+    if (word.sentenceId) {
+      const primary = sentencesById.get(word.sentenceId);
+      if (primary) return [primary];
+    }
+    return [];
+  };
 
   const hasCustomKinds = Boolean(enabledKinds && enabledKinds.length > 0);
   const customOnlyImages =
@@ -490,20 +1061,27 @@ export function generateQuizSession(params: {
   // Filter pool to words that can produce at least one requested custom kind
   if (hasCustomKinds) {
     const compatiblePool = pool.filter((w) => {
-      const sent = w.sentenceId ? sentencesById.get(w.sentenceId) : undefined;
-      return enabledKinds!.some((k) => isKindApplicableToWord(k, w, sent));
+      const candidates = getCandidateSentences(w);
+      return enabledKinds!.some((k) => isKindApplicableToWord(k, w, candidates));
     });
     if (compatiblePool.length === 0) return [];
     pool = compatiblePool;
   }
 
+  const now = Date.now();
+  const cooldownMs = 20 * 60 * 1000;
   const sortByPriority = (list: HskWord[]) =>
     shuffle(list).sort((a, b) => {
-      const sa = getWordStatus(progress, a.id);
-      const sb = getWordStatus(progress, b.id);
+      const pa = getWordProgress(progress, a.id);
+      const pb = getWordProgress(progress, b.id);
+      const sa = pa.status;
+      const sb = pb.status;
       const weightA = sa === 1 || sa === 2 ? 0 : sa === 0 ? 1 : 2;
       const weightB = sb === 1 || sb === 2 ? 0 : sb === 0 ? 1 : 2;
-      return weightA - weightB;
+      if (weightA !== weightB) return weightA - weightB;
+      const coolA = pa.updatedAt > 0 && now - pa.updatedAt < cooldownMs ? 1 : 0;
+      const coolB = pb.updatedAt > 0 && now - pb.updatedAt < cooldownMs ? 1 : 0;
+      return coolA - coolB;
     });
 
   let sortedPool: HskWord[];
@@ -537,38 +1115,76 @@ export function generateQuizSession(params: {
   }
 
   const chosenWords: HskWord[] = [];
-  for (let i = 0; i < count; i += 1) {
-    if (i < sortedPool.length) {
-      chosenWords.push(sortedPool[i]);
-    } else if (pool.length > 0 && sortedPool.length < count) {
-      // Only repeat if source pool is smaller than requested count
-      chosenWords.push(pool[i % pool.length]);
+  for (let i = 0; i < sortedPool.length && chosenWords.length < count; i += 1) {
+    chosenWords.push(sortedPool[i]);
+  }
+  while (chosenWords.length < count && pool.length > 0) {
+    const round = shuffle(pool);
+    if (
+      round.length >= 2 &&
+      chosenWords.length > 0 &&
+      round[0].id === chosenWords[chosenWords.length - 1].id
+    ) {
+      const swapIdx = 1 + Math.floor(Math.random() * (round.length - 1));
+      [round[0], round[swapIdx]] = [round[swapIdx], round[0]];
+    }
+    for (let i = 0; i < round.length && chosenWords.length < count; i += 1) {
+      chosenWords.push(round[i]);
     }
   }
 
   const questions: QuizQuestion[] = [];
+  const kindCountInSession = new Map<QuestionKind, number>();
+  const usedPairs = new Set<string>();
+  const usedSentenceIds = new Set<string>();
+  let prevKind: QuestionKind | null = null;
+
+  const pickSentenceForKind = (
+    kind: QuestionKind,
+    word: HskWord,
+    candidates: HskSentence[]
+  ): HskSentence | undefined => {
+    if (kind === 'sentence-cloze') {
+      const eligible = candidates.filter((s) => maskWordInSentence(s, word.hanzi) !== null);
+      if (eligible.length === 0) return undefined;
+      const unused = eligible.filter((s) => !usedSentenceIds.has(s.id));
+      const list = unused.length > 0 ? unused : eligible;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    if (kind === 'sentence-order') {
+      const eligible = candidates.filter((s) => isSentenceOrderEligible(s));
+      if (eligible.length === 0) return undefined;
+      const unused = eligible.filter((s) => !usedSentenceIds.has(s.id));
+      const list = unused.length > 0 ? unused : eligible;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    return (word.sentenceId ? sentencesById.get(word.sentenceId) : undefined) || candidates[0];
+  };
 
   for (let i = 0; i < chosenWords.length; i += 1) {
     const word = chosenWords[i];
     const uid = `q-${i}-${word.id}-${Math.random().toString(36).slice(2, 7)}`;
-    const sent = word.sentenceId ? sentencesById.get(word.sentenceId) : undefined;
+    const candidates = getCandidateSentences(word);
+    const hidePinyin = getWordStatus(progress, word.id) >= 2;
 
     let allowedKinds: QuestionKind[] = [];
     if (hasCustomKinds) {
-      allowedKinds = enabledKinds!.filter((k) => isKindApplicableToWord(k, word, sent));
+      allowedKinds = enabledKinds!.filter((k) => isKindApplicableToWord(k, word, candidates));
     } else if (format === 'images') {
       if (word.illustration) allowedKinds.push('image-to-hanzi', 'hanzi-to-image');
       else allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi');
     } else if (format === 'audio') {
       allowedKinds.push('audio-to-hanzi', 'audio-to-pinyin', 'audio-to-fr');
     } else if (format === 'vocab') {
-      allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi', 'hanzi-to-pinyin');
+      allowedKinds.push('hanzi-to-fr', 'fr-to-hanzi', 'hanzi-to-pinyin', 'pair-match', 'true-false');
+      if (isKindApplicableToWord('char-build', word, candidates)) allowedKinds.push('char-build');
+      if (isKindApplicableToWord('tone-pick', word, candidates)) allowedKinds.push('tone-pick');
     } else if (format === 'sentences') {
-      if (sent) {
-        if (sent.hanzi.includes(word.hanzi)) allowedKinds.push('sentence-cloze');
-        if (sent.tokens.filter((t) => t.word.trim().length > 0).length >= 2) {
-          allowedKinds.push('sentence-order');
-        }
+      if (candidates.some((s) => maskWordInSentence(s, word.hanzi) !== null)) {
+        allowedKinds.push('sentence-cloze');
+      }
+      if (candidates.some((s) => isSentenceOrderEligible(s))) {
+        allowedKinds.push('sentence-order');
       }
       if (allowedKinds.length === 0) allowedKinds.push('hanzi-to-fr');
     } else {
@@ -580,30 +1196,73 @@ export function generateQuizSession(params: {
         'audio-to-fr',
         'hanzi-to-fr',
         'fr-to-hanzi',
-        'hanzi-to-pinyin'
+        'hanzi-to-pinyin',
+        'pair-match',
+        'true-false'
       );
-      if (sent) {
-        if (sent.hanzi.includes(word.hanzi)) allowedKinds.push('sentence-cloze');
-        if (sent.tokens.length >= 2 && sent.tokens.length <= 12) allowedKinds.push('sentence-order');
+      if (isKindApplicableToWord('char-build', word, candidates)) allowedKinds.push('char-build');
+      if (isKindApplicableToWord('tone-pick', word, candidates)) allowedKinds.push('tone-pick');
+      if (candidates.some((s) => maskWordInSentence(s, word.hanzi) !== null)) {
+        allowedKinds.push('sentence-cloze');
+      }
+      if (candidates.some((s) => isSentenceOrderEligible(s))) {
+        allowedKinds.push('sentence-order');
       }
     }
 
+    const wordProg = progress.words[String(word.id)];
+    const recent = wordProg?.recentKinds || [];
+    const lastRecent = recent.length > 0 ? recent[recent.length - 1] : null;
+
+    const rankedKinds = allowedKinds
+      .map((kind) => {
+        let score = Math.random();
+        if (lastRecent === kind) {
+          score -= 20;
+        } else if (recent.includes(kind)) {
+          score -= 10;
+        }
+        if (usedPairs.has(`${word.id}|${kind}`)) {
+          score -= 8;
+        }
+        if (prevKind === kind) {
+          score -= 2;
+        }
+        const usedCount = kindCountInSession.get(kind) || 0;
+        score -=
+          kind === 'pair-match' && allowedKinds.length > 1
+            ? Math.min(6, 1.8 * usedCount)
+            : Math.min(4, 0.4 * usedCount);
+        const axis = SKILL_BY_KIND[kind];
+        if (!wordProg?.skills?.[axis]?.ok) {
+          score += 1.5;
+        }
+        return { kind, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .map((item) => item.kind);
+
     let q: QuizQuestion | null = null;
-    if (allowedKinds.length > 0) {
-      const startOffset = i % allowedKinds.length;
-      for (let attempt = 0; attempt < allowedKinds.length && !q; attempt += 1) {
-        const candidateKind = allowedKinds[(startOffset + attempt) % allowedKinds.length];
-        q = buildQuestionByKind(candidateKind, uid, word, sent, pool, allWords);
-      }
+    for (const candidateKind of rankedKinds) {
+      const chosenSent = pickSentenceForKind(candidateKind, word, candidates);
+      q = buildQuestionByKind(candidateKind, uid, word, chosenSent, pool, allWords, hidePinyin);
+      if (q) break;
     }
 
     if (!q && !hasCustomKinds) {
       // Safe universal fallback: hanzi-to-fr (only when not strictly pinned to custom kinds)
-      q = buildQuestionByKind('hanzi-to-fr', uid, word, sent, pool, allWords);
+      const fallbackSent = pickSentenceForKind('hanzi-to-fr', word, candidates);
+      q = buildQuestionByKind('hanzi-to-fr', uid, word, fallbackSent, pool, allWords, hidePinyin);
     }
 
     if (q) {
       questions.push(q);
+      kindCountInSession.set(q.kind, (kindCountInSession.get(q.kind) || 0) + 1);
+      usedPairs.add(`${word.id}|${q.kind}`);
+      prevKind = q.kind;
+      if ((q.kind === 'sentence-cloze' || q.kind === 'sentence-order') && q.sentence) {
+        usedSentenceIds.add(q.sentence.id);
+      }
     }
   }
 

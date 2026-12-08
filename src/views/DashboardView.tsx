@@ -2,8 +2,14 @@ import { AlertTriangle, ArrowRight, BookOpen, Grid3X3, Play } from 'lucide-react
 import { useMemo, useState } from 'react';
 import type { DetailTarget } from '../components/WordDetailModal';
 import { CATEGORIES, HSK_WORDS } from '../services/hskCatalog';
-import { countWordStatuses, getActiveErrorWordIds, getWordStatus } from '../services/progressionEngine';
+import {
+  computeSkillCoverage,
+  countWordStatuses,
+  getActiveErrorWordIds,
+  getWordStatus,
+} from '../services/progressionEngine';
 import type { QuizFormatFilter, QuizSource } from '../services/quizGenerator';
+import { SKILL_AXES, SKILL_LABELS } from '../services/skillAxes';
 import type { AppTab, HskLevel, MasteryStatus, ProfileId, ProfileProgressState } from '../types/learning';
 
 interface DashboardViewProps {
@@ -38,10 +44,11 @@ export function DashboardView({
     return ([1, 2, 3] as HskLevel[]).map((lvl) => {
       const words = HSK_WORDS.filter((w) => w.level === lvl);
       const counts = countWordStatuses(words, progress);
+      const skills = computeSkillCoverage(words, progress);
       const known = counts[3];
       const active = counts[1] + counts[2] + counts[3];
       const pctKnown = words.length ? known / words.length : 0;
-      return { level: lvl, words, counts, known, active, pctKnown };
+      return { level: lvl, words, counts, skills, known, active, pctKnown };
     });
   }, [progress]);
 
@@ -212,6 +219,52 @@ export function DashboardView({
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="surface-panel section-gap" aria-label="Compétences par niveau HSK">
+        <h2 className="section-heading">Compétences par niveau HSK</h2>
+        <p className="page-desc" style={{ marginBottom: 14 }}>
+          Calculé à partir de tes réponses aux quiz : un mot est validé sur une compétence après 2 bonnes réponses d’affilée dans ce type d’exercice.
+        </p>
+        <div className="skills-levels-grid">
+          {levelStats.map((st) => (
+            <div key={st.level} className="skill-level-card">
+              <div className="level-row-head">
+                <span className="level-name">HSK {st.level}</span>
+                <span className="tabular-num page-desc">{st.words.length} mots</span>
+              </div>
+              <div className="skill-rows">
+                {SKILL_AXES.map((axis) => {
+                  const cov = st.skills[axis];
+                  const meta = SKILL_LABELS[axis];
+                  return (
+                    <div key={axis} className="skill-row-wrap">
+                      <div className="skill-row">
+                        <span className="skill-label" title={meta.desc}>
+                          {meta.label}
+                        </span>
+                        <span
+                          className="meter-track"
+                          role="progressbar"
+                          aria-label={`${meta.label} HSK ${st.level}`}
+                          aria-valuenow={cov.pct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                        >
+                          <span className="meter-fill" style={{ transform: `scaleX(${cov.pct / 100})` }} />
+                        </span>
+                        <span className="skill-pct tabular-num">{cov.pct} %</span>
+                      </div>
+                      <div className="page-desc skill-sub tabular-num">
+                        {cov.validated} / {cov.total} mots validés
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

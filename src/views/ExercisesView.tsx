@@ -1,5 +1,5 @@
 import { AlertTriangle, Check, CheckCircle2, Eye, EyeOff, Play, Plus, RotateCcw, Volume2, XCircle } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExampleSentenceBlock } from '../components/ExampleSentenceBlock';
 import { audioPlayer } from '../services/audioPlayer';
 import {
@@ -7,8 +7,10 @@ import {
   HSK_UNITS,
   HSK_WORDS,
   categoriesById,
+  getWordChars,
   getWordsForUnit,
   sentencesById,
+  sentencesByWordId,
   unitsById,
 } from '../services/hskCatalog';
 import {
@@ -21,6 +23,7 @@ import {
   EXERCISE_TYPE_CATALOG,
   expandSelectableExercises,
   generateQuizSession,
+  parsePinyinSyllables,
   selectSourceWords,
   type QuestionKind,
   type QuizFormatFilter,
@@ -66,6 +69,12 @@ function isWordCompatibleWithKind(word: (typeof HSK_WORDS)[number], kind: Questi
   if (kind === 'image-to-hanzi' || kind === 'hanzi-to-image') {
     return Boolean(word.illustration);
   }
+  if (kind === 'char-build') {
+    return Array.from(word.hanzi).length >= 2;
+  }
+  if (kind === 'tone-pick') {
+    return parsePinyinSyllables(word) !== null;
+  }
   const sent = word.sentenceId ? sentencesById.get(word.sentenceId) : undefined;
   if (kind === 'sentence-cloze') {
     return Boolean(sent && sent.hanzi.includes(word.hanzi));
@@ -75,6 +84,14 @@ function isWordCompatibleWithKind(word: (typeof HSK_WORDS)[number], kind: Questi
   }
   return true;
 }
+
+const TONE_CHOICES: Array<{ tone: 0 | 1 | 2 | 3 | 4; label: string; name: string }> = [
+  { tone: 1, label: '1 ˉ', name: '1er ton' },
+  { tone: 2, label: '2 ˊ', name: '2e ton' },
+  { tone: 3, label: '3 ˇ', name: '3e ton' },
+  { tone: 4, label: '4 ˋ', name: '4e ton' },
+  { tone: 0, label: 'Neutre ·', name: 'ton neutre' },
+];
 
 export function ExercisesView({
   progress,
@@ -108,6 +125,13 @@ export function ExercisesView({
   const [qIndex, setQIndex] = useState(0);
   const [selectedOptId, setSelectedOptId] = useState<string | null>(null);
   const [pickedTokens, setPickedTokens] = useState<number[]>([]);
+  const [pickedTones, setPickedTones] = useState<Array<number | null>>([]);
+  const [selectedLeftId, setSelectedLeftId] = useState<number | null>(null);
+  const [selectedRightId, setSelectedRightId] = useState<number | null>(null);
+  const [matchedIds, setMatchedIds] = useState<number[]>([]);
+  const [mismatchPair, setMismatchPair] = useState<{ leftId: number; rightId: number } | null>(null);
+  const [matchMistakes, setMatchMistakes] = useState(0);
+  const mismatchTimerRef = useRef<number | null>(null);
   const [answeredCorrect, setAnsweredCorrect] = useState<boolean | null>(null);
   const [statusShift, setStatusShift] = useState<{ prev: MasteryStatus; next: MasteryStatus } | null>(null);
   const [outcomes, setOutcomes] = useState<SessionOutcome[]>([]);
@@ -117,6 +141,31 @@ export function ExercisesView({
   useEffect(() => {
     return audioPlayer.subscribe(setPlayingPath);
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (mismatchTimerRef.current !== null) {
+        window.clearTimeout(mismatchTimerRef.current);
+      }
+    };
+  }, []);
+
+  const resetInteractiveState = () => {
+    if (mismatchTimerRef.current !== null) {
+      window.clearTimeout(mismatchTimerRef.current);
+      mismatchTimerRef.current = null;
+    }
+    setSelectedOptId(null);
+    setPickedTokens([]);
+    setPickedTones([]);
+    setSelectedLeftId(null);
+    setSelectedRightId(null);
+    setMatchedIds([]);
+    setMismatchPair(null);
+    setMatchMistakes(0);
+    setAnsweredCorrect(null);
+    setStatusShift(null);
+  };
 
   const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
 
@@ -134,6 +183,7 @@ export function ExercisesView({
       count,
       allWords: HSK_WORDS,
       sentencesById,
+      sentencesByWordId,
       progress,
     });
     setLastSessionConfig({
@@ -143,10 +193,7 @@ export function ExercisesView({
     });
     setQuestions(generated);
     setQIndex(0);
-    setSelectedOptId(null);
-    setPickedTokens([]);
-    setAnsweredCorrect(null);
-    setStatusShift(null);
+    resetInteractiveState();
     setOutcomes([]);
     setShowPromptPinyin(false);
   };
@@ -238,6 +285,7 @@ export function ExercisesView({
 
   useEffect(() => {
     setShowPromptPinyin(false);
+    resetInteractiveState();
     if (currentQuestion && currentQuestion.kind.startsWith('audio-to-')) {
       if (currentQuestion.audioPath) {
         audioPlayer.play(currentQuestion.audioPath, currentQuestion.word.hanzi);
@@ -286,40 +334,82 @@ export function ExercisesView({
   const base = (import.meta.env?.BASE_URL as string | undefined) || './';
   const normBase = base.endsWith('/') ? base : `${base}/`;
 
-  const handleSelectOption = (opt: QuizOption) => {
-    if (answeredCorrect !== null || !currentQuestion) return;
-    setSelectedOptId(opt.id);
-    const ok = opt.isCorrect;
+  const finalizeQuestionAnswer = (ok: boolean, audioText?: string) => {
+    if (!currentQuestion) return;
     setAnsweredCorrect(ok);
     const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok, currentQuestion.kind);
     setStatusShift({ prev: prevStatus, next: nextStatus });
     setOutcomes((prev) => [...prev, { question: currentQuestion, isCorrect: ok, prevStatus, nextStatus }]);
     if (currentQuestion.audioPath) {
-      audioPlayer.play(currentQuestion.audioPath, currentQuestion.word.hanzi);
+      audioPlayer.play(currentQuestion.audioPath, audioText ?? currentQuestion.word.hanzi);
     }
+  };
+
+  const handleSelectOption = (opt: QuizOption) => {
+    if (answeredCorrect !== null || !currentQuestion) return;
+    setSelectedOptId(opt.id);
+    finalizeQuestionAnswer(opt.isCorrect);
   };
 
   const handleValidateSentenceOrder = () => {
     if (answeredCorrect !== null || !currentQuestion || !currentQuestion.shuffledTokens || !currentQuestion.orderedTokens) return;
     const built = pickedTokens.map((idx) => currentQuestion.shuffledTokens![idx]).join('');
     const expected = currentQuestion.orderedTokens.join('');
-    const ok = built === expected;
-    setAnsweredCorrect(ok);
-    const { prevStatus, nextStatus } = onAnswerWord(currentQuestion.word.id, ok, currentQuestion.kind);
-    setStatusShift({ prev: prevStatus, next: nextStatus });
-    setOutcomes((prev) => [...prev, { question: currentQuestion, isCorrect: ok, prevStatus, nextStatus }]);
-    if (currentQuestion.audioPath) {
-      audioPlayer.play(currentQuestion.audioPath, currentQuestion.sentence?.hanzi);
+    finalizeQuestionAnswer(built === expected, currentQuestion.sentence?.hanzi);
+  };
+
+  const handleValidateCharBuild = () => {
+    if (answeredCorrect !== null || !currentQuestion || !currentQuestion.shuffledTokens || !currentQuestion.orderedTokens) return;
+    const built = pickedTokens.map((idx) => currentQuestion.shuffledTokens![idx]).join('');
+    const expected = currentQuestion.orderedTokens.join('');
+    finalizeQuestionAnswer(built === expected);
+  };
+
+  const handleValidateTonePick = () => {
+    if (answeredCorrect !== null || !currentQuestion || !currentQuestion.toneSyllables) return;
+    const ok = currentQuestion.toneSyllables.every((s, idx) => pickedTones[idx] === s.correctTone);
+    finalizeQuestionAnswer(ok);
+  };
+
+  const resolvePairAttempt = (leftId: number, rightId: number) => {
+    if (answeredCorrect !== null || !currentQuestion || !currentQuestion.matchPairs) return;
+    if (mismatchTimerRef.current !== null) {
+      window.clearTimeout(mismatchTimerRef.current);
+      mismatchTimerRef.current = null;
+    }
+    setMismatchPair(null);
+
+    if (leftId === rightId) {
+      if (matchedIds.includes(leftId)) return;
+      const nextMatched = [...matchedIds, leftId];
+      setMatchedIds(nextMatched);
+      setSelectedLeftId(null);
+      setSelectedRightId(null);
+
+      const matchedItem = currentQuestion.matchPairs.leftOrder.find((it) => it.wordId === leftId);
+      if (matchedItem?.audio) {
+        audioPlayer.play(matchedItem.audio, matchedItem.hanzi);
+      }
+
+      if (nextMatched.length === currentQuestion.matchPairs.leftOrder.length) {
+        finalizeQuestionAnswer(matchMistakes === 0);
+      }
+    } else {
+      setMatchMistakes((m) => m + 1);
+      setSelectedLeftId(null);
+      setSelectedRightId(null);
+      setMismatchPair({ leftId, rightId });
+      mismatchTimerRef.current = window.setTimeout(() => {
+        setMismatchPair(null);
+        mismatchTimerRef.current = null;
+      }, 550);
     }
   };
 
   const handleNextQuestion = () => {
     const nextIdx = qIndex + 1;
     setQIndex(nextIdx);
-    setSelectedOptId(null);
-    setPickedTokens([]);
-    setAnsweredCorrect(null);
-    setStatusShift(null);
+    resetInteractiveState();
     if (nextIdx >= questions.length) {
       onCompleteSession();
     }
@@ -433,10 +523,13 @@ export function ExercisesView({
 
         <article className="surface-panel">
           {currentQuestion.kind !== 'image-to-hanzi' &&
+            currentQuestion.kind !== 'pair-match' &&
             !currentQuestion.kind.startsWith('audio-to-') && (
               <h2
                 className={
-                  currentQuestion.kind === 'fr-to-hanzi' || currentQuestion.kind === 'sentence-order'
+                  currentQuestion.kind === 'fr-to-hanzi' ||
+                  currentQuestion.kind === 'sentence-order' ||
+                  currentQuestion.kind === 'char-build'
                     ? 'fr-lead'
                     : currentQuestion.kind === 'sentence-cloze'
                       ? 'sentence-hanzi'
@@ -455,9 +548,9 @@ export function ExercisesView({
             </div>
           )}
 
-          {currentQuestion.promptSub &&
+          {(currentQuestion.promptSub || currentQuestion.hintPinyin) &&
             currentQuestion.kind !== 'hanzi-to-pinyin' &&
-            (currentQuestion.kind === 'sentence-order' ? (
+            (currentQuestion.kind === 'sentence-order' || currentQuestion.hintPinyin ? (
               <div className="toolbar-row" style={{ marginTop: 8 }}>
                 <button
                   type="button"
@@ -468,7 +561,11 @@ export function ExercisesView({
                   {showPromptPinyin ? <EyeOff size={14} /> : <Eye size={14} />}
                   <span>{showPromptPinyin ? 'Masquer le pinyin' : 'Afficher le pinyin'}</span>
                 </button>
-                {showPromptPinyin && <span className="sentence-pinyin">{currentQuestion.promptSub}</span>}
+                {showPromptPinyin && (
+                  <span className="sentence-pinyin">
+                    {currentQuestion.hintPinyin || currentQuestion.promptSub}
+                  </span>
+                )}
               </div>
             ) : (
               <p className="page-desc">{currentQuestion.promptSub}</p>
@@ -487,8 +584,19 @@ export function ExercisesView({
             </div>
           )}
 
+          {currentQuestion.kind === 'true-false' && currentQuestion.tfStatement && (
+            <div className="tf-statement-card">
+              <span className="tf-statement-label">
+                {currentQuestion.tfStatement.mode === 'fr' ? 'Traduction proposée' : 'Pinyin proposé'}
+              </span>
+              <strong className="tf-statement-value">{currentQuestion.tfStatement.proposed}</strong>
+            </div>
+          )}
+
           {currentQuestion.options && (
-            <div className="quiz-options-grid">
+            <div
+              className={`quiz-options-grid ${currentQuestion.kind === 'true-false' ? 'is-true-false' : ''}`}
+            >
               {currentQuestion.options.map((opt) => {
                 let stateClass = '';
                 if (answeredCorrect !== null) {
@@ -514,7 +622,8 @@ export function ExercisesView({
                       className={
                         opt.illustration ||
                         currentQuestion.kind.endsWith('-to-fr') ||
-                        currentQuestion.kind.endsWith('-to-pinyin')
+                        currentQuestion.kind.endsWith('-to-pinyin') ||
+                        currentQuestion.kind === 'true-false'
                           ? 'fr-lead'
                           : 'quiz-option-hanzi'
                       }
@@ -527,6 +636,231 @@ export function ExercisesView({
                   </button>
                 );
               })}
+            </div>
+          )}
+
+          {currentQuestion.kind === 'char-build' &&
+            currentQuestion.orderedTokens &&
+            currentQuestion.shuffledTokens && (
+              <div>
+                <div className="char-slots-tray" aria-label="Mot composé">
+                  {currentQuestion.orderedTokens.map((_, pos) => {
+                    const tokIdx = pickedTokens[pos];
+                    if (tokIdx !== undefined) {
+                      const slotState =
+                        answeredCorrect === null
+                          ? ''
+                          : answeredCorrect
+                            ? 'is-correct'
+                            : 'is-wrong';
+                      return (
+                        <button
+                          key={`slot-${pos}`}
+                          type="button"
+                          className={`char-slot-btn is-filled ${slotState}`}
+                          disabled={answeredCorrect !== null}
+                          onClick={() => setPickedTokens((prev) => prev.filter((__, p) => p !== pos))}
+                        >
+                          {currentQuestion.shuffledTokens![tokIdx]}
+                        </button>
+                      );
+                    }
+                    return (
+                      <span key={`slot-${pos}`} className="char-slot-placeholder">
+                        _
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <div className="token-bank">
+                  {currentQuestion.shuffledTokens.map((tok, idx) => {
+                    const used = pickedTokens.includes(idx);
+                    return (
+                      <button
+                        key={`${tok}-${idx}`}
+                        type="button"
+                        className="token-chip"
+                        disabled={
+                          used ||
+                          answeredCorrect !== null ||
+                          pickedTokens.length >= currentQuestion.orderedTokens!.length
+                        }
+                        onClick={() => setPickedTokens((prev) => [...prev, idx])}
+                      >
+                        {tok}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {answeredCorrect === null && (
+                  <div className="toolbar-row section-gap">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={pickedTokens.length !== currentQuestion.orderedTokens.length}
+                      onClick={handleValidateCharBuild}
+                    >
+                      Valider le mot
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setPickedTokens([])}
+                    >
+                      Effacer
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+          {currentQuestion.kind === 'tone-pick' && currentQuestion.toneSyllables && (
+            <div>
+              <div className="tone-syllables-list">
+                {currentQuestion.toneSyllables.map((syll, sIdx) => (
+                  <div key={`${syll.hanziSegment}-${sIdx}`} className="tone-syllable-row">
+                    <div className="tone-syllable-head">
+                      <span className="tone-syll-hanzi">{syll.hanziSegment}</span>
+                      <span className="tone-syll-base">
+                        {answeredCorrect !== null ? syll.raw : syll.base}
+                      </span>
+                    </div>
+                    <div className="tone-choices-row" role="group" aria-label={`Ton de ${syll.base}`}>
+                      {TONE_CHOICES.map(({ tone, label, name }) => {
+                        const selected = pickedTones[sIdx] === tone;
+                        let stateClass = selected ? 'is-selected' : '';
+                        if (answeredCorrect !== null) {
+                          if (syll.correctTone === tone) stateClass = 'is-correct';
+                          else if (selected) stateClass = 'is-wrong';
+                          else stateClass = '';
+                        }
+                        return (
+                          <button
+                            key={tone}
+                            type="button"
+                            className={`tone-choice-btn ${stateClass}`}
+                            aria-label={`${syll.base} ${name}`}
+                            aria-pressed={selected}
+                            disabled={answeredCorrect !== null}
+                            onClick={() =>
+                              setPickedTones((prev) => {
+                                const next = [...prev];
+                                next[sIdx] = tone;
+                                return next;
+                              })
+                            }
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {answeredCorrect === null && (
+                <div className="toolbar-row section-gap">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={currentQuestion.toneSyllables.some(
+                      (_, idx) => pickedTones[idx] === null || pickedTones[idx] === undefined
+                    )}
+                    onClick={handleValidateTonePick}
+                  >
+                    Valider les tons
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {currentQuestion.kind === 'pair-match' && currentQuestion.matchPairs && (
+            <div>
+              <p className="page-desc tabular-num" style={{ marginTop: 8 }}>
+                Paires reliées : {matchedIds.length} sur {currentQuestion.matchPairs.leftOrder.length}
+                {matchMistakes > 0
+                  ? ` · ${matchMistakes} erreur${matchMistakes > 1 ? 's' : ''}`
+                  : ''}
+              </p>
+
+              <div className="pair-match-board">
+                <div className="pair-match-col" role="group" aria-label="Mots chinois">
+                  {currentQuestion.matchPairs.leftOrder.map((item) => {
+                    const isMatched = matchedIds.includes(item.wordId);
+                    const isSelected = selectedLeftId === item.wordId;
+                    const isMismatch = mismatchPair?.leftId === item.wordId;
+                    const stateClass = isMatched
+                      ? 'is-matched'
+                      : isMismatch
+                        ? 'is-mismatch'
+                        : isSelected
+                          ? 'is-selected'
+                          : '';
+                    return (
+                      <button
+                        key={`left-${item.wordId}`}
+                        type="button"
+                        className={`pair-match-btn is-hanzi ${stateClass}`}
+                        disabled={isMatched || answeredCorrect !== null}
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          if (isMatched || answeredCorrect !== null) return;
+                          if (selectedLeftId === item.wordId) {
+                            setSelectedLeftId(null);
+                          } else if (selectedRightId !== null) {
+                            resolvePairAttempt(item.wordId, selectedRightId);
+                          } else {
+                            setSelectedLeftId(item.wordId);
+                          }
+                        }}
+                      >
+                        <span>{item.hanzi}</span>
+                        {isMatched && <span className="pair-match-sub">{item.pinyin}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pair-match-col" role="group" aria-label="Traductions françaises">
+                  {currentQuestion.matchPairs.rightOrder.map((item) => {
+                    const isMatched = matchedIds.includes(item.wordId);
+                    const isSelected = selectedRightId === item.wordId;
+                    const isMismatch = mismatchPair?.rightId === item.wordId;
+                    const stateClass = isMatched
+                      ? 'is-matched'
+                      : isMismatch
+                        ? 'is-mismatch'
+                        : isSelected
+                          ? 'is-selected'
+                          : '';
+                    return (
+                      <button
+                        key={`right-${item.wordId}`}
+                        type="button"
+                        className={`pair-match-btn is-fr ${stateClass}`}
+                        disabled={isMatched || answeredCorrect !== null}
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          if (isMatched || answeredCorrect !== null) return;
+                          if (selectedRightId === item.wordId) {
+                            setSelectedRightId(null);
+                          } else if (selectedLeftId !== null) {
+                            resolvePairAttempt(selectedLeftId, item.wordId);
+                          } else {
+                            setSelectedRightId(item.wordId);
+                          }
+                        }}
+                      >
+                        <span>{item.fr}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
 
@@ -604,6 +938,18 @@ export function ExercisesView({
                   </span>
                 )}
               </div>
+              {currentQuestion.kind === 'char-build' && (
+                <div className="char-breakdown-hint">
+                  {getWordChars(currentQuestion.word).map((ch) => (
+                    <span key={ch.char} className="word-chip">
+                      <span className="word-chip-hanzi">{ch.char}</span>
+                      <span>
+                        {ch.pinyin} — {ch.fr}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              )}
               {(currentQuestion.sentence ||
                 (currentQuestion.word.sentenceId
                   ? sentencesById.get(currentQuestion.word.sentenceId)
@@ -893,6 +1239,15 @@ export function ExercisesView({
               }
             >
               Caractères & Pinyin
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() =>
+                setSelectedExercises(['pair-match', 'char-build', 'tone-pick', 'true-false'])
+              }
+            >
+              Jeux & Défis
             </button>
           </div>
 

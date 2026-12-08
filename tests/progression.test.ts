@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { HSK_WORDS } from '../src/services/hskCatalog';
 import {
+  computeSkillCoverage,
   createEmptyProfileState,
   getActiveErrorWordIds,
   getWordStatus,
@@ -60,5 +62,47 @@ describe('Moteur de progression & isolation Matthieu / Agathe', () => {
     expect(getWordStatus(merged, 12)).toBe(3);
     // Pour mot 45, remote (3000) présent -> garde Orange (2)
     expect(getWordStatus(merged, 45)).toBe(2);
+  });
+
+  it('exige au moins 2 compétences distinctes pour passer Vert quand kind est fourni et met à jour les stats par axe', () => {
+    let state = createEmptyProfileState('matthieu');
+
+    state = recordExerciseAnswer(state, 1, true, 100, 'audio-to-fr').nextState;
+    state = recordExerciseAnswer(state, 1, true, 200, 'audio-to-fr').nextState;
+    state = recordExerciseAnswer(state, 1, true, 300, 'audio-to-fr').nextState;
+    const fourth = recordExerciseAnswer(state, 1, true, 400, 'audio-to-fr');
+    state = fourth.nextState;
+
+    expect(fourth.nextStatus).toBe(2);
+    expect(state.words['1']?.skills?.listen).toEqual({ ok: 4, ko: 0, streak: 4 });
+    expect(state.words['1']?.recentKinds).toEqual(['audio-to-fr', 'audio-to-fr', 'audio-to-fr']);
+
+    const fifth = recordExerciseAnswer(state, 1, true, 500, 'hanzi-to-fr');
+    state = fifth.nextState;
+    expect(fifth.nextStatus).toBe(3);
+    expect(state.words['1']?.recentKinds).toHaveLength(3);
+
+    const fail = recordExerciseAnswer(state, 1, false, 600, 'hanzi-to-fr');
+    state = fail.nextState;
+    expect(state.words['1']?.skills?.comp).toEqual({ ok: 1, ko: 1, streak: 0 });
+  });
+
+  it('calcule correctement la couverture par compétence avec computeSkillCoverage', () => {
+    const sampleWords = HSK_WORDS.slice(0, 10);
+    let state = createEmptyProfileState('agathe');
+
+    state = recordExerciseAnswer(state, sampleWords[0].id, true, 100, 'hanzi-to-fr').nextState;
+    state = recordExerciseAnswer(state, sampleWords[0].id, true, 200, 'hanzi-to-fr').nextState;
+    state = recordExerciseAnswer(state, sampleWords[1].id, true, 300, 'hanzi-to-fr').nextState;
+    state = recordExerciseAnswer(state, sampleWords[1].id, true, 400, 'hanzi-to-fr').nextState;
+    state = recordExerciseAnswer(state, sampleWords[2].id, true, 500, 'hanzi-to-fr').nextState;
+
+    const cov = computeSkillCoverage(sampleWords, state);
+    expect(cov.comp).toEqual({
+      pct: 25,
+      validated: 2,
+      started: 3,
+      total: 10,
+    });
   });
 });
