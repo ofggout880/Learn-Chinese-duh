@@ -437,7 +437,12 @@ function pickDistractors(
   pool: HskWord[],
   allWords: HskWord[],
   count: number,
-  options: { requireIllustration?: boolean; uniqueSvg?: boolean; distinctField?: 'fr' | 'hanzi' | 'pinyin' }
+  options: {
+    requireIllustration?: boolean;
+    uniqueSvg?: boolean;
+    distinctField?: 'fr' | 'hanzi' | 'pinyin';
+    excludeSamePinyin?: boolean;
+  }
 ): HskWord[] {
   const poolIds = new Set<number>(pool.map((w) => w.id));
   const uniqueMap = new Map<number, HskWord>();
@@ -486,7 +491,9 @@ function pickDistractors(
     if (options.requireIllustration && !cand.illustration) return false;
     if (options.uniqueSvg && cand.illustration && usedSvg.has(cand.illustration)) return false;
     if (options.distinctField === 'fr' && usedFr.has(cand.fr.toLowerCase())) return false;
-    if (options.distinctField === 'pinyin' && usedPy.has(cand.pinyin.toLowerCase())) return false;
+    if ((options.distinctField === 'pinyin' || options.excludeSamePinyin) && usedPy.has(cand.pinyin.toLowerCase())) {
+      return false;
+    }
     if (usedFr.has(cand.fr.toLowerCase())) return false;
 
     usedIds.add(cand.id);
@@ -529,7 +536,10 @@ function buildClozeQuestion(
 ): QuizQuestion | null {
   const masked = maskWordInSentence(sentence, word.hanzi);
   if (!masked) return null;
-  const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+  const distractors = pickDistractors(word, pool, allWords, 3, {
+    distinctField: 'fr',
+    excludeSamePinyin: true,
+  });
   if (distractors.length < 3) return null;
 
   const options = shuffle([
@@ -642,7 +652,10 @@ function buildPairMatchQuestion(
   pool: HskWord[],
   allWords: HskWord[]
 ): QuizQuestion | null {
-  const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+  const distractors = pickDistractors(word, pool, allWords, 3, {
+    distinctField: 'fr',
+    excludeSamePinyin: true,
+  });
   if (distractors.length < 3) return null;
 
   const items: MatchPairItem[] = [word, ...distractors].map((w) => ({
@@ -918,7 +931,10 @@ function buildQuestionByKind(
     };
   }
   if (kind === 'audio-to-hanzi') {
-    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'hanzi' });
+    const distractors = pickDistractors(word, pool, allWords, 3, {
+      distinctField: 'hanzi',
+      excludeSamePinyin: true,
+    });
     return {
       uid,
       kind,
@@ -949,7 +965,10 @@ function buildQuestionByKind(
     };
   }
   if (kind === 'audio-to-fr') {
-    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+    const distractors = pickDistractors(word, pool, allWords, 3, {
+    distinctField: 'fr',
+    excludeSamePinyin: true,
+  });
     return {
       uid,
       kind,
@@ -995,7 +1014,10 @@ function buildQuestionByKind(
     };
   }
   if (kind === 'hanzi-to-fr') {
-    const distractors = pickDistractors(word, pool, allWords, 3, { distinctField: 'fr' });
+    const distractors = pickDistractors(word, pool, allWords, 3, {
+    distinctField: 'fr',
+    excludeSamePinyin: true,
+  });
     return {
       uid,
       kind: 'hanzi-to-fr',

@@ -224,4 +224,37 @@ describe('Lot 1 anti-boucle des quiz & compétences', () => {
     expect(screen.getAllByText('Production / Écriture').length).toBeGreaterThanOrEqual(3);
     expect(screen.getAllByText('Contexte').length).toBeGreaterThanOrEqual(3);
   });
+
+  it('exclut les homophones exacts (ex. 他 vs 她) des options sur audio-to-hanzi, audio-to-fr et sentence-cloze', () => {
+    const taWords = HSK_WORDS.filter((w) => w.pinyin.toLowerCase() === 'tā');
+    expect(taWords.length).toBeGreaterThanOrEqual(2);
+    const taHanziSet = new Set(taWords.map((w) => w.hanzi));
+    const taFrSet = new Set(taWords.map((w) => w.fr));
+
+    for (const kind of ['audio-to-hanzi', 'audio-to-fr', 'sentence-cloze'] as const) {
+      for (let run = 0; run < 15; run += 1) {
+        const questions = generateQuizSession({
+          source: { type: 'level', level: 1 },
+          enabledKinds: [kind],
+          count: 40,
+          allWords: HSK_WORDS,
+          sentencesById,
+          sentencesByWordId,
+          progress: createEmptyProfileState('matthieu'),
+        });
+
+        for (const q of questions) {
+          if (q.word.pinyin.toLowerCase() !== 'tā') continue;
+          const wrongOpts = (q.options || []).filter((o) => !o.isCorrect);
+          for (const opt of wrongOpts) {
+            if (kind === 'audio-to-fr') {
+              expect(taFrSet.has(opt.label)).toBe(false);
+            } else {
+              expect(taHanziSet.has(opt.label)).toBe(false);
+            }
+          }
+        }
+      }
+    }
+  });
 });
