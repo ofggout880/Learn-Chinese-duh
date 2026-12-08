@@ -8,6 +8,7 @@ import { AppHeader } from '../src/components/AppHeader';
 import { QuickMenuDrawer, stripPinyinTones } from '../src/components/QuickMenuDrawer';
 import { HSK_UNITS, getWordsForUnit } from '../src/services/hskCatalog';
 import { createEmptyProfileState, setWordStatusManual, upsertStudyNote } from '../src/services/progressionEngine';
+import { DashboardView } from '../src/views/DashboardView';
 import { MapView, getMahjongLevelNumeral } from '../src/views/MapView';
 import { ParcoursView, getUnitPalierCode } from '../src/views/ParcoursView';
 
@@ -244,5 +245,65 @@ describe('Refonte mobile (tuiles 3 colonnes, header, quiz fiches & CSS)', () => 
     const css = readFileSync(resolve(process.cwd(), 'src/styles/app.css'), 'utf8');
     expect(css).toContain('.map-tile::before');
     expect(css).toContain('border-bottom: 5px solid var(--color-mahjong-base)');
+  });
+
+  it('compacte le Dashboard mobile : 3 actions en ligne, HSK 1 et Compétences dépliables, 2 box côte à côte', () => {
+    const { container } = render(
+      createElement(DashboardView, {
+        profileId: 'matthieu',
+        progress: createEmptyProfileState('matthieu'),
+        onNavigateTab: vi.fn(),
+        onLaunchQuiz: vi.fn(),
+        onOpenDetail: vi.fn(),
+      })
+    );
+
+    // 1. Les 3 boutons d'action sont présents sur la même barre sans desktop-only, sans doublon "Réviser mes mots dus"
+    const ctaBtns = Array.from(container.querySelectorAll('.dashboard-cta-row .btn'));
+    expect(ctaBtns).toHaveLength(3);
+    expect(ctaBtns.some((b) => b.classList.contains('desktop-only'))).toBe(false);
+    expect(ctaBtns.map((b) => b.textContent)).toEqual([
+      expect.stringContaining('Continuer le parcours'),
+      expect.stringContaining('À réviser'),
+      expect.stringContaining('Erreurs passées'),
+    ]);
+    expect(screen.queryByText(/Réviser mes mots dus/i)).toBeNull();
+
+    // 2. Avancement mobile : HSK 1 visible seul, clic déplie HSK 2 et HSK 3
+    const mobileAvancement = container.querySelector('[aria-label="Avancement HSK mobile"]')!;
+    expect(mobileAvancement).not.toBeNull();
+    expect(mobileAvancement.textContent).toContain('HSK 1');
+    expect(mobileAvancement.textContent).toContain('0 / 300 connus');
+    expect(mobileAvancement.textContent).not.toContain('Exercice HSK 2');
+
+    const toggleAvancement = mobileAvancement.querySelector('.mobile-collapse-btn') as HTMLButtonElement;
+    fireEvent.click(toggleAvancement);
+    expect(mobileAvancement.textContent).toContain('Exercice HSK 2');
+    expect(mobileAvancement.textContent).toContain('Exercice HSK 3');
+
+    // 3. Compétences mobile : HSK 1 visible directement, clic déplie HSK 2 et HSK 3
+    const mobileSkills = container.querySelector('[aria-label="Compétences HSK mobile"]')!;
+    expect(mobileSkills).not.toBeNull();
+    expect(mobileSkills.textContent).toContain('Compétences · HSK 1');
+    expect(mobileSkills.querySelectorAll('.skill-level-card')).toHaveLength(0);
+
+    const toggleSkills = mobileSkills.querySelector('.mobile-collapse-btn') as HTMLButtonElement;
+    fireEvent.click(toggleSkills);
+    expect(mobileSkills.querySelectorAll('.skill-level-card')).toHaveLength(2);
+
+    // 4. Deux petites box côte à côte pour Catégories thématiques et Mes mots par statut
+    const miniBoxes = Array.from(container.querySelectorAll('.mobile-dual-boxes .mobile-mini-box')) as HTMLButtonElement[];
+    expect(miniBoxes).toHaveLength(2);
+    expect(miniBoxes[0].textContent).toContain('Catégories thématiques');
+    expect(miniBoxes[1].textContent).toContain('Mes mots par statut');
+
+    const bottomSection = container.querySelector('[aria-label="Accès rapide catégories et mots"]')!;
+    expect(bottomSection.querySelector('.mobile-cat-list')).toBeNull();
+    fireEvent.click(miniBoxes[0]);
+    expect(bottomSection.querySelector('.mobile-cat-list')).not.toBeNull();
+
+    fireEvent.click(miniBoxes[1]);
+    expect(bottomSection.querySelector('.mobile-cat-list')).toBeNull();
+    expect(bottomSection.querySelector('[aria-label="Filtrer par statut mobile"]')).not.toBeNull();
   });
 });

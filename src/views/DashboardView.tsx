@@ -1,4 +1,13 @@
-import { AlertTriangle, ArrowRight, BookOpen, Clock, Grid3X3, Play } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Grid3X3,
+  Play,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { DetailTarget } from '../components/WordDetailModal';
 import { CATEGORIES, HSK_WORDS } from '../services/hskCatalog';
@@ -37,6 +46,9 @@ export function DashboardView({
 }: DashboardViewProps) {
   const [wordFilter, setWordFilter] = useState<'learned' | 'learning' | 'discovered'>('learned');
   const [search, setSearch] = useState('');
+  const [mobileLevelsOpen, setMobileLevelsOpen] = useState(false);
+  const [mobileSkillsOpen, setMobileSkillsOpen] = useState(false);
+  const [mobileBottomBox, setMobileBottomBox] = useState<'categories' | 'words' | null>(null);
 
   const globalCounts = useMemo(() => countWordStatuses(HSK_WORDS, progress), [progress]);
   const errorIds = useMemo(() => getActiveErrorWordIds(progress), [progress]);
@@ -112,7 +124,7 @@ export function DashboardView({
           </button>
           <button
             type="button"
-            className="btn desktop-only"
+            className="btn"
             disabled={errorIds.length === 0}
             onClick={() => onLaunchQuiz({ type: 'errors' }, 'mix')}
           >
@@ -139,18 +151,6 @@ export function DashboardView({
           >
             <div className="meter-fill" style={{ transform: `scaleX(${globalCounts[3] / 1000})` }} />
           </div>
-          {dueIds.length > 0 && (
-            <div style={{ marginTop: 10 }}>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => onLaunchQuiz({ type: 'due' }, 'mix')}
-              >
-                <Clock size={14} />
-                <span>Réviser mes mots dus ({dueIds.length})</span>
-              </button>
-            </div>
-          )}
         </div>
 
         <div className="mobile-status-quad" aria-label="Résumé des statuts">
@@ -198,7 +198,7 @@ export function DashboardView({
         </div>
       </section>
 
-      <section className="surface-panel section-gap" aria-label="Progression par palier HSK">
+      <section className="surface-panel section-gap desktop-only" aria-label="Progression par palier HSK">
         <h2 className="section-heading">Avancement par niveau HSK 3.0</h2>
         <div className="hsk-levels-grid">
           {levelStats.map((st) => {
@@ -245,7 +245,78 @@ export function DashboardView({
         </div>
       </section>
 
-      <section className="surface-panel section-gap" aria-label="Compétences par niveau HSK">
+      <section className="surface-panel section-gap mobile-only" aria-label="Avancement HSK mobile">
+        <button
+          type="button"
+          className="mobile-collapse-btn"
+          aria-expanded={mobileLevelsOpen}
+          onClick={() => setMobileLevelsOpen((v) => !v)}
+        >
+          <span className="level-name">HSK 1</span>
+          <span className="mobile-collapse-meta tabular-num">
+            <span>
+              {levelStats[0].known} / {levelStats[0].words.length} connus
+            </span>
+            {mobileLevelsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </span>
+        </button>
+        <div
+          className="meter-track"
+          style={{ marginTop: 8 }}
+          role="progressbar"
+          aria-valuenow={Math.round(levelStats[0].pctKnown * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div className="meter-fill" style={{ transform: `scaleX(${levelStats[0].pctKnown})` }} />
+        </div>
+        <div className="toolbar-row level-actions-row">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => onLaunchQuiz({ type: 'level', level: 1 }, 'mix')}
+          >
+            <Play size={14} />
+            <span>Exercice HSK 1</span>
+          </button>
+        </div>
+
+        {mobileLevelsOpen && (
+          <div className="mobile-unfolded-stack">
+            {levelStats.slice(1).map((st) => (
+              <div key={st.level}>
+                <div className="level-row-head">
+                  <span className="level-name">HSK {st.level}</span>
+                  <span className="tabular-num page-desc">
+                    {st.known} / {st.words.length} connus
+                  </span>
+                </div>
+                <div
+                  className="meter-track"
+                  role="progressbar"
+                  aria-valuenow={Math.round(st.pctKnown * 100)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div className="meter-fill" style={{ transform: `scaleX(${st.pctKnown})` }} />
+                </div>
+                <div className="toolbar-row level-actions-row">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => onLaunchQuiz({ type: 'level', level: st.level }, 'mix')}
+                  >
+                    <Play size={14} />
+                    <span>Exercice HSK {st.level}</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="surface-panel section-gap desktop-only" aria-label="Compétences par niveau HSK">
         <h2 className="section-heading">Compétences par niveau HSK</h2>
         <p className="page-desc" style={{ marginBottom: 14 }}>
           Calculé à partir de tes réponses aux quiz : un mot est validé sur une compétence après 2 bonnes réponses d’affilée dans ce type d’exercice.
@@ -291,7 +362,223 @@ export function DashboardView({
         </div>
       </section>
 
-      <section className="surface-panel section-gap" aria-label="Progression par catégorie thématique">
+      <section className="surface-panel section-gap mobile-only" aria-label="Compétences HSK mobile">
+        <button
+          type="button"
+          className="mobile-collapse-btn"
+          aria-expanded={mobileSkillsOpen}
+          onClick={() => setMobileSkillsOpen((v) => !v)}
+        >
+          <span className="level-name">Compétences · HSK 1</span>
+          <span className="mobile-collapse-meta">
+            <span>HSK 2 & 3</span>
+            {mobileSkillsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </span>
+        </button>
+        <div className="skill-rows" style={{ marginTop: 10 }}>
+          {SKILL_AXES.map((axis) => {
+            const cov = levelStats[0].skills[axis];
+            const meta = SKILL_LABELS[axis];
+            return (
+              <div key={axis} className="skill-row-wrap">
+                <div className="skill-row">
+                  <span className="skill-label" title={meta.desc}>
+                    {meta.label}
+                  </span>
+                  <span
+                    className="meter-track"
+                    role="progressbar"
+                    aria-label={`${meta.label} HSK 1 mobile`}
+                    aria-valuenow={cov.pct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <span className="meter-fill" style={{ transform: `scaleX(${cov.pct / 100})` }} />
+                  </span>
+                  <span className="skill-pct tabular-num">{cov.pct} %</span>
+                </div>
+                <div className="page-desc skill-sub tabular-num">
+                  {cov.validated} / {cov.total} mots validés
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {mobileSkillsOpen && (
+          <div className="mobile-unfolded-stack">
+            {levelStats.slice(1).map((st) => (
+              <div key={st.level} className="skill-level-card">
+                <div className="level-row-head">
+                  <span className="level-name">HSK {st.level}</span>
+                  <span className="tabular-num page-desc">{st.words.length} mots</span>
+                </div>
+                <div className="skill-rows">
+                  {SKILL_AXES.map((axis) => {
+                    const cov = st.skills[axis];
+                    const meta = SKILL_LABELS[axis];
+                    return (
+                      <div key={axis} className="skill-row-wrap">
+                        <div className="skill-row">
+                          <span className="skill-label" title={meta.desc}>
+                            {meta.label}
+                          </span>
+                          <span
+                            className="meter-track"
+                            role="progressbar"
+                            aria-label={`${meta.label} HSK ${st.level} mobile`}
+                            aria-valuenow={cov.pct}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                          >
+                            <span className="meter-fill" style={{ transform: `scaleX(${cov.pct / 100})` }} />
+                          </span>
+                          <span className="skill-pct tabular-num">{cov.pct} %</span>
+                        </div>
+                        <div className="page-desc skill-sub tabular-num">
+                          {cov.validated} / {cov.total} mots validés
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="section-gap mobile-only" aria-label="Accès rapide catégories et mots">
+        <div className="mobile-dual-boxes">
+          <button
+            type="button"
+            className={`mobile-mini-box ${mobileBottomBox === 'categories' ? 'is-active' : ''}`}
+            aria-expanded={mobileBottomBox === 'categories'}
+            onClick={() =>
+              setMobileBottomBox((prev) => (prev === 'categories' ? null : 'categories'))
+            }
+          >
+            <div className="mobile-mini-box-top">
+              <strong>Catégories thématiques</strong>
+              {mobileBottomBox === 'categories' ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </div>
+            <span className="page-desc tabular-num">{CATEGORIES.length} thèmes suivis</span>
+          </button>
+
+          <button
+            type="button"
+            className={`mobile-mini-box ${mobileBottomBox === 'words' ? 'is-active' : ''}`}
+            aria-expanded={mobileBottomBox === 'words'}
+            onClick={() => setMobileBottomBox((prev) => (prev === 'words' ? null : 'words'))}
+          >
+            <div className="mobile-mini-box-top">
+              <strong>Mes mots par statut</strong>
+              {mobileBottomBox === 'words' ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </div>
+            <span className="page-desc tabular-num">
+              {globalCounts[3]} connus · {globalCounts[2]} en cours
+            </span>
+          </button>
+        </div>
+
+        {mobileBottomBox === 'categories' && (
+          <div className="surface-panel" style={{ marginTop: 10 }}>
+            <div className="level-row-head">
+              <strong className="level-name">Catégories thématiques</strong>
+              <button type="button" className="btn btn-sm" onClick={() => onNavigateTab('parcours')}>
+                <span>Paliers</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+            <div className="mobile-cat-list">
+              {categoryRows.map(({ cat, counts, ratio }) => (
+                <div key={cat.id} className="mobile-cat-row">
+                  <div className="mobile-cat-info">
+                    <div className="mobile-cat-top">
+                      <strong>{cat.short}</strong>
+                      <span className="tabular-num page-desc">
+                        {counts[3]} / {counts.total} connus
+                      </span>
+                    </div>
+                    <div className="meter-track">
+                      <div className="meter-fill" style={{ transform: `scaleX(${ratio})` }} />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() =>
+                      onLaunchQuiz({ type: 'category', categoryId: cat.id, level: 'all' }, 'mix')
+                    }
+                  >
+                    Quiz
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {mobileBottomBox === 'words' && (
+          <div className="surface-panel" style={{ marginTop: 10 }}>
+            <div className="toolbar-row mobile-full-toolbar">
+              <div className="seg-group mobile-seg-3" role="group" aria-label="Filtrer par statut mobile">
+                <button
+                  type="button"
+                  className={`seg-btn ${wordFilter === 'learned' ? 'is-active' : ''}`}
+                  onClick={() => setWordFilter('learned')}
+                >
+                  Connus ({globalCounts[3]})
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${wordFilter === 'learning' ? 'is-active' : ''}`}
+                  onClick={() => setWordFilter('learning')}
+                >
+                  En cours ({globalCounts[2]})
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${wordFilter === 'discovered' ? 'is-active' : ''}`}
+                  onClick={() => setWordFilter('discovered')}
+                >
+                  Découverts ({globalCounts[1]})
+                </button>
+              </div>
+              <input
+                type="search"
+                className="input-control mobile-search-full"
+                placeholder="Filtrer (hanzi, pinyin, français)"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+            {filteredWords.length === 0 ? (
+              <p className="page-desc">
+                Aucun mot dans cette catégorie pour l’instant.
+              </p>
+            ) : (
+              <div className="word-chip-list">
+                {filteredWords.map((w) => (
+                  <button
+                    key={w.id}
+                    type="button"
+                    className={`word-chip status-${getWordStatus(progress, w.id)}`}
+                    onClick={() => onOpenDetail({ kind: 'word', word: w })}
+                  >
+                    <span className="word-chip-hanzi">{w.hanzi}</span>
+                    <span>{w.pinyin}</span>
+                    <span>({w.fr})</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      <section className="surface-panel section-gap desktop-only" aria-label="Progression par catégorie thématique">
         <div className="level-row-head">
           <h2 className="section-heading">Catégories thématiques suivies</h2>
           <button type="button" className="btn btn-sm" onClick={() => onNavigateTab('parcours')}>
@@ -371,7 +658,7 @@ export function DashboardView({
         </div>
       </section>
 
-      <section className="surface-panel section-gap" aria-label="Liste des mots appris">
+      <section className="surface-panel section-gap desktop-only" aria-label="Liste des mots appris">
         <div className="level-row-head mobile-stack-head">
           <h2 className="section-heading">Mes mots par statut</h2>
           <div className="toolbar-row mobile-full-toolbar">
