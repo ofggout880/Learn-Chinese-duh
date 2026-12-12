@@ -29,3 +29,7 @@ Pour lancer les tests et le build :
 npm test
 npm run build
 ```
+
+---
+
+🔗 [Voir le projet sur GitHub](https://github.com/ofggout880/Learn-Chinese-duh)
