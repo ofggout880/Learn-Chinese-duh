@@ -1,6 +1,10 @@
 # Carnet HSK — Apprendre le chinois (HSK 3.0 Niveaux 1 à 3)
 
-Application web d'apprentissage et de suivi de progression pour le chinois mandarin selon le **référentiel HSK 3.0 (1 000 mots : 300 HSK 1 + 200 HSK 2 + 500 HSK 3)**, avec **traductions françaises**, **pistes audio MP3 embarquées**, **illustrations SVG**, **phrases d'exemple en contexte** et **deux espaces indépendants (Matthieu & Agathe)**.
+![App Logo](./docs/logo.png)
+
+Churn-Aware Matchmaking Optimization & Source 2 Telemetry
+
+> Predicting 14-day player abandonment and acute tilt across 8,625 rolling windows (1,094 players) using leak-free Source 2 telemetry, regularized Gradient Boosting, and ethical 50/50 matchmaking policy design.
 
 ## Fonctionnalités
 
